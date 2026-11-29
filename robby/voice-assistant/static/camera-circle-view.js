@@ -1,5 +1,6 @@
+import {addSpatial} from './camera-spatial.js';
 import {makeMap,mapLines} from './camera-circle-geometry.js';
-import {distance} from './camera-caption-image.js?v=detail-1';
+import {distance} from './camera-caption-image.js?v=spatial-1';
 
 const byId=id=>document.getElementById('circle-'+id);
 const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
@@ -49,7 +50,7 @@ function addView(frame){
     list.append(node('li',o.name+' — '+o.caption+' · '+distance(o)));
   });
   if(objects.length){const details=document.createElement('details');details.append(node('summary',objects.length+' objects'),list);caption.append(details);}
-  figure.append(photo,caption);return figure;
+  addSpatial(photo,caption,frame.result);figure.append(photo,caption);return figure;
 }
 export function renderSurvey(scan){
   imageURLs.forEach(URL.revokeObjectURL);imageURLs=[];

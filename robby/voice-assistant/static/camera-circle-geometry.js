@@ -92,7 +92,7 @@ export function makeMap(scan) {
       cells.get(key).observations.push(observation);
       return {...obj,position_m:xyz.map(n=>Number(n.toFixed(3))),voxel,bearing_deg:observation.bearing_deg};
     });
-    return {...pose,scene:result?.scene || null,model:result?.model || null,provider:result?.provider || null,elapsed_ms:result?.elapsed_ms ?? null,objects};
+    return {...pose,scene:result?.scene || null,model:result?.model || null,provider:result?.provider || null,elapsed_ms:result?.elapsed_ms ?? null,spatial:result?.spatial,objects};
   });
   return {version:1,created:scan.created,model:'Inkling 2 Mini',mode:scan.mode,voxel_edge_m:voxelSize,
     horizontal_fov_deg:scan.fov,max_words:scan.words,axes:'x right, y up, z forward from the first camera position',

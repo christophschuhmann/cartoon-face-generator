@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#202c26"><title>Camera captions · Robby</title>
-<link rel="stylesheet" href="/static/camera-captions.css?v=sweep-1"></head>
+<link rel="stylesheet" href="/static/camera-captions.css?v=spatial-1"></head>
 <body><header><nav><a class="brand" href="/desk-robot/" aria-label="Return to Robby"><span class="brand-icon" aria-hidden="true">••</span> robby</a><a class="back" href="/desk-robot/">← Back to Robby</a></nav></header>
 <main><h1>Camera captions<span>.</span></h1><p class="intro">Take a photo to see what Robby can spot, describe and place in the scene.</p>
 <section id="capture-panel" class="capture-panel" aria-labelledby="capture-title">
@@ -9,6 +9,8 @@
 <span id="live-tag" class="live-tag" hidden>● Live</span>
 <div id="camera-off"><span class="reticle" aria-hidden="true"></span><strong>Camera preview</strong><small>Allow camera access or choose a photo.</small></div></div>
 <div class="capture-tools"><h2 id="capture-title">Capture a scene</h2><label for="model">Vision model</label><select id="model"><option value="inkling">Inkling 2 Mini</option><option value="qwen">Qwen 3.8 27B</option></select>
+<label for="spatial-domain">Local depth, gaze &amp; hands</label><select id="spatial-domain"><option value="indoor">Indoor · room and tabletop</option><option value="outdoor">Outdoor · street scenes</option><option value="off">Off · captions only</option></select>
+<p class="hint">One depth pass estimates metres for all boxes. Cyan marks gaze and amber marks hand joints and pointing. A target may remain unknown. <a href="/static/spatial-examples/index.html">View tested examples</a></p>
 <fieldset id="detail"><legend>Caption detail</legend><div class="detail-options">
 <label><input type="radio" name="words" value="20" checked><span>Brief<small>≤ 20 words</small></span></label>
 <label><input type="radio" name="words" value="50"><span>Medium<small>≤ 50 words</small></span></label>
@@ -25,7 +27,7 @@
 <div><div id="circle-sectors" aria-label="Captured directions"></div><p id="circle-status" role="status" aria-live="polite">Ready to scan.</p><p class="hint" id="circle-sensor"></p></div></div>
 <div class="options"><button type="button" class="primary" id="circle-start" disabled>Start 360° scan</button><button type="button" id="circle-manual">Manual angles</button><button type="button" id="circle-next" hidden></button><button type="button" id="circle-cancel" hidden>Cancel scan</button></div>
 <label class="survey-lens">Horizontal camera field of view <input id="circle-fov" type="number" min="35" max="120" value="65"> °</label>
-<p class="hint">The latest finished scan and its photos stay in this browser. The 25 cm cells group approximate visual distances. Moving the camera through the room or switching lenses changes the map.</p>
+<p class="hint">The scan uses the local depth setting above. The latest finished scan and its photos stay in this browser. The 25 cm cells group approximate visual distances. Moving the camera through the room or switching lenses changes the map.</p>
 <div id="circle-results" hidden><div class="section-heading"><h2>Your room map</h2><span id="circle-coverage"></span></div>
 <p id="circle-origin"></p><div class="map-layout"><div><canvas id="circle-plan" width="400" height="400" aria-label="Top view of the estimated object positions"></canvas><p id="circle-point" class="hint" role="status"></p></div><div><h3>Remembered directions</h3><ul id="circle-directions" lang="de"></ul></div></div>
 <details><summary id="circle-cells-title">Occupied cells</summary><ul id="circle-cells"></ul></details>
@@ -39,4 +41,4 @@
 <div class="notes"><h3>Scene</h3><p class="scene" lang="de"></p><p class="progress" role="status"></p><h3 class="objects-title" hidden>Objects</h3><ol class="objects"></ol></div></div>
 <div class="card-controls"><button type="button" class="download" hidden>↓ Download annotated image</button><button type="button" class="share" hidden>Share image</button><button type="button" class="retry" hidden>Retry analysis</button><button type="button" class="redescribe" hidden></button><button type="button" class="remove">Remove</button></div>
 <details class="raw" hidden><summary>Raw model response</summary><pre tabindex="0"></pre></details></article></template>
-<script type="module" src="/static/camera-captions.js?v=sweep-1"></script></body></html>
+<script type="module" src="/static/camera-captions.js?v=spatial-1"></script></body></html>

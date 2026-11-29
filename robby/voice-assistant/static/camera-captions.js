@@ -1,5 +1,6 @@
+import {addSpatial} from './camera-spatial.js';
 import {installCircle} from './camera-circle.js';
-import {annotated,colors,distance,still,withImage} from './camera-caption-image.js?v=detail-1';
+import {annotated,colors,distance,still,withImage} from './camera-caption-image.js?v=spatial-1';
 import {savePhoto,deletePhoto,olderPhotos} from './camera-caption-store.js';
 
 const $=id=>document.getElementById(id),gallery=$('gallery'),video=$('preview'),cards=new Map(),pending=new Set();
@@ -8,12 +9,16 @@ let stream=null,facing='environment',cameraEpoch=0,opening=false,historyCursor=n
 const tell=msg=>{$('status').textContent=msg;};
 try{const saved=localStorage.getItem('robby.cameraCaptionModel');if(Object.hasOwn(labels,saved))$('model').value=saved;}catch{}
 $('model').onchange=()=>{try{localStorage.setItem('robby.cameraCaptionModel',$('model').value);}catch{}};
+const domain=$('spatial-domain');
+try{const previous=localStorage.getItem('robby.cameraSpatialDomain');if(['indoor','outdoor','off'].includes(previous))domain.value=previous;}catch{}
+domain.onchange=()=>{try{localStorage.setItem('robby.cameraSpatialDomain',domain.value);}catch{}
+  gallery.querySelectorAll('.redescribe[data-words]').forEach(updateRedescribe);};
 const detailInputs=[...document.querySelectorAll('#detail input')];
 const selectedWords=()=>Number(detailInputs.find(input=>input.checked).value);
 try{const previous=localStorage.getItem('robby.cameraCaptionWords');const input=detailInputs.find(i=>i.value===previous);if(input)input.checked=true;}catch{}
 function updateRedescribe(button){
   const words=selectedWords();
-  button.hidden=button.dataset.words===String(words);
+  button.hidden=button.dataset.words===String(words) && button.dataset.domain===domain.value;
   button.textContent='New copy · up to '+words+' words';
 }
 $('detail').onchange=()=>{
@@ -101,7 +106,7 @@ function showObjects(card,objects){
     for(const button of [box,row]){button.type='button';button.style.setProperty('--mark',colors[i]);button.onclick=()=>toggle(i);button.setAttribute('aria-pressed','false');}
     box.setAttribute('aria-label',(i+1)+'. '+o.name+' · '+o.caption+' · '+distance(o));
     Object.assign(box.style,{left:x0/10+'%',top:y0/10+'%',width:(x1-x0)/10+'%',height:(y1-y0)/10+'%',zIndex:String(1+areas.filter(a=>a>areas[i]).length)});
-    box.append(el('span',(i+1)+' · '+o.name));overlay.append(box);
+    box.append(el('span',(i+1)+' · '+o.name+(o.distance_m!=null?' · ~'+Number(o.distance_m.toPrecision(2))+' m':'')));overlay.append(box);
     const body=document.createElement('span');body.append(el('b',o.name),el('small',o.caption),el('i',distance(o)));
     row.append(el('span',String(i+1),'key'),body);const li=document.createElement('li');li.append(row);list.append(li);
     handles.push([box,row]);
@@ -124,6 +129,7 @@ function display(rec,prepend=false){
   q('.progress').textContent=working?'Analyzing this photo…':rec.error||(done?(result.omitted?result.omitted+' invalid object annotation(s) omitted.':result.objects.length?'':'No objects were localized.'):'Analysis interrupted. Retry this photo.');
   q('.objects-title').hidden=!result?.objects?.length;
   if(result?.objects?.length)showObjects(card,result.objects);
+  addSpatial(q('.photo'),q('.notes'),result);
   q('.raw').hidden=!result?.raw;if(result?.raw)q('pre').textContent=rawText(result.raw);
   q('.download').hidden=!rec.exported;q('.download').onclick=()=>fileDownload(rec.exported,filename(rec));
   if(rec.exported&&navigator.canShare){
@@ -134,7 +140,7 @@ function display(rec,prepend=false){
   }
   q('.retry').hidden=working||(done&&!!rec.exported);q('.retry').onclick=()=>analyze(rec);
   if(done&&!working){
-    const again=q('.redescribe');again.dataset.words=words==null?'':String(words);
+    const again=q('.redescribe');again.dataset.words=words==null?'':String(words);again.dataset.domain=rec.spatialDomain??(result.spatial?.domain||'off');
     updateRedescribe(again);again.onclick=()=>capture(rec.photo,rec.model,selectedWords());
   }
   q('.remove').disabled=working;q('.remove').onclick=async()=>{
@@ -149,7 +155,7 @@ async function persist(rec){
 async function capture(photo,model,maxWords){
   if(pending.size>=2){tell('Two photos are being analyzed. Try again in a moment.');return;}
   const at=new Date().toISOString(),id=at+'_'+crypto.randomUUID();
-  const rec={at,id,model,photo,maxWords};display(rec,true);await analyze(rec);
+  const rec={at,id,model,photo,maxWords,spatialDomain:domain.value};display(rec,true);await analyze(rec);
 }
 async function analyze(rec){
   if(pending.has(rec.id)||pending.size>=2){tell('Wait for a current analysis to finish.');return;}
@@ -158,7 +164,7 @@ async function analyze(rec){
   try{
     await persist(rec);
     if(!rec.result?.scene){
-      const params=new URLSearchParams({model:rec.model,max_words:String(rec.maxWords??20)});
+      const params=new URLSearchParams({model:rec.model,max_words:String(rec.maxWords??20),spatial:rec.spatialDomain??'indoor'});
       const response=await fetch('/camera-captions/analyze?'+params,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:rec.photo,signal:controller.signal});
       if(!response.headers.get('content-type')?.includes('application/json'))throw Error('The server is unavailable (HTTP '+response.status+'). Retry this photo.');
       const body=await response.json();rec.result=body;

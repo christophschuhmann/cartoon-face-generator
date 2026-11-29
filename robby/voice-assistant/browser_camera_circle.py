@@ -109,7 +109,11 @@ async def run(url, video, live, panorama):
                 await page.locator("#circle-retry").click()
                 await page.wait_for_function("document.querySelector('#circle-coverage').textContent==='12 / 12 views analyzed'")
                 assert len(posted)==13
-            assert "12 / 12" in await page.inner_text("#circle-coverage"), await page.inner_text("#circle-views")
+            if live and await page.locator("#circle-retry").is_visible():
+                print("Retrying unfinished provider views:", await page.inner_text("#circle-coverage"),flush=True)
+                await page.click("#circle-retry")
+                await page.wait_for_function("!document.querySelector('#circle-start').disabled",timeout=160000)
+            assert "12 / 12" in await page.inner_text("#circle-coverage"), await page.locator("#circle-views").text_content()
             assert await page.locator("#circle-views figure").count()==12
             assert await page.locator("#circle-views .survey-box").count()>0
             async with page.expect_download() as downloaded:
@@ -118,6 +122,9 @@ async def run(url, video, live, panorama):
             data=json.loads(Path(file).read_text())
             assert len(data["views"])==12 and data["cells"] and data["voxel_edge_m"]==0.25
             assert all(v["scene"] and v["pose_source"] for v in data["views"])
+            if live:
+                assert all(v.get("spatial",{}).get("status")=="ready" for v in data["views"])
+                assert any(o.get("distance_source")=="metric_depth" for v in data["views"] for o in v["objects"])
             if panorama and live:
                 different={v["scene"] for v in data["views"]}
                 assert len(different)>6,"Expected distinct captions from the different panorama views"
