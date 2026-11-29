@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202c26"><title>Camera captions · Robby</title>
+<link rel="stylesheet" href="/static/camera-captions.css"></head>
+<body><header><nav><a class="brand" href="/desk-robot/" aria-label="Return to Robby"><span class="brand-icon" aria-hidden="true">••</span> robby</a><a class="back" href="/desk-robot/">← Back to Robby</a></nav></header>
+<main><h1>Camera captions<span>.</span></h1><p class="intro">Take a photo to see what Robby can spot, describe and place in the scene.</p>
+<section id="capture-panel" class="capture-panel" aria-labelledby="capture-title">
+<div class="viewfinder" id="viewfinder"><video id="preview" autoplay muted playsinline aria-label="Live camera preview"></video>
+<span id="live-tag" class="live-tag" hidden>● Live</span>
+<div id="camera-off"><span class="reticle" aria-hidden="true"></span><strong>Camera preview</strong><small>Allow camera access or choose a photo.</small></div></div>
+<div class="capture-tools"><h2 id="capture-title">Capture a scene</h2><label for="model">Vision model</label><select id="model"><option value="inkling">Inkling 2 Mini</option><option value="qwen">Qwen 3.8 27B</option></select>
+<p class="hint">Each capture sends one still to the selected model via OpenRouter. Captions are in German. Distances are visual estimates.</p>
+<button type="button" id="primary" class="primary">Enable camera</button>
+<div class="options"><button type="button" id="flip" hidden>Switch camera</button><button type="button" id="off" hidden>Turn off</button><button type="button" id="pick">Choose photo</button></div>
+<input type="file" id="upload" accept="image/*" hidden><p id="status" role="status" aria-live="polite">Camera is off.</p></div></section>
+<section class="history" aria-labelledby="history-header"><div class="section-heading"><h2 id="history-header">Photo history</h2><span>On this device</span></div>
+<p id="empty">Your captured photos will appear here, newest first.</p><div id="gallery"></div><button type="button" id="more" hidden>Show older photos</button></section></main>
+<template id="card"><article class="card"><div class="card-top"><strong class="stamp"></strong><span class="model-name"></span></div>
+<div class="result-grid"><div class="visual"><div class="photo"><img class="still" alt="Captured scene"><div class="boxes"></div><div class="callout" hidden></div></div></div>
+<div class="notes"><h3>Scene</h3><p class="scene" lang="de"></p><p class="progress" role="status"></p><h3 class="objects-title" hidden>Objects</h3><ol class="objects"></ol></div></div>
+<div class="card-controls"><button type="button" class="download" hidden>↓ Download annotated image</button><button type="button" class="share" hidden>Share image</button><button type="button" class="retry" hidden>Retry analysis</button><button type="button" class="remove">Remove</button></div>
+<details class="raw" hidden><summary>Raw model response</summary><pre tabindex="0"></pre></details></article></template>
+<script type="module" src="/static/camera-captions.js"></script></body></html>

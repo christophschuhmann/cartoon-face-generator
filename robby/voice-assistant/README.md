@@ -1,10 +1,14 @@
 # Robby voice chat and TYGER speaker predictor
 
-[Open the live Robby demo](https://motorola-discussions-biography-daughter.trycloudflare.com/desk-robot/).
+[Open the live Robby demo](https://ourselves-edgar-outlets-pump.trycloudflare.com/desk-robot/).
 Allow the microphone, say **“Hey Buddy”**, and wait for the red recording indicator above the live transcript.
 Speak your request, then say **“Go Buddy”** to send it. **“Stop Buddy”** discards
 a recording or interrupts playback. The public Quick Tunnel address can change
 after a restart. Local installations serve the same page at `/desk-robot/`.
+
+[Open Camera Captions](https://ourselves-edgar-outlets-pump.trycloudflare.com/camera-captions/) from the Robby header or visit `/camera-captions/` on your own instance. Allow the live camera preview, take a photo, or choose an existing image. Inkling 2 Mini (default) and Qwen 3.8 27B return a German scene caption, clickable object boxes, one description per object, and a rough distance when the model can estimate one. The downloadable JPEG includes the boxes and a full caption key. On supported mobile browsers **Share image** opens the system share sheet.
+
+The camera preview stays on-device. Each capture sends one metadata-stripped JPEG to the selected model through OpenRouter using Robby’s server-side credential. Photos, annotations and the original model text stay in this browser’s IndexedDB until removed or browser storage is cleared. Distances come from a single photo and can be wrong. Providers are selected by latency. To test the public or local instance with a shareable image, run `python browser_camera_captions.py PHOTO.png --url https://YOUR-HOST` in a Playwright environment with Chrome and FFmpeg. The test submits two real provider requests.
 
 **Buddy command mode and causal quality search:** [Wake controls](BUDDY_WAKE.md)
 and [Best-of-N streaming implementation and reward](STREAMING_BEST_OF_N.md).

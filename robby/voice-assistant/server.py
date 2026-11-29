@@ -1085,6 +1085,8 @@ def main():
     app=web.Application(client_max_size=25*1024*1024)
     from audio_decision_proxy import install as install_audio_decision
     install_audio_decision(app)
+    from camera_captions import install as install_camera_captions
+    install_camera_captions(app)
     app.router.add_get('/',index);app.router.add_get('/robo/',index)
     app.router.add_get('/desk-robot/',desk_robot)
     app.router.add_get('/desk-robot',lambda request:web.HTTPFound('/desk-robot/'))
