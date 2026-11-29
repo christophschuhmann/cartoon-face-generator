@@ -1,4 +1,4 @@
-import {annotated,colors,distance,still,withImage} from './camera-caption-image.js';
+import {annotated,colors,distance,still,withImage} from './camera-caption-image.js?v=detail-1';
 import {savePhoto,deletePhoto,olderPhotos} from './camera-caption-store.js';
 
 const $=id=>document.getElementById(id),gallery=$('gallery'),video=$('preview'),cards=new Map(),pending=new Set();
@@ -7,6 +7,18 @@ let stream=null,facing='environment',cameraEpoch=0,opening=false,historyCursor=n
 const tell=msg=>{$('status').textContent=msg;};
 try{const saved=localStorage.getItem('robby.cameraCaptionModel');if(Object.hasOwn(labels,saved))$('model').value=saved;}catch{}
 $('model').onchange=()=>{try{localStorage.setItem('robby.cameraCaptionModel',$('model').value);}catch{}};
+const detailInputs=[...document.querySelectorAll('#detail input')];
+const selectedWords=()=>Number(detailInputs.find(input=>input.checked).value);
+try{const previous=localStorage.getItem('robby.cameraCaptionWords');const input=detailInputs.find(i=>i.value===previous);if(input)input.checked=true;}catch{}
+function updateRedescribe(button){
+  const words=selectedWords();
+  button.hidden=button.dataset.words===String(words);
+  button.textContent='New copy · up to '+words+' words';
+}
+$('detail').onchange=()=>{
+  try{localStorage.setItem('robby.cameraCaptionWords',String(selectedWords()));}catch{}
+  gallery.querySelectorAll('.redescribe[data-words]').forEach(updateRedescribe);
+};
 const filename=rec=>'robby-'+rec.at.replace(/[:.]/g,'-')+'.jpg';
 function controls(){
   const live=!!stream;
@@ -44,17 +56,17 @@ function autoPreview(){
 video.addEventListener('loadeddata',controls);
 $('primary').onclick=async()=>{
   if(!stream){rememberCamera(true);await startCamera();return;}
-  try{const model=$('model').value;await capture(await still(video,video.videoWidth,video.videoHeight),model);}
+  try{const model=$('model').value,words=selectedWords();await capture(await still(video,video.videoWidth,video.videoHeight),model,words);}
   catch(e){tell(e.message);}
 };
 $('off').onclick=()=>{rememberCamera(false);stopCamera();tell('Camera is off.');};
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';void startCamera();};
 $('pick').onclick=()=>$('upload').click();
 $('upload').onchange=async e=>{
-  const input=e.target,file=input.files[0],model=$('model').value;input.value='';if(!file)return;
+  const input=e.target,file=input.files[0],model=$('model').value,words=selectedWords();input.value='';if(!file)return;
   try{if(file.size>24*1024*1024)throw Error('Choose a photo smaller than 24 MiB.');
     const photo=await withImage(file,img=>still(img,img.naturalWidth,img.naturalHeight));
-    await capture(photo,model);
+    await capture(photo,model,words);
   }catch(err){tell('Could not use this photo. '+err.message);}
 };
 addEventListener('pagehide',stopCamera);
@@ -77,6 +89,7 @@ function showObjects(card,objects){
     selection=selection===index?-1:index;
     handles.forEach(([box,row],i)=>{for(const button of [box,row])button.setAttribute('aria-pressed',String(i===selection));});
     note.hidden=selection<0;
+    note.classList.toggle('long',selection>=0&&objects[selection].caption.length>160);
     if(selection>=0){const o=objects[selection];note.textContent=(selection+1)+' · '+o.caption+' — '+distance(o);}
   }
   // Small boxes sit above large background boxes so both remain selectable.
@@ -102,7 +115,8 @@ function display(rec,prepend=false){
   cards.set(rec.id,{card,url:localURL});$('empty').hidden=true;
   const q=s=>card.querySelector(s),result=rec.result,working=pending.has(rec.id);
   const stamp=new Date(rec.at);q('.stamp').textContent=stamp.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'medium'});
-  q('.model-name').textContent=[labels[rec.model],result?.provider,result?.elapsed_ms!=null?(result.elapsed_ms/1000).toFixed(1)+' s':''].filter(Boolean).join(' · ');
+  const words=result?.max_words??rec.maxWords;
+  q('.model-name').textContent=[labels[rec.model],words?'≤ '+words+' words':'',result?.provider,result?.elapsed_ms!=null?(result.elapsed_ms/1000).toFixed(1)+' s':''].filter(Boolean).join(' · ');
   q('.still').src=localURL;q('.still').loading='lazy';
   q('.scene').textContent=result?.scene||'';q('.still').alt=result?.scene||'Captured photo';
   const done=!!result?.scene;
@@ -118,6 +132,10 @@ function display(rec,prepend=false){
     };}
   }
   q('.retry').hidden=working||(done&&!!rec.exported);q('.retry').onclick=()=>analyze(rec);
+  if(done&&!working){
+    const again=q('.redescribe');again.dataset.words=words==null?'':String(words);
+    updateRedescribe(again);again.onclick=()=>capture(rec.photo,rec.model,selectedWords());
+  }
   q('.remove').disabled=working;q('.remove').onclick=async()=>{
     try{await deletePhoto(rec.id);}catch(e){if(rec.saved){tell('Could not remove this photo from device storage.');return;}}
     card.remove();URL.revokeObjectURL(localURL);cards.delete(rec.id);$('empty').hidden=cards.size!==0;
@@ -127,10 +145,10 @@ async function persist(rec){
   try{await savePhoto({...rec,saved:true});rec.saved=true;return true;}
   catch{return false;}
 }
-async function capture(photo,model){
+async function capture(photo,model,maxWords){
   if(pending.size>=2){tell('Two photos are being analyzed. Try again in a moment.');return;}
   const at=new Date().toISOString(),id=at+'_'+crypto.randomUUID();
-  const rec={at,id,model,photo};display(rec,true);await analyze(rec);
+  const rec={at,id,model,photo,maxWords};display(rec,true);await analyze(rec);
 }
 async function analyze(rec){
   if(pending.has(rec.id)||pending.size>=2){tell('Wait for a current analysis to finish.');return;}
@@ -139,7 +157,8 @@ async function analyze(rec){
   try{
     await persist(rec);
     if(!rec.result?.scene){
-      const response=await fetch('/camera-captions/analyze?model='+encodeURIComponent(rec.model),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:rec.photo,signal:controller.signal});
+      const params=new URLSearchParams({model:rec.model,max_words:String(rec.maxWords??20)});
+      const response=await fetch('/camera-captions/analyze?'+params,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:rec.photo,signal:controller.signal});
       if(!response.headers.get('content-type')?.includes('application/json'))throw Error('The server is unavailable (HTTP '+response.status+'). Retry this photo.');
       const body=await response.json();rec.result=body;
       if(!response.ok)throw Error(body.error||'Analysis failed. Retry this photo.');

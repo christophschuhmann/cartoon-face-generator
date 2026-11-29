@@ -1,5 +1,10 @@
 export const colors=['#d9f685','#8ce6df','#ffc38e','#c7bcff','#ffe98b','#ffb9cb','#9fdbc3','#b7d9ff'];
-export const distance=obj=>obj.distance_m===null?'Entfernung unklar':'ca. '+new Intl.NumberFormat('de',{maximumSignificantDigits:2}).format(obj.distance_m)+' m';
+export function distance(obj){
+  const surface=obj.distance_basis==='image_surface';
+  if(obj.distance_m==null)return surface?'Entfernung zur Bildfläche unklar':'Entfernung unklar';
+  const estimate='ca. '+new Intl.NumberFormat('de',{maximumSignificantDigits:2}).format(obj.distance_m)+' m';
+  return surface?estimate+' bis zur Bildfläche':estimate;
+}
 export const jpeg=(canvas,quality=.91)=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export failed.')),'image/jpeg',quality));
 
 export async function still(source,width,height){

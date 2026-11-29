@@ -842,6 +842,9 @@ class RoboConversation(Conversation):
 
 
 async def startup(app):
+    if os.environ.get('ROBO_WEB_ONLY')=='1':
+        STATE.update(ready=False, phase='Web pages online; voice processing is paused')
+        return
     import torch
     torch.set_num_threads(4)
     bridge=MouthBridge();app['bridge']=bridge;app['tasks']=[]
@@ -872,8 +875,9 @@ async def startup(app):
 
 
 async def cleanup(app):
-    for task in app['tasks']:task.cancel()
-    app['mouth_server'].close();await app['mouth_server'].wait_closed()
+    for task in app.get('tasks',[]):task.cancel()
+    if 'mouth_server' in app:
+        app['mouth_server'].close();await app['mouth_server'].wait_closed()
 
 
 async def state(request):

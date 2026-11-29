@@ -41,19 +41,30 @@ async def run(url, fixture, work):
             assert not requests
             await page.click("#flip")
             await page.wait_for_function("document.querySelector('#preview').readyState >= 2 && !document.querySelector('#primary').disabled")
-            for i, (model, method) in enumerate([("qwen","camera"), ("inkling","photo")], 1):
+            assert await page.locator('input[name="words"]:checked').input_value() == "20"
+            cases = [("qwen", "camera", 20), ("qwen", "new-copy", 50), ("inkling", "photo", 100)]
+            for i, (model, method, words) in enumerate(cases, 1):
                 await page.select_option("#model", model)
+                await page.locator(f'#detail label:has(input[value="{words}"])').click()
                 async with page.expect_response(lambda r: "/camera-captions/analyze" in r.url, timeout=90000) as event:
                     if method == "camera":
                         await page.click("#primary")
+                    elif method == "new-copy":
+                        await page.locator(".card .redescribe").first.click()
                     else:
                         await page.set_input_files("#upload", str(fixture))
                 response = await event.value
                 result = await response.json()
                 assert response.ok, (response.status, result.get("error"))
+                assert result["max_words"] == words
+                descriptions = [result["scene"]] + [o["caption"] for o in result["objects"]]
+                assert all(0 < len(t.split()) <= words for t in descriptions)
                 card = page.locator(".card").first
                 await card.locator(".download").wait_for(state="visible", timeout=15000)
                 assert await page.locator(".card").count() == i
+                assert f"≤ {words} words" in await card.locator(".model-name").inner_text()
+                if method == "new-copy":
+                    assert "≤ 20 words" in await page.locator(".card").nth(1).locator(".model-name").inner_text()
                 assert await card.locator(".scene").inner_text() == result["scene"]
                 n = len(result["objects"])
                 assert n and await card.locator(".box").count() == await card.locator(".object-row").count() == n
@@ -66,25 +77,26 @@ async def run(url, fixture, work):
                 async with page.expect_download() as downloading:
                     await card.locator(".download").click()
                 download = await downloading.value
-                await download.save_as(work / (model + ".jpg"))
-                with Image.open(work / (model + ".jpg")) as img:
+                await download.save_as(work / f"{model}-{words}.jpg")
+                with Image.open(work / f"{model}-{words}.jpg") as img:
                     width, height = await card.locator(".still").evaluate("i=>[i.naturalWidth,i.naturalHeight]")
                     assert img.format == "JPEG" and img.height > img.width * height / width
-                print(json.dumps({"model":model, "provider":result["provider"], "ms":result["elapsed_ms"],
+                print(json.dumps({"model":model, "provider":result["provider"], "ms":result["elapsed_ms"], "max_words":words, "scene_words":len(result["scene"].split()),
                                   "objects": [o["name"] for o in result["objects"]]},ensure_ascii=False),flush=True)
-            assert len(requests) == 2
+            assert len(requests) == 3
             await page.click("#off")
             assert await page.evaluate("document.querySelector('#preview').srcObject === null")
             await page.reload()
-            await page.wait_for_function("document.querySelectorAll('.card').length===2")
+            await page.wait_for_function("document.querySelectorAll('.card').length===3")
+            assert await page.locator('input[name="words"]:checked').input_value() == "100"
             assert "Inkling" in await page.locator(".card .model-name").first.inner_text()
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             await page.locator(".card .remove").first.click()
             await page.reload()
-            await page.wait_for_function("document.querySelectorAll('.card .download:not([hidden])').length===1")
+            await page.wait_for_function("document.querySelectorAll('.card .download:not([hidden])').length===2")
             await page.set_viewport_size({"width":1400,"height":950})
             await page.screenshot(path=str(work / "desktop.png"))
-            # Exercise recovery deterministically after the two real provider calls.
+            # Exercise recovery deterministically after the three real provider calls.
             # Keep the same fixture and model. Replay its actual response on retry.
             await page.route("**/camera-captions/analyze?*", lambda route: route.fulfill(
                 status=502, content_type="application/json", body=json.dumps({"error":"Test provider unavailable"})))
@@ -97,7 +109,7 @@ async def run(url, fixture, work):
                 status=200, content_type="application/json", body=json.dumps(result)))
             await failed.locator(".retry").click()
             await failed.locator(".download").wait_for(state="visible")
-            assert await page.locator(".card").count() == 2
+            assert await page.locator(".card").count() == 3
             assert not errors, errors
         finally:
             await browser.close()
