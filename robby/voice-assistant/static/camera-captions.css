@@ -20,3 +20,27 @@ button,select{font:inherit}button,select{border:1px solid var(--line);border-rad
 #detail .hint{margin-top:7px}
 .visual{position:relative}
 .callout.long{position:static;padding:11px 13px;border-radius:0}
+
+.survey{margin:28px 0;border:1px solid var(--line);background:white;border-radius:15px}
+.survey>summary{padding:17px 20px;font-weight:730;font-size:20px;cursor:pointer}
+.survey>summary small{margin-left:12px;font-weight:450;font-size:13px;color:var(--muted)}
+.survey-body{padding:0 clamp(14px,3vw,28px) 20px;display:grid;gap:15px;line-height:1.45}
+.survey-live,.map-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:18px}
+.survey-live:not(:has(video:not([hidden]))){display:block}
+#circle-preview{width:100%;max-height:260px;object-fit:contain;background:#18241f;border-radius:10px}
+#circle-sectors{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:8px}
+#circle-sectors span{text-align:center;font-size:12px;border-radius:5px;padding:4px 1px;background:#edf0e9}
+#circle-sectors .taken{background:var(--acid);font-weight:bold}
+.survey-lens{font-size:14px}.survey-lens input{width:65px;padding:5px;border:1px solid var(--line);border-radius:6px}
+#circle-results{display:grid;gap:12px}.map-layout{align-items:start}
+#circle-plan{width:100%;max-width:400px;background:#f4f6ee;border-radius:10px}
+#circle-directions,#circle-cells{margin:8px 0;padding-left:20px;overflow-wrap:anywhere;font-size:14px}
+#circle-directions li,#circle-cells li{margin-bottom:5px}
+#circle-results details summary{cursor:pointer;font-weight:600}
+#circle-views{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:10px}
+#circle-views figure{margin:0;background:#f3f5ed;border-radius:8px;padding:8px}
+#circle-views figcaption{font-size:13px}#circle-views .photo img{display:block;width:100%}
+.survey-box{position:absolute;border:2px solid #dcfb87;box-shadow:0 0 0 1px #283821;pointer-events:none}
+.survey-box b{position:absolute;top:0;left:0;font:700 11px system-ui;background:#dcfb87;color:#182019;padding:1px 3px}
+#circle-results .card-controls{padding:12px 0 0}
+@media(max-width:680px){.survey-live,.map-layout{grid-template-columns:minmax(0,1fr);gap:9px}.survey>summary small{display:block;margin-left:17px}#circle-preview{max-height:200px}#circle-plan{max-width:320px}}

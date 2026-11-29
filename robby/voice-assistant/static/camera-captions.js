@@ -1,3 +1,4 @@
+import {installCircle} from './camera-circle.js';
 import {annotated,colors,distance,still,withImage} from './camera-caption-image.js?v=detail-1';
 import {savePhoto,deletePhoto,olderPhotos} from './camera-caption-store.js';
 
@@ -177,3 +178,12 @@ async function loadPage(){
   finally{gettingPage=false;}
 }
 $('more').onclick=loadPage;controls();void loadPage();autoPreview();
+
+void installCircle({video,selectedWords,frontFacing:()=>facing==='user',readyCamera:async()=>{
+  if(!stream && !opening){rememberCamera(true);await startCamera();}
+  const until=performance.now()+12000;
+  while((opening || (stream && video.readyState<2)) && performance.now()<until){
+    await new Promise(resolve=>setTimeout(resolve,60));
+  }
+  if(!stream || video.readyState<2)throw Error('Camera unavailable. Allow camera access and start the scan again.');
+}});
