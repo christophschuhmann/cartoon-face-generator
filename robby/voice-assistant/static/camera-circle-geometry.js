@@ -99,12 +99,12 @@ export function makeMap(scan) {
     views,cells:[...cells.values()],unlocated};
 }
 
-const directions = ['vorne','vorne rechts','rechts','hinten rechts','hinten','hinten links','links','vorne links'];
+const directions = ['ahead','front right','right','rear right','behind','rear left','left','front left'];
 export function mapLines(map) {
   return map.views.filter(view=>view.scene).map(view=>{
-    const items = view.objects.map(o=>o.name+(o.distance_basis==='image_surface'?' (auf Bildfläche)':'')
+    const items = view.objects.map(o=>o.name+(o.distance_basis==='image_surface'?' (on picture surface)':'')
       +' '+directions[Math.round(o.bearing_deg/45)%8]
-      +(o.distance_m!=null?' ~'+o.distance_m+' m':' (Distanz unbekannt)'));
+      +(o.distance_m!=null?' ~'+o.distance_m+' m':' (distance unknown)'));
     return Math.round(view.bearing)%360+'° · '+(items.length?items.join(', '):view.scene);
   });
 }

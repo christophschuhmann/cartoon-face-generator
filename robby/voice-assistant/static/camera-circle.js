@@ -1,8 +1,8 @@
-import {Sweep,sectorCount} from './camera-circle-geometry.js';
+import {Sweep,sectorCount} from './camera-circle-geometry.js?v=spatial-2';
 import {requestSensors,watchPose} from './camera-circle-sensors.js';
 import {loadSurvey,saveSurvey,saveFrame,forgetSurvey} from './camera-circle-store.js';
-import {renderSurvey} from './camera-circle-view.js';
-import {still} from './camera-caption-image.js?v=spatial-1';
+import {renderSurvey} from './camera-circle-view.js?v=spatial-2';
+import {still} from './camera-caption-image.js?v=spatial-2';
 
 const ui=id=>document.getElementById('circle-'+id);
 const status=text=>ui('status').textContent=text;
@@ -69,7 +69,7 @@ export async function installCircle({video,readyCamera,frontFacing,selectedWords
   async function closeSweep(run){
     if(capturing!==run || run.pending || run.frames.size!==12)return;
     analyzing=true;resetLive();
-    saved={created:run.created,words:run.words,spatialDomain:run.domain,mode:run.mode,fov:run.fov,frames:[...run.frames.values()].sort((a,b)=>a.sector-b.sector)};
+    saved={created:run.created,words:run.words,language:run.language,spatialDomain:run.domain,mode:run.mode,fov:run.fov,frames:[...run.frames.values()].sort((a,b)=>a.sector-b.sector)};
     try{await saveSurvey(saved);stored=true;}catch{stored=false;}
     await analyzeMissing();
   }
@@ -79,7 +79,7 @@ export async function installCircle({video,readyCamera,frontFacing,selectedWords
     const fov=ui('fov').valueAsNumber;
     if(!ui('fov').reportValidity() || !Number.isFinite(fov))return;
     const permission=mode==='sensors'?requestSensors():Promise.resolve([]);
-    const run={mode,created:new Date().toISOString(),fov,domain:document.getElementById('spatial-domain').value,words:selectedWords(),sweep:new Sweep(),frames:new Map(),ready:false,pending:false};
+    const run={mode,created:new Date().toISOString(),fov,language:document.getElementById('caption-language').value,domain:document.getElementById('spatial-domain').value,words:selectedWords(),sweep:new Sweep(),frames:new Map(),ready:false,pending:false};
     capturing=run;names.forEach(n=>n.className='');ui('sensor').textContent='';controls();status('Waiting for camera access…');
     try{
       await readyCamera();
@@ -126,7 +126,7 @@ export async function installCircle({video,readyCamera,frontFacing,selectedWords
       while(queue.length){
         const frame=queue.shift(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),75000);
         try{
-          const response=await fetch('/camera-captions/analyze?model=inkling&max_words='+scan.words+'&spatial='+(scan.spatialDomain??'indoor')+'&fov='+scan.fov,
+          const response=await fetch('/camera-captions/analyze?model=inkling&max_words='+scan.words+'&language='+(scan.language??'de')+'&spatial='+(scan.spatialDomain??'indoor')+'&fov='+scan.fov,
             {method:'POST',headers:{'Content-Type':'image/jpeg'},body:frame.photo,signal:controller.signal});
           if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Server returned HTTP '+response.status+'. Retry this view.');
           const data=await response.json();

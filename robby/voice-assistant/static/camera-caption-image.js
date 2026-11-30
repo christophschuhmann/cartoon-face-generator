@@ -1,11 +1,11 @@
-import {paintSpatial,spatialLines} from './camera-spatial.js';
+import {paintSpatial,spatialLines} from './camera-spatial.js?v=spatial-2';
 export const colors=['#d9f685','#8ce6df','#ffc38e','#c7bcff','#ffe98b','#ffb9cb','#9fdbc3','#b7d9ff'];
 export function distance(obj){
   const surface=obj.distance_basis==='image_surface';
-  if(obj.distance_m==null)return surface?'Entfernung zur Bildfläche unklar':'Entfernung unklar';
-  const estimate='ca. '+new Intl.NumberFormat('de',{maximumSignificantDigits:2}).format(obj.distance_m)+' m';
-  const method=obj.distance_source==='metric_depth'?' · Tiefenmodell':obj.distance_source==='caption'?' · Caption-Schätzung':'';
-  return (surface?estimate+' bis zur Bildfläche':estimate)+method+(obj.depth_mixed?' · uneinheitliche Tiefe':'');
+  if(obj.distance_m==null)return surface?'Distance to picture surface unknown':'Distance unknown';
+  const estimate='~'+new Intl.NumberFormat('en',{maximumSignificantDigits:2}).format(obj.distance_m)+' m';
+  const method=obj.distance_source==='metric_depth'?' · depth model':obj.distance_source==='caption'?' · caption estimate':'';
+  return (surface?estimate+' to picture surface':estimate)+method+(obj.depth_mixed?' · mixed depth':'');
 }
 export const jpeg=(canvas,quality=.91)=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export failed.')),'image/jpeg',quality));
 
@@ -54,7 +54,7 @@ export async function annotated(photo,result){
       textBlock(obj.caption,'23px system-ui',32,'#3b493f',53);y+=13;
     });
     for(const line of spatialLines(result))textBlock(line,'23px system-ui',32,'#214842',48);
-    textBlock('Robby Camera Captions  ·  '+result.model+'  ·  Entfernungen geschätzt','19px system-ui',26,'#506351');
+    textBlock('Robby Camera Captions  ·  '+result.model+'  ·  estimated distances','19px system-ui',26,'#506351');
     canvas.width=width;canvas.height=y+12;
     ctx.fillStyle='#f7f7ef';ctx.fillRect(0,0,width,canvas.height);
     ctx.drawImage(image,0,0,width,height);

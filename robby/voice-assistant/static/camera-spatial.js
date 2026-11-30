@@ -1,33 +1,20 @@
 const handBones=[[0,1,2,3,4],[0,5,6,7,8],[5,9,13,17,0],[9,10,11,12],[13,14,15,16],[17,18,19,20]];
-function targetText(cue,objects){
-  if(cue.match==='possible_target' && objects[cue.target_index])return 'mögliches Ziel: '+objects[cue.target_index].name;
-  return {ambiguous:'mehrere mögliche Ziele',no_visible_target:'kein eindeutiges Ziel im Bild',
-    toward_camera:'ungefähr zur Kamera',direction_only:'nur Richtung erkennbar'}[cue.match] || '';
-}
-function direction(vector){
-  if(!vector)return '';
-  const [x,y]=vector,parts=[];
-  if(Math.abs(x)>.19)parts.push(x>0?'rechts':'links');
-  if(Math.abs(y)>.19)parts.push(y>0?'oben':'unten');
-  return parts.length?'nach '+parts.join(' '):'ungefähr geradeaus';
+function historical(cue,objects){
+  if(cue.match==='possible_target' && objects[cue.target_index])return 'possible target '+objects[cue.target_index].name;
+  return {ambiguous:'ambiguous targets',no_visible_target:'no clear target in the photo',toward_camera:'toward the camera',
+    direction_only:'direction only'}[cue.match] || (cue.status==='no_pointing'?'no clear pointing gesture':'direction unresolved');
 }
 export function spatialLines(result){
   const s=result?.spatial;if(!s)return [];
-  if(s.status==='unavailable')return ['Lokale Bildanalyse nicht verfügbar. Entfernungen stammen aus der Bildbeschreibung.'];
+  if(s.status==='unavailable')return ['Local image analysis unavailable. Distances come from the caption model.'];
   const lines=[];
-  for(const [i,f] of s.faces.entries()){
-    const text=f.status==='uncertain'?'Augen oder Kopfhaltung nicht sicher auswertbar':
-      f.match==='toward_camera'?targetText(f,result.objects):direction(f.vector)+' · '+targetText(f,result.objects);
-    lines.push('Blick '+(i+1)+' · '+text);
+  for(const [label,cues] of [['Gaze',s.faces],['Hand',s.hands]]){
+    for(const [i,cue] of (cues||[]).entries())lines.push(cue.statement || label+' '+(i+1)+' · '+historical(cue,result.objects));
   }
-  for(const [i,h] of s.hands.entries()){
-    const text=h.status==='pointing'?'Zeigegeste · '+targetText(h,result.objects):
-      h.status==='foreshortened'?'Zeigefinger verkürzt, Richtung unklar':'keine eindeutige Zeigegeste';
-    lines.push('Hand '+(i+1)+' · '+text);
-  }
-  if(!lines.length && !s.people_error)lines.push('Kein auswertbares Gesicht und keine Hand erkannt.');
-  if(s.people_error)lines.push('Blick- und Handanalyse nicht verfügbar.');
-  if(s.depth_error)lines.push('Lokale Tiefenschätzung nicht verfügbar.');
+  for(const agreement of s.agreements||[])lines.push(agreement.statement);
+  if(!lines.length && !s.people_error)lines.push('No usable face or hand detected.');
+  if(s.people_error)lines.push('Gaze and hand analysis unavailable.');
+  if(s.depth_error)lines.push('Local depth unavailable.');
   return lines;
 }
 export function paintSpatial(ctx,result,w,h){
@@ -50,6 +37,18 @@ export function paintSpatial(ctx,result,w,h){
     path([p,end],color,1.8*scale);
     path([[end[0]-a*(x+.55*y),end[1]-a*(y-.55*x)],end,[end[0]-a*(x-.55*y),end[1]-a*(y+.55*x)]],color,1.8*scale);
   }
+  function ray(cue,p,color){
+    if(!cue.ray_end || ['near_camera','toward_camera'].includes(cue.match))return;
+    const end=pixel(cue.ray_end);
+    ctx.setLineDash([4*scale,4*scale]);path([p,end],color,scale);ctx.setLineDash([]);
+    arrow(p,end[0]-p[0],end[1]-p[1],.12*Math.min(w,h),color);
+    const candidate=cue.candidates?.[0];
+    if(cue.match!=='possible_target' || !candidate?.point)return;
+    const point=pixel(candidate.point),dx=end[0]-p[0],dy=end[1]-p[1];
+    const along=Math.max(0,Math.min(1,((point[0]-p[0])*dx+(point[1]-p[1])*dy)/(dx*dx+dy*dy||1)));
+    path([[p[0]+along*dx,p[1]+along*dy],point],color,scale);
+    ctx.beginPath();ctx.arc(...point,3*scale,0,2*Math.PI);ctx.strokeStyle=color;ctx.lineWidth=2*scale;ctx.stroke();
+  }
   function tag(p,txt,color){
     ctx.font='bold '+Math.max(10,5*scale)+'px system-ui';
     const width=ctx.measureText(txt).width+4*scale,height=Math.max(13,7*scale);
@@ -61,13 +60,15 @@ export function paintSpatial(ctx,result,w,h){
     const pts=hand.points.map(pixel),c='#ffcd63';
     for(const chain of handBones)path(chain.map(j=>pts[j]),c,scale);
     for(const [x,y] of pts){ctx.beginPath();ctx.arc(x,y,1.25*scale,0,2*Math.PI);ctx.fillStyle=c;ctx.fill();}
-    if(hand.status==='pointing')arrow(pts[8],pts[8][0]-pts[5][0],pts[8][1]-pts[5][1],.19*Math.min(w,h),c);
+    if(hand.ray_end)ray(hand,pts[8],c);
+    else if(hand.status==='pointing' && !hand.statement)arrow(pts[8],pts[8][0]-pts[5][0],pts[8][1]-pts[5][1],.19*Math.min(w,h),c);
     tag(pts[0],'H'+(i+1),c);
   }
   for(const [i,face] of s.faces.entries()){
     const p=pixel(face.origin),c='#63f3ee';
     ctx.beginPath();ctx.arc(...p,2.5*scale,0,2*Math.PI);ctx.strokeStyle='#122c2e';ctx.lineWidth=2*scale;ctx.stroke();ctx.fillStyle=c;ctx.fill();
-    if(face.vector && face.match!=='toward_camera')arrow(p,face.vector[0],-face.vector[1],.16*Math.min(w,h),c);
+    if(face.ray_end)ray(face,p,c);
+    else if(!face.statement && face.vector && face.match!=='toward_camera')arrow(p,face.vector[0],-face.vector[1],.16*Math.min(w,h),c);
     tag(p,'G'+(i+1),c);
   }
   ctx.restore();
@@ -81,7 +82,7 @@ export function addSpatial(photo,notes,result){
   }
   const group=document.createElement('div');group.className='spatial-notes';
   const header=document.createElement('h3');header.textContent='Gaze & hands';group.append(header);
-  for(const line of spatialLines(result)){const p=document.createElement('p');p.lang='de';p.textContent=line;group.append(p);}
+  for(const line of spatialLines(result)){const p=document.createElement('p');p.lang='en';p.textContent=line;group.append(p);}
   if(Number.isFinite(s.local_ms)){
     const times=document.createElement('small');times.textContent=(s.domain==='outdoor'?'Outdoor':'Indoor')+' depth · '+(s.device==='cuda'?'GPU':s.device==='cpu'?'CPU':'unavailable')+' · '+
       [ ['depth',s.depth_ms],['gaze',s.gaze_ms],['hands',s.hands_ms],['parallel total',s.local_ms] ].filter(([,ms])=>Number.isFinite(ms)).map(([label,ms])=>label+' '+Math.round(ms)+' ms').join(' · ');

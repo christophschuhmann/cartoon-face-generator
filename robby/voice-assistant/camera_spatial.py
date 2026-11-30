@@ -88,71 +88,185 @@ def targets(objects,origin):
         yield i,o
 
 
-def choose(cue,ranked,margin):
-    ranked.sort()
-    if not ranked:
-        cue["match"]="no_visible_target"
-    elif len(ranked)>1 and ranked[1][0]-ranked[0][0]<margin:
+def angle(a,b):
+    return math.degrees(math.acos(float(np.clip(normalized(a)@normalized(b),-1,1))))
+
+
+def nearest_direction(origin,direction,corners):
+    """Closest direction on a rectangular patch. Test four edges and the interior plane hit in 3D."""
+    candidates=list(corners)
+    for p,q in zip(corners,np.roll(corners,-1,axis=0)):
+        u=p-origin;edge=q-p
+        a=direction@u;b=direction@edge;c=u@u;d=u@edge;e=edge@edge
+        denominator=a*e-b*d
+        if abs(denominator)>1e-10:
+            t=(b*c-a*d)/denominator
+            if 0<t<1:
+                candidates.append(p+t*edge)
+    if len(origin)==3 and abs(direction[2])>1e-8:
+        t=(corners[0][2]-origin[2])/direction[2]
+        hit=origin+direction*t
+        if t>0 and inside(hit[:2],[*corners.min(0)[:2],*corners.max(0)[:2]]):
+            candidates.append(hit)
+    valid=[(angle(p-origin,direction),float(np.linalg.norm(p-origin)),p)
+           for p in candidates if (p-origin)@direction>1e-7]
+    return min(valid,key=lambda c:(round(c[0],6),c[1])) if valid else None
+
+
+def corners(box):
+    x,y,r,b=box
+    return np.array([[x,y],[r,y],[r,b],[x,b]],dtype=float)
+
+
+def pixel_point(p):
+    return np.round(p,1).tolist()
+
+
+def ray_end(origin,direction):
+    ranges=[(edge-source)/delta for source,delta in zip(origin,direction)
+            if abs(delta)>1e-8 for edge in [1000 if delta>0 else 0]]
+    return pixel_point(origin+direction*max(0,min(ranges))) if ranges else pixel_point(origin)
+
+
+def select_target(cue, candidates, margin, missing):
+    candidates.sort(key=lambda c:c["cost"])
+    cue["match"]=missing
+    if not candidates:
+        return
+    cue["candidates"]=[{k:v for k,v in c.items() if k!="cost"} for c in candidates[:3]]
+    if len(candidates)>1 and candidates[1]["cost"]-candidates[0]["cost"]<margin:
         cue["match"]="ambiguous"
     else:
-        cue.update(match="possible_target",target_index=ranked[0][1])
+        cue.update(match="possible_target",target_index=candidates[0]["index"])
 
 
-def match_hand(hand,objects,grid,aspect):
-    if hand["status"]!="pointing":
+def local_z(grid,p):
+    if grid is None:
+        return None
+    values=central_depth(grid,[*np.maximum(0,p-12),*np.minimum(1000,p+12)])
+    if values is not None and values[2]-values[0]<=max(.28,.4*values[1]):
+        return values[1]
+
+
+def match_hand(hand,objects,grid,aspect,fov=65):
+    if hand["status"] not in ("pointing","foreshortened"):
         return
-    points=np.array(hand["points"]);tip=points[8];base=points[5]
-    scale=np.array([1.,aspect]);direction=normalized((tip-base)*scale)
-    z=central_depth(grid,[*np.maximum(0,tip-10),*np.minimum(1000,tip+10)]) if grid is not None else None
-    hits=[]
-    for i,o in targets(objects,points[0]):
-        box=np.array(o["box"])
-        # Reject the arm, clothing or a person containing the pointing hand.
-        if inside(base,box) and o.get("role")=="person":
+    pts=np.array(hand["points"]);tip=pts[8];scale=np.array([1.,aspect])
+    world=hand.get("world_direction")
+    lens_angle=angle(world,-camera_ray(tip,aspect,fov)) if world is not None else 180
+    if world is not None:
+        hand["camera_offset_deg"]=round(lens_angle,1)
+    if hand["status"]=="foreshortened" or lens_angle<=12:
+        hand["match"]="toward_camera" if lens_angle<=12 else "near_camera" if lens_angle<=23 else "direction_only"
+        return
+    direction=normalized((tip-(.65*pts[6]+.35*pts[5]))*scale)
+    hand["ray_end"]=ray_end(tip,direction/scale)
+    z=local_z(grid,tip)
+    ranked=[]
+    for i,obj in targets(objects,pts[0]):
+        box=obj["box"]
+        if obj.get("role")=="person" and inside(pts[5],box):
             continue
-        lo,hi=box[:2]*scale,box[2:]*scale
-        origin=tip*scale
         if inside(tip,box):
-            if o.get("role") in ("surface","object") and (z is None or not o.get("depth_z_m") or
-                    abs(z[1]-o["depth_z_m"])<.22+.18*z[1]):
-                hits.append((0.,i))
+            if obj.get("role") not in ("surface","object"):
+                continue
+            # A foreground fingertip can also visually overlap a distant object.
+            if z and obj.get("depth_z_m") and abs(z-obj["depth_z_m"])>.22+.18*z:
+                continue
+            ranked.append(dict(index=i,method="fingertip_overlap",angle_deg=0.,point=pixel_point(tip),cost=-3.))
             continue
-        # Slab intersection with the forward ray in aspect-corrected image coordinates.
-        safe=np.where(np.abs(direction)>1e-8,direction,1e-8)
-        t0,t1=(lo-origin)/safe,(hi-origin)/safe
-        entry=max(0.,np.minimum(t0,t1).max());exit_=np.maximum(t0,t1).min()
-        if exit_>entry and entry<600:
-            hits.append((20+entry,i))
-    choose(hand,hits,12.)
+        hit=nearest_direction(tip*scale,direction,corners(box)*scale)
+        if hit is None:
+            continue
+        error,along,point=hit
+        if error>9:
+            continue
+        ranked.append(dict(index=i,method="ray_crossing" if error<.01 else "near_ray",angle_deg=round(error,1),
+                           point=pixel_point(point/scale),cost=error+.008*along))
+    select_target(hand,ranked,1.6,"near_camera" if lens_angle<=23 else "no_visible_target")
 
 
 def match_gaze(face,objects,grid,aspect,fov):
     if face["status"]!="direction":
         return
-    v=np.array(face["vector"])
-    # The reference implementation maps (0,0,-1) to zero horizontal and vertical gaze angles.
-    if -v[2]>math.cos(math.radians(13)):
-        face["match"]="toward_camera";return
-    o=np.array(face["origin"])
-    depth=central_depth(grid,[*np.maximum(o-12,0),*np.minimum(o+12,1000)]) if grid is not None else None
-    if depth is None:
-        face["match"]="direction_only";return
-    eye=camera_ray(o,aspect,fov)*depth[1]
-    forward=normalized(eye);right=normalized(np.cross([0.,1.,0.],forward));down=np.cross(forward,right)
+    v=normalized(np.asarray(face["vector"]));o=np.array(face["origin"])
+    offset=angle(v,np.array([0.,0.,-1.]))
+    face["camera_offset_deg"]=round(offset,1)
+    eye_ray=camera_ray(o,aspect,fov)
+    forward=normalized(eye_ray);right=normalized(np.cross([0.,1.,0.],forward));down=np.cross(forward,right)
     gaze=normalized(right*v[0]-down*v[1]+forward*v[2])
+    # Differentiate perspective projection at the eye, even when depth is missing.
+    tangent=(gaze[:2]-eye_ray[:2]*gaze[2])/[1.,aspect]
+    if offset>12:
+        face["ray_end"]=ray_end(o,tangent)
+    z=local_z(grid,o)
     ranked=[]
-    for i,obj in targets(objects,o):
-        if not obj.get("depth_z_m") or obj.get("depth_mixed") or inside(o,obj["box"]):
+    if z is not None:
+        eye=eye_ray*z
+        for i,obj in targets(objects,o):
+            depth=obj.get("depth_z_m")
+            if not depth or obj.get("depth_mixed") or inside(o,obj["box"]):
+                continue
+            patch=np.stack([camera_ray(p,aspect,fov)*depth for p in corners(obj["box"])])
+            hit=nearest_direction(eye,gaze,patch)
+            if hit is None:
+                continue
+            error,metres,point=hit
+            # Inside the camera cone, an object must be closer than the eye and beat the lens in angle.
+            tolerance=4 if offset<=12 else min(16,offset-4) if offset<=22 else 16
+            if metres<.08 or error>tolerance or (offset<=22 and depth>=.9*z):
+                continue
+            uv=(point[:2]/point[2]/(camera_ray([1000,1000],aspect,fov)[:2])+1)*500
+            ranked.append(dict(index=i,method="depth_ray_crossing" if error<.01 else "near_depth_ray",
+                               angle_deg=round(error,1),point=pixel_point(uv),cost=error))
+    fallback=("toward_camera" if offset<=12 else "near_camera" if offset<=22
+              else "direction_only" if z is None else "no_visible_target")
+    select_target(face,ranked,4.,fallback)
+
+
+def describe_cues(payload,objects):
+    groups={}
+    for kind,items in (("Gaze",payload.get("faces",[])),("Hand",payload.get("hands",[]))):
+        for number,cue in enumerate(items,1):
+            origin=cue["origin"] if kind=="Gaze" else cue["points"][0]
+            owners=[i for i,obj in enumerate(objects) if obj.get("role")=="person" and
+                    obj.get("distance_basis")!="image_surface" and inside(origin,obj["box"])]
+            label=f"{kind} {number}"
+            if len(owners)==1:
+                owner=owners[0];cue["person_index"]=owner
+                label+=f" (person in box {owner+1})"
+                groups.setdefault(owner,[]).append((kind,number,cue))
+            match=cue.get("match")
+            if match=="possible_target":
+                c=cue["candidates"][0];name=objects[c["index"]]["name"]
+                reason={"fingertip_overlap":"the fingertip overlaps the box in the photo",
+                        "ray_crossing":"the extended finger line crosses the box",
+                        "depth_ray_crossing":"the gaze ray crosses the box at its estimated depth"}.get(c["method"])
+                if reason is None:
+                    reason=f'the closest box direction is {c["angle_deg"]:.1f}° from the estimated ray'
+                message=f'possibly {"looking" if kind=="Gaze" else "pointing"} at {name} (box {c["index"]+1}). Evidence: {reason}.'
+            elif match=="ambiguous":
+                first,second=cue["candidates"][:2]
+                message=f'ambiguous between {objects[first["index"]]["name"]} and {objects[second["index"]]["name"]}.'
+            elif match in ("near_camera","toward_camera"):
+                desc="toward the lens" if match=="toward_camera" else "near the lens, possibly past the camera"
+                message=f'{desc} (estimated offset {cue["camera_offset_deg"]:.1f}°).'
+            else:
+                message={"no_visible_target":"no supported object along this direction in the photo.",
+                         "direction_only":"target unresolved from this view."}.get(match,
+                         "no clear pointing gesture." if kind=="Hand" else "eye direction unresolved.")
+            cue["statement"]=f"{label} — {message}"
+    payload["agreements"]=[]
+    for person,items in groups.items():
+        eyes=[(n,c) for k,n,c in items if k=="Gaze"]
+        if len(eyes)!=1:
             continue
-        x,y,r,b=obj["box"];angles=[]
-        for fx,fy in ((.5,.5),(.25,.25),(.75,.25),(.25,.75),(.75,.75)):
-            point=[x+(r-x)*fx,y+(b-y)*fy]
-            line=camera_ray(point,aspect,fov)*obj["depth_z_m"]-eye
-            if np.linalg.norm(line)>.08:
-                angles.append(math.degrees(math.acos(np.clip(np.dot(normalized(line),gaze),-1,1))))
-        if angles and min(angles)<20:
-            ranked.append((min(angles),i))
-    choose(face,ranked,5.)
+        number,face=eyes[0]
+        for kind,n,hand in items:
+            if kind=="Hand" and face.get("target_index") is not None and face["target_index"]==hand.get("target_index"):
+                i=face["target_index"]
+                payload["agreements"].append(dict(person_index=person,target_index=i,face=number,hand=n,
+                    statement=f'Gaze {number} and hand {n} both suggest {objects[i]["name"]} for the person in box {person+1}.'))
 
 
 def check_box_units(objects, faces, hands):
@@ -164,9 +278,9 @@ def check_box_units(objects, faces, hands):
         box=obj["box"]
         if min(box[2:])>100:continue
         name=obj["name"].casefold()
-        if any(token in name for token in ("hand","händ","finger","daumen","faust")):
+        if any(token in name for token in ("hand","händ","finger","daumen","faust","thumb","fist")):
             anchors=[hand["points"][9] for hand in hands]
-        elif obj.get("role")=="person" or any(token in name for token in ("gesicht","kopf")):
+        elif obj.get("role")=="person" or any(token in name for token in ("gesicht","kopf","face","head")):
             anchors=[face["origin"] for face in faces]
         else:
             continue
@@ -222,8 +336,9 @@ def attach_spatial(result,local,fov):
             for field in ("depth_z_m","depth_iqr_m","depth_mixed","distance_source","distance_m"):
                 if field in parent:obj[field]=parent[field]
     for hand in local.get("hands",[]):
-        match_hand(hand,objects,grid,aspect)
+        match_hand(hand,objects,grid,aspect,fov)
     for face in local.get("faces",[]):
         match_gaze(face,objects,grid,aspect,fov)
+    describe_cues(payload,objects)
     payload.update(status="partial" if "depth_error" in local or "people_error" in local else "ready",fov_deg=fov)
     result["spatial"]=payload

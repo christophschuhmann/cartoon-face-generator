@@ -57,3 +57,51 @@ def test_horizontal_only_percent_box_keeps_correct_vertical_axis():
     check_box_units(boxes,[{"origin":[460,265]}],[{"points":[[600,590]]*21}])
     assert boxes[0]["box"]==[130,4,660,998]
     assert boxes[1]["box"]==[520,480,720,770]
+
+
+def right_hand():
+    points=[[300,500]]*21
+    points[6]=[360,500];points[8]=[400,500]
+    return {"points":points,"status":"pointing"}
+
+
+def test_forward_cone_handles_near_miss_and_rejects_behind_and_far_side():
+    hand=right_hand()
+    objs=[detection("Book","object",[550,516,610,560]), detection("Cup","object",[150,500,200,520]),
+          detection("Chair","object",[600,700,690,720])]
+    match_hand(hand,objs,None,1)
+    assert hand["target_index"]==0 and hand["candidates"][0]["method"]=="near_ray"
+    assert 3<hand["candidates"][0]["angle_deg"]<6 and hand["ray_end"]==[1000,500]
+    hand=right_hand();match_hand(hand,objs[1:],None,1)
+    assert hand["match"]=="no_visible_target"
+
+
+def test_foreshortened_finger_lens_and_inconclusive():
+    from camera_spatial import camera_ray
+    hand=right_hand();hand["status"]="foreshortened"
+    hand["world_direction"]=-camera_ray(hand["points"][8],1,65)
+    match_hand(hand,[],None,1);assert hand["match"]=="toward_camera"
+    hand=right_hand();hand["status"]="foreshortened"
+    match_hand(hand,[],None,1);assert hand["match"]=="direction_only"
+
+
+def test_gaze_just_past_lens_and_sideways_with_depth():
+    eye={"origin":[500,500],"status":"direction","vector":[.30,0,-.954]}
+    match_gaze(eye,[],None,1,65);assert eye["match"]=="near_camera"
+    # Eye at z=2 m, object plane at z=1 m and x=0.38 m.
+    eye={"origin":[500,500],"status":"direction","vector":[.38,0,-1]}
+    box=detection("Cup","object",[770,460,820,540],depth_z_m=1.)
+    match_gaze(eye,[box],np.full((200,200),1000),1,65)
+    assert eye["target_index"]==0 and eye["candidates"][0]["method"]=="depth_ray_crossing"
+
+
+def test_agreement_requires_unique_person_for_both_origins():
+    from camera_spatial import describe_cues
+    person=detection("Reader","person",[200,100,580,650])
+    book=detection("Book","object",[700,500,900,700])
+    hand=right_hand();hand.update(match="possible_target",target_index=1,candidates=[dict(index=1,method="ray_crossing")])
+    face=dict(origin=[400,250],match="possible_target",target_index=1,candidates=[dict(index=1,method="depth_ray_crossing")])
+    scene={"faces":[face],"hands":[hand]}
+    describe_cues(scene,[person,book]);assert len(scene["agreements"])==1 and "Book" in face["statement"]
+    describe_cues(scene,[person,book,detection("Second person","person",[210,150,570,640])])
+    assert not scene["agreements"]

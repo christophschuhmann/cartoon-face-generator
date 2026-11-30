@@ -126,7 +126,8 @@ class People:
         for marks,world in zip(found.hand_landmarks,found.hand_world_landmarks):
             xy=np.array([[p.x*w,p.y*h] for p in marks])
             xyz=np.array([[p.x,p.y,p.z] for p in world])
-            hands.append({"points":image1000(xy,w,h),"status":pointing(xyz,xy)})
+            hands.append({"points":image1000(xy,w,h),"status":pointing(xyz,xy),
+                          "world_direction":np.round(unit(xyz[8]-(.65*xyz[6]+.35*xyz[5])),4).tolist()})
         return {"faces":faces,"hands":hands,"gaze_ms":face_ms,"hands_ms":millis(t)}
 
 

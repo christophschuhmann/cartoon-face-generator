@@ -20,7 +20,32 @@ Metric models and their domain limits are documented in the [indoor card](https:
 
 Depth input preserves aspect ratio, using a 518-pixel short edge and a 784-pixel long-edge cap, rounded to patch multiples. For each box, the median of its central 40% along both axes gives `depth_z_m`. The interquartile interval is in `depth_iqr_m`. The API converts axial depth to the radial `distance_m` used by Robby's voxel map, using the box center, image aspect and horizontal field of view. Single photos assume 65°. Sweeps use the lens setting selected before capture. When the central depths vary widely the UI labels the caption-based fallback. A depicted subject inherits its identified print or screen surface's range. The original caption estimate is preserved as `caption_distance_m`. The raw model reply also remains available. Provider box-unit mismatches can be corrected when independently localized eyes or hands support rescaling.
 
-The amber skeleton shows measured hand-landmark predictions. A straight index with other fingers curled can generate a pointing ray. A foreshortened finger, unresolved overlap or missing target can leave the target unassigned. Cyan shows the gaze estimate. Tiny or occluded eyes are marked uncertain. Camera-facing gaze gets a marker; it does not receive an arbitrary object. For lateral gaze the algorithm compares the estimated 3D gaze direction with candidate object regions using their depths. Targets are hypotheses about the photo. Reflections, posters, transparent objects, camera optics, perspective and unrelated objects along the same ray can all produce errors.
+The amber skeleton shows hand-landmark predictions. A straight index with other fingers curled can generate a pointing ray. A foreshortened finger, unresolved overlap or missing target can leave the target unassigned. Cyan shows the gaze estimate. Tiny or occluded eyes are marked uncertain. Camera-facing gaze gets a marker; it does not receive an arbitrary object. For lateral gaze the algorithm compares the estimated 3D gaze direction with candidate object regions using their depths. Targets are hypotheses about the photo. Reflections, posters, transparent objects, camera optics, perspective and unrelated objects along the same ray can all produce errors.
+
+## Which object fits a direction?
+
+The captioner proposes up to eight boxes. Local geometry runs independently of the captions' claims about attention. The dotted rays and numbered boxes refer to the original frame. The method uses the following steps.
+
+```text
+for each extended index finger:
+    start at the fingertip
+    extend the direction from the index base and middle joint through the tip
+    compare each eligible box with the forward ray in aspect-correct image coordinates
+    keep fingertip overlaps at a compatible depth, ray crossings and misses within 9 degrees
+    rank by angular miss plus a small projected-distance cost
+for each usable pair of eyes:
+    transform the gaze vector into camera coordinates
+    form a 3D rectangle for each candidate at its estimated axial depth
+    find the smallest angle to any point of that rectangle
+    compare plausible targets with each other and with the direction of the lens
+if two objects score similarly: report ambiguity
+if no object is supported: report lens direction, direction only or no visible target
+if hand and gaze independently pick one box and have a unique common owner: report agreement
+```
+
+The normalized image coordinates span 0–1000 on each axis. The forward test considers interior intersections and extrema along the rectangle edges. The hand rank adds 0.008 per projected unit to the angle in degrees and requires a 1.6-point lead. Gaze compares angular errors up to 16° and requires a 4° lead. In the 12° lens cone, a visible foreground object must be closer to the camera than 90% of the eye's depth and fit within 4°. In the surrounding cone up to 22°, an object must also beat the lens direction by 4°. With a foreshortened finger, the hand-relative 3D joint direction can support a lens estimate up to 12°, or “near the lens” up to 23°. Otherwise its target stays unresolved. When fingertip depth is missing, apparent overlap is reported as overlap in the photograph. A viewer cannot infer physical contact from that alone. These thresholds are geometric heuristics with no probability calibration or measured angular accuracy.
+
+Each cue in the API carries an English `statement`. Object matches include a zero-based `target_index`; the visible statement uses one-based box numbers. A `candidates` array contains up to three geometrical hypotheses with the closest point, angular offset and method. A `ray_end` lets the overlay extend the direction to the frame edge. The optional `spatial.agreements` array records same-person, same-target corroboration. Old photos retain their original model output. New photos and scans default to English captions, with German available in the capture controls.
 
 ## Run the worker
 
