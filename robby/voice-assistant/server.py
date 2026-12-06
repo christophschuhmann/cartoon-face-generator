@@ -527,7 +527,7 @@ class RoboConversation(Conversation):
             enabled=data.endswith(':on')
             await self.input_isolation.set_buddy_mode(enabled)
             await self.buddy.configure(enabled);return
-        if data in ('buddy:browser:ready','buddy:browser:begin','buddy:browser:go','buddy:browser:stop','buddy:browser:cancel') and self.buddy:
+        if data in ('buddy:browser:ready','buddy:browser:begin','buddy:browser:go','buddy:browser:go-de','buddy:browser:stop','buddy:browser:cancel') and self.buddy:
             await self.buddy.browser_command(data.rsplit(':',1)[-1]);return
         if data=='retry:speech':
             if self.speaking or self.halting:
@@ -1038,6 +1038,17 @@ async def lfm3_analyze(request):
     except httpx.HTTPError:raise web.HTTPServiceUnavailable(text='Audio/video test service is unavailable')
 
 
+async def german_wake_asset(request):
+    name=request.match_info['name']
+    if name not in {'wakewords.js','config.json','wakewords.onnx'}:
+        raise web.HTTPNotFound()
+    # Repository layout, followed by the standalone training workspace layout.
+    for folder in (ROOT.parent/'wakewords/v2',ROOT.parent/'wakeword-training/v2'):
+        if (folder/name).is_file():
+            return web.FileResponse(folder/name,headers={'Cache-Control':'public, max-age=3600'})
+    raise web.HTTPNotFound(text='Install the German v2 wakeword bundle in robby/wakewords/v2.')
+
+
 async def desk_robot(request):
     if request.query.get('engine') != 'classic':
         return web.FileResponse(ROOT/'static/gemini-live.html', headers={'Cache-Control':'no-store'})
@@ -1150,6 +1161,7 @@ def main():
     from camera_captions import install as install_camera_captions
     install_camera_captions(app)
     app.router.add_get('/',index);app.router.add_get('/robo/',index)
+    app.router.add_get('/desk-robot/wakewords-de/v2/{name}',german_wake_asset)
     app.router.add_get('/desk-robot/',desk_robot)
     app.router.add_get('/desk-robot',lambda request:web.HTTPFound('/desk-robot/'))
     app.router.add_get('/api/state',state);app.router.add_get('/ws',socket)

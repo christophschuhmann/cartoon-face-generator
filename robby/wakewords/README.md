@@ -2,7 +2,7 @@
 
 ## Start with the second-generation model
 
-One local ONNX model detects both **Hey Robby** and **Los bitte**. The four-layer model is the accuracy-oriented release. A smaller two-layer export trades accuracy for lower compute. The existing app has its own Buddy wake/send/stop controls. These German packages can be used independently.
+One local ONNX model detects both **Hey Robby** and **Los bitte**. The four-layer model is the accuracy-oriented release. A smaller two-layer export trades accuracy for lower compute. The [Robby web room](../voice-assistant/GEMINI_LIVE.md#german-wakewords-in-the-web-room) uses the four-layer model by default. It also offers the earlier English Buddy commands and an open microphone. These packages can be used independently.
 
 - [Four-layer model and inference code](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-wakewords-de-v2/robby-wakewords-de-v2.zip) · [Two-layer alternative](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-wakewords-de-v2/robby-wakewords-de-v2-alternate.zip)
 - [Measured accuracy, false triggers and browser speed](v2/RESULTS.md) · [Training recipe, augmentations and evaluation splits](v2/README.md) · [Original training logs](training-logs/)

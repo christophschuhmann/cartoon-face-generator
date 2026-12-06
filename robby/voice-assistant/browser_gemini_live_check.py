@@ -13,7 +13,7 @@ import time
 from playwright.async_api import async_playwright
 
 FIXTURES = Path(__file__).resolve().parents[1] / 'buddy-test'
-WIRE_MIC = """navigator.mediaDevices.getUserMedia=async()=>{const dest=robo.ctx.createMediaStreamDestination();window.testMic=dest;return dest.stream};
+WIRE_MIC = """navigator.mediaDevices.getUserMedia=async constraints=>{if(!constraints.audio)throw new DOMException('No test camera','NotAllowedError');const dest=robo.ctx.createMediaStreamDestination();window.testMic=dest;return dest.stream};
 window.inject=async function(data){const raw=Uint8Array.from(atob(data),c=>c.charCodeAt(0)),x=new Float32Array(raw.buffer),ctx=robo.ctx,b=ctx.createBuffer(1,x.length+12000,16000);b.getChannelData(0).set(x);const s=ctx.createBufferSource();s.buffer=b;s.connect(testMic);await new Promise(r=>{s.onended=r;s.start()});s.disconnect()};"""
 
 
@@ -58,6 +58,7 @@ async def main(url, mode, backend):
                 assert await page.locator('#live-model').input_value() in ('inkling','gemini')
                 await page.locator('#live-model').select_option(backend)
                 await page.locator('#buddy-mode').set_checked(mode=='buddy')
+                if mode=='buddy': await page.select_option('#wake-language','en')
                 await page.click('#call')
                 await event_from(0,'live_ready')
                 if mode=='buddy':

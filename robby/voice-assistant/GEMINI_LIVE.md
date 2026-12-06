@@ -2,6 +2,21 @@
 
 Open `/desk-robot/`. A fresh browser selects **Inkling 2 Mini**. Use the selector above the avatar for **Gemini 4 Live**. The browser remembers an explicit choice. Direct links with `?engine=inkling` or `?engine=gemini` select that engine for the visit. Switching during a call opens a fresh session and reconnects the microphone. The classic interface remains at `?engine=classic`.
 
+### German wakewords in the web room
+
+A new browser opens with **Mit Weckwort sprechen** enabled and **Hey Robby · Los bitte** selected. Press **Gespräch starten**, allow the microphone and wait for **Warte auf Hey Robby**. Say **Hey Robby**, wait for the red recording indicator, ask your question and say **Los bitte**. The browser sends the buffered microphone audio only at that point. **Aufnahme verwerfen** discards the pending recording. **Antwort stoppen** stops playback. The language selector also offers the earlier English commands. Unchecking the wakeword switch enables the selected engine’s open-microphone mode.
+
+The browser downloads the four-block German v2 checkpoint once per worker session. A dedicated worker runs the released ONNX listener on 16 kHz microphone audio at 160 ms intervals. It uses the published thresholds and confirmation counts. A bounded audio ring absorbs brief scheduling delays. A worker that falls over a second behind resets its history and resumes from recent audio. Inkling confirms the German send phrase in ASR and removes it before passing the question to the model. An uncertain confirmation keeps the recording open for another attempt. Gemini Live receives an explicit activity turn and knows the German control words. [Model, training and accuracy measurements](../wakewords/v2/RESULTS.md)
+
+From `robby/voice-assistant`, run the public Chromium check with a clean German WAV of a known question. For example, if it asks “Wie viel ist zwei plus zwei?”, use:
+
+```sh
+uv run --isolated --with playwright python browser_german_wake_check.py https://YOUR-HOST/desk-robot/ --question question.wav --expect-answer 'vier|4'
+uv run --isolated --with playwright python browser_german_wake_check.py https://YOUR-HOST/desk-robot/ --engine gemini --question question.wav --expect-answer 'vier|4'
+```
+
+The check uses a synthetic microphone, the released command fixtures, the actual hosted model and returned audio packets. It checks an ignored near-match, discard, reactivation, local buffering and submission. A physical phone microphone requires a separate field test.
+
 ## Inkling with the original Mira voice
 
 The same-origin WebSocket at `/desk-robot/inkling/ws` uses Robby's existing speech and tools pipeline. TYGER follows the microphone and the final recognizer is Parakeet Redux. The server sends text and enabled memory through OpenRouter to `thinkingmachines/inkling-2-mini`. OpenRouter sorts eligible endpoints by latency with provider fallback enabled. Its server credential stays on the server. Gemini's alternative sends audio directly through the Google Live relay.

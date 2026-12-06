@@ -10,9 +10,10 @@
 <section class="stage" aria-label="Robby und Mikrofon">
 <div id="avatar" aria-label="Animierter Roboter"></div>
 <div class="console"><div class="statusline"><span class="lamp" id="lamp"></span><strong id="status" role="status">Mikrofon aus</strong></div>
-<label class="switch"><input type="checkbox" id="buddy-mode"> „Hey Buddy“ verwenden</label>
+<label class="switch"><input type="checkbox" id="buddy-mode" checked> Mit Weckwort sprechen</label>
+<label id="wake-language-label" for="wake-language">Sprachbefehle <select id="wake-language"><option value="de">Hey Robby · Los bitte</option><option value="en">Hey Buddy · Go Buddy · Stop Buddy</option></select></label>
 <p id="guide"></p>
-<div class="buttons"><button id="call" disabled>Gespräch starten</button><button id="interrupt" class="secondary" disabled>Antwort stoppen</button><button type="button" class="secondary" id="speech-retry" hidden>Sprachausgabe erneut versuchen</button></div></div>
+<div class="buttons"><button id="call" disabled>Gespräch starten</button><button type="button" class="secondary" id="wake-discard" hidden>Aufnahme verwerfen</button><button id="interrupt" class="secondary" disabled>Antwort stoppen</button><button type="button" class="secondary" id="speech-retry" hidden>Sprachausgabe erneut versuchen</button></div></div>
 </section>
 <section class="chat"><h2>Gespräch</h2><p id="empty">Probiere „Mach einen Salto“ oder „Was gibt es heute in den Nachrichten?“.</p>
 <ol id="turns" aria-label="Gesprächsverlauf"></ol>
@@ -58,4 +59,4 @@
 <select id="settings-category"><option value="model-settings">Spracherkennung und schnelle Antworten</option><option value="tts-model-controls">Stimme und Sprachsynthese</option><option value="conversation-options">Sprechpausen und Unterbrechen</option><option value="recognition-settings">Sprechererkennung und Stimmfilter</option><option value=".people-panel">Personen und Referenzbilder</option><option value="social-profiles">Gespeicherte Sprecherprofile</option><option value="environment-settings">Umgebung und proaktives Zuhören</option><option value="avatar-action-controls">Gesten, Grimassen und Persönlichkeit</option><option value="verification-controls">Prüfung der Sprachausgabe</option><option value="camera-settings">Kamera und Blickkontakt</option><option value=".gaze-controls">Blickkontakt kalibrieren</option><option value="advanced-settings">Animation und Diagnose</option></select>
 <div id="settings-host"></div><a href="/speaker-training/">Sprechertraining öffnen</a></details>
 <section id="classic-workspace" hidden><div class="workspace-title"><h3>Klassisches Gespräch</h3><button class="secondary" id="classic-close">Zur Live-Stimme wechseln</button></div><div id="classic-host"></div></section>
-</section></main><script type="module" src="/static/gemini-live.js?v=companion-1"></script><script type="module" src="/static/live-labs.js?v=inline-2"></script><script type="module" src="/static/room-scan-draft.js"></script></body></html>
+</section></main><script type="module" src="/static/gemini-live.js?v=de-wake-v2-1"></script><script type="module" src="/static/live-labs.js?v=inline-2"></script><script type="module" src="/static/room-scan-draft.js"></script></body></html>
