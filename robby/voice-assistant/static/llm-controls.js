@@ -3,8 +3,8 @@ export class LLMControls{
  constructor(client){
   this.client=client;this.model=document.getElementById('llm-model');this.provider=document.getElementById('llm-provider');this.status=document.getElementById('llm-status');
   this.desired={model:'gemma26',provider:'local'};this.current=null;this.connected=false;this.hasSaved=false;
-  try{const saved=JSON.parse(localStorage.getItem('robby.llmSelection'));if(saved&&['qwen','local','gemma12','gemma26'].includes(saved.model)){this.desired=saved;this.hasSaved=true;}if(!localStorage.getItem('robby.gemma26Default20261120')){this.desired={model:'gemma26',provider:'local'};this.hasSaved=true;localStorage.setItem('robby.llmSelection',JSON.stringify(this.desired));localStorage.setItem('robby.gemma26Default20261120','1');}}catch{}
-  this.model.onchange=()=>{this.desired={model:this.model.value,provider:this.model.value==='qwen'?(this.catalog?.default?.model==='qwen'?this.catalog.default.provider:'nebius/fp4'):'local'};this.render();this.apply();};
+  try{const saved=JSON.parse(localStorage.getItem('robby.llmSelection'));if(saved?.model){this.desired=saved;this.hasSaved=true;}}catch{}
+  this.model.onchange=()=>{this.desired={model:this.model.value,provider:this.model.value==='qwen'?(this.catalog?.default?.model==='qwen'?this.catalog.default.provider:'nebius/fp4'):(this.model.value==='inkling'?'auto':'local')};this.render();this.apply();};
   this.provider.onchange=()=>{this.desired.provider=this.provider.value;this.apply();};
   document.getElementById('llm-key-use').onclick=async()=>{
    const input=document.getElementById('llm-personal-key'),value=input.value.trim();input.value='';
@@ -28,7 +28,7 @@ export class LLMControls{
  }
  render(){
   this.model.value=this.desired.model;
-  const rows=this.desired.model!=='qwen'?[{id:'local',label:'Local GPU'}]:this.catalog?.providers||[{id:'nebius/fp4',label:'Nebius · FP4'}];
+  const rows=this.desired.model==='inkling'?[{id:'auto',label:'Automatic · lowest latency'}]:this.desired.model!=='qwen'?[{id:'local',label:'Local '+(this.catalog?.local_device||'GPU')}]:this.catalog?.providers||[{id:'nebius/fp4',label:'Nebius · FP4'}];
   this.provider.replaceChildren(...rows.map(p=>new Option(p.label,p.id)));this.provider.value=this.desired.provider;this.provider.disabled=this.desired.model!=='qwen';
  }
  async apply(){
@@ -40,13 +40,13 @@ export class LLMControls{
  disconnected(){this.connected=false;this.current=null;document.getElementById('llm-personal-key').value='';this.status.textContent='Conversation ended. Model choice is remembered; personal keys are discarded.';}
  message(m){
   if(m.type==='ready'){
-   this.connected=true;this.client.send('llm:select:'+JSON.stringify(this.desired));
+   this.connected=true;if(this.catalog)this.client.send('llm:select:'+JSON.stringify(this.desired));
    if(m.llm_settings)this.message(m.llm_settings);
   }
   if(m.type==='llm_settings'){
    this.current={model:m.model,provider:m.provider};
-   const local=m.model!=='qwen';
-   this.status.textContent=(local?(m.model==='gemma26'?'Gemma 4 26B-A4B Q4 on this GPU':m.model==='gemma12'?'Gemma 4 12B Q4 on this GPU':'Local Nemotron on this GPU'):`Qwen 3.8 27B · ${m.provider}`)+' · '+(local?'no API key needed':m.key_mode==='personal_session'?'personal key for this connection':m.key_available?'hidden server key':'API key missing')+'. Changes apply to the next response.';
+   const local=!['qwen','inkling'].includes(m.model);
+   this.status.textContent=(local?(m.model==='gemma26'?'Gemma 4 26B-A4B Q4 on this '+(this.catalog?.local_device||'GPU'):m.model==='gemma12'?'Gemma 4 12B Q4 on this GPU':'Local Nemotron on this GPU'):m.model==='inkling'?'Inkling 2 Mini · automatic endpoint':`Qwen 3.8 27B · ${m.provider}`)+' · '+(local?'no API key needed':m.key_mode==='personal_session'?'personal key for this connection':m.key_available?'hidden server key':'API key missing')+'. Changes apply to the next response.';
    document.querySelector('.privacy').textContent=local?'Camera tracking stays in this browser. Speech recognition, voice matching, local LLM and TTS run on this server. No microphone recordings are saved.':'Camera tracking stays in this browser. Audio is processed on this server; conversation text is sent to OpenRouter and the selected provider. The server API key stays hidden.';
   }
  }

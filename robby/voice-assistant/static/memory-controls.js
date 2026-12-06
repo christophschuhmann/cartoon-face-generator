@@ -3,8 +3,8 @@ export class MemoryControls {
  constructor(client){
   this.client=client;this.config={enabled:true,knowledge_budget:10000,history_budget:5000,hops:1};this.capability=null;
   try{Object.assign(this.config,JSON.parse(localStorage.getItem('robby.memorySettings')||'{}'));this.capability=localStorage.getItem('robby.memoryCapability');
-   // Apply the new default once to existing browsers; subsequent choices persist.
-   if(localStorage.getItem('robby.memoryDefaultVersion')!=='1'){this.config.enabled=true;localStorage.setItem('robby.memoryDefaultVersion','1');localStorage.setItem('robby.memorySettings',JSON.stringify(this.config));}
+   // Keep explicit choices made in either interface.
+   if(localStorage.getItem('robby.memoryDefaultVersion')!=='1'){localStorage.setItem('robby.memoryDefaultVersion','1');localStorage.setItem('robby.memorySettings',JSON.stringify(this.config));}
   }catch{}
   const d=document.createElement('details');d.className='settings option-menu';d.id='memory-settings';
   d.innerHTML=`<summary>Persistent memory</summary>
@@ -54,7 +54,7 @@ export class MemoryControls {
    const counts=typeof m.entries==='number'?` · ${m.entries} wiki entries`:'';
    this.$('memory-status').textContent=({off:'Memory is off. Saved entries are not retrieved or updated.',ready:'Memory is ready',updating:'Updating the wiki in the background',error:'Memory update unavailable; the conversation can continue.'}[m.state]||m.state)+counts+
     (m.context?` · retrieved ${m.context.activated.length} entries in ${m.context.retrieval_ms} ms`:'')+(m.update_ms?` · last update ${Math.round(m.update_ms)} ms`:'');
-   if(m.reset){this.$('memory-entries').replaceChildren();this.$('memory-entry').hidden=true;this.$('memory-status').textContent='Knowledge, versions and model chat context have been reset.';}
+   if(m.reset){try{localStorage.setItem('robby.memoryChange',crypto.randomUUID());}catch{}this.$('memory-entries').replaceChildren();this.$('memory-entry').hidden=true;this.$('memory-status').textContent='Knowledge, versions and model chat context have been reset.';}
   }
   if(m.type==='memory_entries'){
    const box=this.$('memory-entries');box.replaceChildren();

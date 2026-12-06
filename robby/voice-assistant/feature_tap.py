@@ -189,7 +189,7 @@ async def extract_context(request,ears):
                 if n<context_frames:raise RuntimeError('Encoder returned insufficient causal states')
                 features.append(x[-context_frames:]);energy.append(db[-context_frames:])
                 pools.append(np.stack([voiced.mean(0),voiced.std(0)]))
-            torch.cuda.synchronize()
+            if torch.cuda.is_available():torch.cuda.synchronize()
             return np.stack(features),np.stack(pools),np.stack(energy),time.perf_counter()-begin
         features,pools,energy,seconds=await asyncio.to_thread(work)
         result=io.BytesIO()
@@ -235,7 +235,8 @@ async def extract_layers(request,ears):
                     finally:asr._tls.stop=False
                     captured[15]=asr._tls.h[:,-4:]
                 x=torch.stack([captured[layer] for layer in (4,8,12,15)],dim=1).float().cpu().numpy()
-                torch.cuda.synchronize();return x,time.perf_counter()-begin
+                if torch.cuda.is_available():torch.cuda.synchronize()
+                return x,time.perf_counter()-begin
             finally:
                 for hook in hooks:hook.remove()
         x,seconds=await asyncio.to_thread(work)

@@ -32,6 +32,9 @@ export class ASRControls{
  message(m){
   if(m.type==='ready'){
    this.connected=true;
+   if(m.asr_settings?.default_model==='parakeet_redux' && this.desired==='parakeet_ultra'){
+    this.desired='parakeet_redux';this.select.value=this.desired;
+   }
    if(m.asr_settings?.selected_model!==this.desired&&m.asr_settings?.loading_model!==this.desired)this.client.send('asr:model:'+this.desired);
    if(m.asr_settings)this.message(m.asr_settings);
   }

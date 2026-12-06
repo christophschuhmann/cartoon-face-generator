@@ -10,7 +10,9 @@ from credential_store import store
 
 OPENROUTER='https://openrouter.ai/api/v1'
 QWEN='qwen/qwen3.8-27b'
-MODELS={'qwen':{'label':'Qwen 3.8 27B · OpenRouter','model':QWEN},
+INKLING='thinkingmachines/inkling-2-mini'
+MODELS={'inkling':{'label':'Inkling 2 Mini · OpenRouter','model':INKLING},
+        'qwen':{'label':'Qwen 3.8 27B · OpenRouter','model':QWEN},
         'gemma26':{'label':'Gemma 4 26B-A4B Q4 · local GPU','model':'gemma-4-26b-a4b-q4'},
         'gemma12':{'label':'Gemma 4 12B Q4 · local GPU','model':'gemma-4-12b-q4'},
         'local':{'label':'Nemotron Bolt E4B · local GPU','model':'nemotron-bolt'}}
@@ -55,20 +57,26 @@ async def refresh_providers(client=None):
         async with httpx.AsyncClient() as c:result=await fetch(c)
     if result:_providers=result;_updated=time.monotonic()
 
+def available_models():
+    return ('gemma26','inkling','qwen') if os.environ.get('ROBO_SHARED_GPU')=='1' else tuple(MODELS)
+
 def default_selection():
     return {'model':'gemma26','provider':'local'}
 
 def selection(value=None):
     value=value if value is not None else default_selection()
     if not isinstance(value,dict) or set(value)-{'model','provider'}:raise ValueError('Invalid language model selection')
-    model=value.get('model');provider=value.get('provider',DEFAULT_QWEN_PROVIDER if model=='qwen' else 'local')
-    if model not in MODELS or (model=='qwen' and provider not in _providers) or (model!='qwen' and provider!='local'):
+    model=value.get('model');provider=value.get('provider',DEFAULT_QWEN_PROVIDER if model=='qwen' else 'auto' if model=='inkling' else 'local')
+    allowed=_providers if model=='qwen' else ('auto',) if model=='inkling' else ('local',)
+    if model not in available_models() or provider not in allowed:
         raise ValueError('Language model or provider is not available')
     return {'model':model,'provider':provider}
 
 def catalog():
     providers=sorted(_providers.values(),key=lambda r:(r['id']!=DEFAULT_QWEN_PROVIDER,r['label']))
-    return {'models':[{'id':key,**spec} for key,spec in MODELS.items()],
+    device='CPU' if os.environ.get('ROBO_SHARED_GPU')=='1' else 'GPU'
+    return {'models':[{'id':key,**spec,'label':spec['label'].replace('local GPU','local '+device)}
+                      for key,spec in MODELS.items() if key in available_models()],'local_device':device,
         'providers':[{'id':r['id'],'label':r['label']} for r in providers],
         'default':default_selection(),'server_key_available':store().configured(),
         'provider_recovery':os.environ.get('ROBO_LLM_PROVIDER_RECOVERY','0')=='1',
@@ -78,7 +86,8 @@ def config(value=None,credential=None):
     chosen=selection(value)
     if chosen['model']=='gemma26':
         return {'selection':chosen,'url':'http://127.0.0.1:18826/v1/chat/completions',
-            'model':MODELS['gemma26']['model'],'headers':{},'remote':False}
+            'model':MODELS['gemma26']['model'],'headers':{},'remote':False,
+            'local_device':'CPU' if os.environ.get('ROBO_SHARED_GPU')=='1' else 'GPU'}
     if chosen['model']=='gemma12':
         return {'selection':chosen,'url':'http://127.0.0.1:18812/v1/chat/completions',
             'model':MODELS['gemma12']['model'],'headers':{},'remote':False}
@@ -87,9 +96,9 @@ def config(value=None,credential=None):
         base,model=local_config()
         return {'selection':chosen,'url':base+'/v1/chat/completions','model':model,'headers':{},'remote':False}
     vault=store();key=vault.open(credential) if credential else vault.owner()
-    return {'selection':chosen,'url':OPENROUTER+'/chat/completions','model':QWEN,
+    return {'selection':chosen,'url':OPENROUTER+'/chat/completions','model':MODELS[chosen['model']]['model'],
         'headers':{'Authorization':'Bearer '+key,'X-OpenRouter-Title':'Robby Voice Demo'},'remote':True,
-        'parameters':_providers[chosen['provider']]['parameters']}
+        'parameters':['response_format','tools','tool_choice'] if chosen['model']=='inkling' else _providers[chosen['provider']]['parameters']}
 
 def request_body(config,body):
     body=dict(body);body['model']=config['model']
@@ -101,13 +110,14 @@ def request_body(config,body):
     body.pop('chat_template_kwargs',None);body.pop('reasoning_effort',None);body.pop('parallel_tool_calls',None)
     if 'max_completion_tokens' in body:body['max_tokens']=body.pop('max_completion_tokens')
     body['reasoning']={'enabled':False,'exclude':True}
-    body['provider']={'only':[config['selection']['provider']],'allow_fallbacks':False}
+    body['provider']=({'sort':'latency','allow_fallbacks':True} if config['selection']['model']=='inkling'
+                      else {'only':[config['selection']['provider']],'allow_fallbacks':False})
     if 'response_format' not in config['parameters']:body.pop('response_format',None)
     return body
 
 def metrics(config):
     return {'llm_model':config['model'],'llm_provider':config['selection']['provider'],
-        'llm_backend':'OpenRouter' if config['remote'] else 'Local GPU'}
+        'llm_backend':'OpenRouter' if config['remote'] else 'Local '+config.get('local_device','GPU')}
 
 def check_response(response):
     if getattr(response,'status_code',200)>=400:
@@ -129,7 +139,7 @@ def recovery_body(cfg,body):
     Never applied to authentication errors or a local model. The operator may
     pin a provider strictly with ROBO_LLM_PROVIDER_RECOVERY=0.
     """
-    if not cfg.get('remote') or os.environ.get('ROBO_LLM_PROVIDER_RECOVERY','0')!='1':return None
+    if not cfg.get('remote') or cfg['selection']['model']!='qwen' or os.environ.get('ROBO_LLM_PROVIDER_RECOVERY','0')!='1':return None
     alternatives=[p for p in _providers if p!=cfg['selection']['provider']]
     if not alternatives:return None
     request=request_body(cfg,body)
@@ -140,7 +150,7 @@ def recovery_body(cfg,body):
 async def completion_stream(client,cfg,body,metrics):
     request=request_body(cfg,body)
     for attempt in range(3):
-        async with client.stream('POST',cfg['url'],json=request,headers=cfg['headers'],timeout=30.) as response:
+        async with client.stream('POST',cfg['url'],json=request,headers=cfg['headers'],timeout=150. if cfg.get('local_device')=='CPU' else 30.) as response:
             if cfg['remote'] and getattr(response,'status_code',200)==429 and attempt<2:
                 delay=retry_delay(response);metrics['llm_rate_limit_retries']=attempt+1
                 if attempt==1 and (fallback:=recovery_body(cfg,body)):

@@ -1,0 +1,505 @@
+{
+  "date": "2026-11-30",
+  "device": "cpu",
+  "private_recordings": false,
+  "raw_lookup": [
+    {
+      "expected": "christoph",
+      "condition": "clean",
+      "bank": "one",
+      "winner": "christoph",
+      "cosine": 0.4288,
+      "margin": 0.0801,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "clean",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.5424,
+      "margin": 0.1762,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "clean",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.4856,
+      "margin": 0.1282,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "+6 dB",
+      "bank": "one",
+      "winner": "christoph",
+      "cosine": 0.3876,
+      "margin": 0.1282,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "+6 dB",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.5672,
+      "margin": 0.2248,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "+6 dB",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.4774,
+      "margin": 0.2095,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "+0 dB",
+      "bank": "one",
+      "winner": "christoph",
+      "cosine": 0.3368,
+      "margin": 0.1175,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "+0 dB",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.4834,
+      "margin": 0.1224,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "+0 dB",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.4101,
+      "margin": 0.1265,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "-6 dB",
+      "bank": "one",
+      "winner": "christoph",
+      "cosine": 0.2614,
+      "margin": 0.0474,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "christoph",
+      "condition": "-6 dB",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.4162,
+      "margin": 0.0344,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "christoph",
+      "condition": "-6 dB",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.3388,
+      "margin": 0.0409,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "selma",
+      "condition": "clean",
+      "bank": "one",
+      "winner": "selma",
+      "cosine": 0.5706,
+      "margin": 0.5338,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "clean",
+      "bank": "best-of-two",
+      "winner": "selma",
+      "cosine": 0.5706,
+      "margin": 0.4839,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "clean",
+      "bank": "mean-of-two",
+      "winner": "selma",
+      "cosine": 0.4555,
+      "margin": 0.3937,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "+6 dB",
+      "bank": "one",
+      "winner": "selma",
+      "cosine": 0.4897,
+      "margin": 0.4291,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "+6 dB",
+      "bank": "best-of-two",
+      "winner": "selma",
+      "cosine": 0.4897,
+      "margin": 0.3562,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "+6 dB",
+      "bank": "mean-of-two",
+      "winner": "selma",
+      "cosine": 0.4364,
+      "margin": 0.3508,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "+0 dB",
+      "bank": "one",
+      "winner": "selma",
+      "cosine": 0.4614,
+      "margin": 0.3729,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "+0 dB",
+      "bank": "best-of-two",
+      "winner": "selma",
+      "cosine": 0.4614,
+      "margin": 0.2763,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "+0 dB",
+      "bank": "mean-of-two",
+      "winner": "selma",
+      "cosine": 0.4221,
+      "margin": 0.306,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "-6 dB",
+      "bank": "one",
+      "winner": "selma",
+      "cosine": 0.4355,
+      "margin": 0.3134,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "-6 dB",
+      "bank": "best-of-two",
+      "winner": "selma",
+      "cosine": 0.4355,
+      "margin": 0.2195,
+      "accepted": "selma"
+    },
+    {
+      "expected": "selma",
+      "condition": "-6 dB",
+      "bank": "mean-of-two",
+      "winner": "selma",
+      "cosine": 0.3977,
+      "margin": 0.2533,
+      "accepted": "selma"
+    },
+    {
+      "expected": "robert",
+      "condition": "clean",
+      "bank": "one",
+      "winner": "robert",
+      "cosine": 0.5717,
+      "margin": 0.1795,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "clean",
+      "bank": "best-of-two",
+      "winner": "robert",
+      "cosine": 0.5717,
+      "margin": 0.1795,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "clean",
+      "bank": "mean-of-two",
+      "winner": "robert",
+      "cosine": 0.44,
+      "margin": 0.1176,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "+6 dB",
+      "bank": "one",
+      "winner": "robert",
+      "cosine": 0.4547,
+      "margin": 0.1205,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "+6 dB",
+      "bank": "best-of-two",
+      "winner": "robert",
+      "cosine": 0.4547,
+      "margin": 0.1205,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "+6 dB",
+      "bank": "mean-of-two",
+      "winner": "robert",
+      "cosine": 0.3427,
+      "margin": 0.0272,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "+0 dB",
+      "bank": "one",
+      "winner": "robert",
+      "cosine": 0.3626,
+      "margin": 0.1172,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "+0 dB",
+      "bank": "best-of-two",
+      "winner": "robert",
+      "cosine": 0.3626,
+      "margin": 0.0901,
+      "accepted": "robert"
+    },
+    {
+      "expected": "robert",
+      "condition": "+0 dB",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.2589,
+      "margin": 0.0041,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "robert",
+      "condition": "-6 dB",
+      "bank": "one",
+      "winner": "robert",
+      "cosine": 0.2185,
+      "margin": 0.0569,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "robert",
+      "condition": "-6 dB",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.2672,
+      "margin": 0.0487,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "robert",
+      "condition": "-6 dB",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.2005,
+      "margin": 0.0674,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "unknown",
+      "condition": "background",
+      "bank": "one",
+      "winner": "selma",
+      "cosine": 0.255,
+      "margin": 0.0653,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "unknown",
+      "condition": "background",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.3559,
+      "margin": 0.0255,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "unknown",
+      "condition": "background",
+      "bank": "mean-of-two",
+      "winner": "selma",
+      "cosine": 0.2927,
+      "margin": 0.0199,
+      "accepted": "unknown"
+    },
+    {
+      "expected": "unknown",
+      "condition": "background-bananas",
+      "bank": "one",
+      "winner": "christoph",
+      "cosine": 0.3517,
+      "margin": 0.0284,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "unknown",
+      "condition": "background-bananas",
+      "bank": "best-of-two",
+      "winner": "christoph",
+      "cosine": 0.526,
+      "margin": 0.1732,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "unknown",
+      "condition": "background-bananas",
+      "bank": "mean-of-two",
+      "winner": "christoph",
+      "cosine": 0.4388,
+      "margin": 0.1457,
+      "accepted": "christoph"
+    },
+    {
+      "expected": "unknown",
+      "condition": "robo-reply",
+      "bank": "one",
+      "winner": "selma",
+      "cosine": 0.39,
+      "margin": 0.2102,
+      "accepted": "selma"
+    },
+    {
+      "expected": "unknown",
+      "condition": "robo-reply",
+      "bank": "best-of-two",
+      "winner": "selma",
+      "cosine": 0.39,
+      "margin": 0.2049,
+      "accepted": "selma"
+    },
+    {
+      "expected": "unknown",
+      "condition": "robo-reply",
+      "bank": "mean-of-two",
+      "winner": "selma",
+      "cosine": 0.3137,
+      "margin": 0.1424,
+      "accepted": "unknown"
+    }
+  ],
+  "streaming_tracks": [
+    {
+      "target": "christoph",
+      "condition": "staggered",
+      "tracks": [
+        {
+          "slot": 0,
+          "seconds": 2.48,
+          "label": "unknown",
+          "cosine": 0.274,
+          "margin": 0.1004
+        }
+      ],
+      "identified": false
+    },
+    {
+      "target": "christoph",
+      "condition": "overlap throughout",
+      "tracks": [
+        {
+          "slot": 0,
+          "seconds": 2.75,
+          "label": "unknown",
+          "cosine": 0.2856,
+          "margin": 0.1239
+        }
+      ],
+      "identified": false
+    },
+    {
+      "target": "selma",
+      "condition": "staggered",
+      "tracks": [
+        {
+          "slot": 0,
+          "seconds": 2.49,
+          "label": "unknown",
+          "cosine": 0.2641,
+          "margin": 0.0954
+        }
+      ],
+      "identified": false
+    },
+    {
+      "target": "selma",
+      "condition": "overlap throughout",
+      "tracks": [
+        {
+          "slot": 0,
+          "seconds": 2.62,
+          "label": "unknown",
+          "cosine": 0.283,
+          "margin": 0.1323
+        }
+      ],
+      "identified": false
+    },
+    {
+      "target": "robert",
+      "condition": "staggered",
+      "tracks": [
+        {
+          "slot": 0,
+          "seconds": 2.17,
+          "label": "unknown",
+          "cosine": 0.2138,
+          "margin": 0.0098
+        },
+        {
+          "slot": 1,
+          "seconds": 1.15,
+          "label": "robert",
+          "cosine": 0.507,
+          "margin": 0.1381
+        }
+      ],
+      "identified": true
+    },
+    {
+      "target": "robert",
+      "condition": "overlap throughout",
+      "tracks": [
+        {
+          "slot": 0,
+          "seconds": 2.44,
+          "label": "unknown",
+          "cosine": 0.2313,
+          "margin": 0.0521
+        }
+      ],
+      "identified": false
+    }
+  ]
+}

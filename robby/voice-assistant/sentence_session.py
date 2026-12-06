@@ -148,7 +148,7 @@ class SentenceSession:
         self.admission_epoch=0;self.handover_until=0.;self.handover_floor=0.
         self.word_at=-100.;self.word_signature='';self.max_word_count=0;self.last_owned_at=-100.;self.background_streak=0
         self.foreground_last=-100.;self.foreground_peak=0.;self.foreground_now=False;self.foreground_first=None
-        self.raw_loud_at=-100.;self.stop_candidate=None
+        self.raw_loud_at=-100.;self.stop_candidate=None;self.overlap_epoch=None;self.open_stop_at=None;self.open_control_words=0;self.last_stop_verification=-100.
         predictor=getattr(getattr(self.c,'speaker_ext',None),'predictor',None)
         self.fast_center= predictor.fast.teacher_mean.detach().numpy().copy() if predictor is not None else None
         from asr_choice import ASRChoice
@@ -328,6 +328,69 @@ class SentenceSession:
         tokens=re.findall(r'\w+',text.casefold())
         agent=set(re.findall(r'\w+',getattr(self.c,'open_agent_text','').casefold()))
         return self.c.speaking and len(tokens)>=4 and agent and sum(w in agent for w in tokens)/len(tokens)>.8
+    def open_inkling(self):
+        return (getattr(self.c,'inkling_live',False) and not getattr(getattr(self.c,'buddy',None),'enabled',False)
+                and not self.focus.enabled and not self.wake.enabled and not self.addressed.enabled
+                and getattr(getattr(self.c,'input_isolation',None),'selected','off')=='off')
+
+    def meaningful_overlap(self,tokens,final):
+        # ASR often produces connector fragments on residual playout (“and it”).
+        # Accept a two-word final when it addresses the assistant or asks a
+        # question. Longer speech still needs words distinct from the reply.
+        if len(tokens)>=3:return True
+        if not final or len(tokens)!=2:return False
+        return tokens[0] in ('was','wie','wo','wer','wann','warum','wieso','welche','welcher',
+            'bitte','sag','mach','zeig','schau','erzähl','what','why','when','where','who',
+            'how','please','tell','show','do','say','try','go')
+
+    async def open_overlap(self,text,at,rid,final,*,confirmed=False):
+        """Yield on the current microphone turn, retaining its audio for pause-final ASR."""
+        from stop_commands import is_instant_stop
+        if not (self.open_inkling() and self.c.speaking and self.c.playback.rid==rid
+                and self.last_speech>self.reply_started and at>=self.reply_started
+                and self.mic_now-at<=1.5 and self.begin is not None):
+            return False
+        tokens=re.findall(r'\w+',text.casefold())
+        if not tokens:return False
+        stop=is_instant_stop(text)
+        if not stop:
+            # Partial speech must contain new lexical evidence. Echo fragments and
+            # brief nonverbal/backchannel sounds should not claim the floor.
+            agent=set(re.findall(r'\w+',getattr(self.c,'open_agent_text','').casefold()))
+            new=sum(w not in agent for w in tokens)
+            if new<2 or new/len(tokens)<.55 or not self.meaningful_overlap(tokens,final):return False
+            if self.agent_echo(text):return False
+            if self.last_speech-max(self.reply_started,self.begin)<.32:return False
+            ref=self.memory.users.get(self.focus.owner,{}).get('level',0.)
+            if self.foreground_peak<max(.004,.20*ref):return False
+        self.overlap_epoch=self.epoch
+        self.open_stop_at=at if stop else None
+        self.open_control_words=len(tokens) if stop else 0
+        source='instant_stop_phrase' if stop else 'open_speech_takeover'
+        if confirmed:source='acoustic_stop_confirmation'
+        await self.c._on_barge({'yield_prob':1.,'onset_s':max(0.,at-max(self.reply_started,self.begin)),
+                                'source':source},round(at*self.c.ears.sr))
+        if stop:await self.c.ws.send_json({'type':'stop_command','speaker_name':None,'source':source})
+        return True
+
+    async def open_recognition(self,text,at,rid,final,audio):
+        if await self.open_overlap(text,at,rid,final):return True
+        # The multilingual recognizer sometimes hears a clipped German Stop
+        # as a single unrelated word. Recheck the sound, never map that word
+        # to a command. Longer questions keep their normal recognition path.
+        if (not self.open_inkling() or not self.c.speaking or self.c.playback.rid!=rid
+            or self.last_speech<=self.reply_started or self.begin is None
+            or self.foreground_peak<.004 or len(re.findall(r'\w+',text))>1
+            or not 6400<=len(audio)<=40000 or at-self.last_stop_verification<.40):
+            return False
+        from command_verifier import recognized_stop
+        self.last_stop_verification=at
+        epoch=self.epoch
+        try:confirmed=await asyncio.to_thread(recognized_stop,audio)
+        except (ImportError,OSError,RuntimeError,ValueError):return False
+        if not confirmed or self.closed or self.epoch!=epoch:return False
+        return await self.open_overlap(confirmed,at,rid,final,confirmed=True)
+
     def reset_segment(self):
         self.segment_floor=max(self.segment_floor,self.now)
         self.preview='';self.native_preview='';self.native_parts=[]
@@ -363,6 +426,9 @@ class SentenceSession:
             # Explicit live controls take priority over a slow speaker-embedding
             # or decision-model request. Never learn an identity from them.
             # This can also stop on another person's matching ASR phrase.
+            if self.open_inkling():
+                await self.open_overlap(text,at,self.c.playback.rid,False)
+                return
             pending=self.barge_task
             if pending and not pending.done():pending.cancel()
             await self.c._on_barge({'kind':'BARGE','yield_prob':1.,'onset_s':0.,
@@ -684,7 +750,7 @@ class SentenceSession:
         # During playback, use the already received microphone clock and the
         # loaded fast ASR for short live-control probes. TYGER hops may lag the
         # microphone by several seconds under concurrent TTS load.
-        fast_stop_probe=bool(self.c.speaking and not due and self.effective_final_model()=='parakeet_ultra'
+        fast_stop_probe=bool(self.c.speaking and not due and (self.effective_final_model()=='parakeet_ultra' or self.open_inkling() and self.effective_final_model()=='parakeet_redux')
             and self.begin is not None and self.mic_covers(max(self.begin,self.mic_now-3.),self.mic_now))
         if fast_stop_probe:at=self.mic_now
         # Mic VAD runs ahead of the GPU hop loop. Do not finalize an old ASR
@@ -693,15 +759,18 @@ class SentenceSession:
         if not due:self._maybe_early_final(self.final_clock())
         # Native ASR supplies previews. Spare GPU capacity for live encoder
         # hops instead of repeatedly re-decoding a growing whole utterance.
-        interval=.16 if due else .48 if self.c.speaking else 1.28
+        interval=.16 if due else .28 if fast_stop_probe else .48 if self.c.speaking else 1.28
         if (self.begin is not None and at-self.begin>=.32 and self.mic_now-self.last_probe>=interval
             and not self.pause_checked and (self.probe is None or self.probe.done())
             and (due or self.c.speaking or at-self.fresh_asr_at>.48)):
             self.last_probe=self.mic_now
             audio_end=self.final_audio_end(at) if due else at
             audio_start=self.final_audio_start(self.begin) if due else self.begin
-            audio=self.audio(max(audio_start,audio_end-(3 if fast_stop_probe else 28)),audio_end)
+            probe_start=max(audio_start,audio_end-(3 if fast_stop_probe else 28))
+            if fast_stop_probe and not due and self.open_inkling():probe_start=max(probe_start,self.reply_started)
+            audio=self.audio(probe_start,audio_end)
             epoch=self.epoch;speech_end=self.last_speech;words_at=self.word_at
+            reply_id=self.c.playback.rid if self.c.speaking and self.open_inkling() else None
             if len(audio)<3200:return
             async def recognize():
                 caption_task=None
@@ -733,9 +802,19 @@ class SentenceSession:
                             result=await asyncio.to_thread(self.c.ears.service.engine.asr.transcribe,[np.pad(audio,(0,max(0,10240-len(audio))))])
                             receipt['transcribe_ms']=round((time.perf_counter()-began)*1000,2)
                     if not self.closed and epoch==self.epoch and result:
+                        if reply_id is not None and self.c.speaking and self.c.playback.rid!=reply_id:return
+                        if self.overlap_epoch==epoch and not self.c.speaking:
+                            from stop_commands import is_stop_command
+                            if is_stop_command(result[0]):
+                                self.open_stop_at=at
+                                self.open_control_words=len(re.findall(r'\w+',result[0]))
                         self.probe_text=result[0];self.probe_at=at
                         await self.c.ws.send_json({'type':'asr_preview','text':result[0],'status':'sentence_stream','source':'local_sentence_asr'})
                         complete=self.complete_text(result[0],allow_native=audio_start-self.begin<.3) if model=='nemotron' else result[0]
+                        if reply_id is not None and await self.open_recognition(result[0],at,reply_id,due,audio):
+                            # Finalize the full segment after its speech pause. The
+                            # partial that took the floor may be only its first words.
+                            if not due:return
                         neural_quiet=not (self.vad is not None and (self.vad.active or self.vad.probability>=.35))
                         if not neural_quiet:
                             if self.note_words(complete,at):
@@ -759,6 +838,11 @@ class SentenceSession:
                         if due and still_quiet and unchanged:
                             text=complete
                             if epoch!=self.epoch or not self.quiet_ready():return
+                            if reply_id is not None and self.c.speaking and self.c.playback.rid==reply_id:
+                                # This overlapping segment was evaluated above and did
+                                # not take the floor. Never queue its echo as a later turn.
+                                self.c.session.reset();self.reset_segment()
+                                return
                             if not text.strip() or self.agent_echo(text):
                                 if self.mic_now-self.last_speech>=max(1.28,self.pause_ms/1000+.32):
                                     self.c.session.reset();self.reset_segment()
@@ -780,6 +864,29 @@ class SentenceSession:
             or at+1e-5<speech_end+.08 or not self.quiet_ready()):return False
         text=' '.join(text.split())
         if not text or self.begin is None:return False
+        if self.overlap_epoch==epoch:
+            from stop_commands import is_control_only
+            # A bare stop is consumed silently. Keep the same audio when, for
+            # example, the user says “Stopp, wie spät ist es?” without a pause.
+            # A second multilingual decode can change a clipped "Stop" into
+            # another short phrase. Keep extra words or fresh speech after
+            # the command, including questions that follow in the same breath.
+            revised_stop=(self.open_stop_at is not None and len(re.findall(r'\w+',text))<=self.open_control_words
+                          and speech_end<=self.open_stop_at+.35)
+            control=is_control_only(text) or revised_stop
+            if (not control and len(text.split())<=4 and self.open_stop_at is None
+                and self.last_speech-self.begin<=2.5):
+                # If a noisy partial claimed the floor, check the full short
+                # utterance once before forwarding a possible control as chat.
+                from command_verifier import recognized_stop
+                audio=self.audio(self.begin,self.final_audio_end(at))
+                try:control=bool(await asyncio.to_thread(recognized_stop,audio))
+                except (ImportError,OSError,RuntimeError,ValueError):pass
+                if epoch!=self.epoch or self.last_speech>speech_end+1e-6 or not self.quiet_ready():return False
+            if control:
+                self.segment_floor=max(self.segment_floor,at)
+                self.c.session.reset();self.reset_segment()
+                return True
         wake_only=(self.wake.enabled and self.wake.is_wake(text) and len(text.split())<=2) or bare_address(text)
         if (wake_only or (self.focus.owner is None and len(text.split())<4 and not (self.wake.enabled and self.wake.is_wake(text)))) and self.mic_now-max(self.last_speech,self.word_at)<1.2:
             if not self.preview:self.preview=text;self.note_words(text,at)

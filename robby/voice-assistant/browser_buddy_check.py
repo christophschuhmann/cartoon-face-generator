@@ -54,8 +54,13 @@ async def main():
    assert await page.locator('#live-conversation #buddy-status').count()==1
    assert await guide.locator('dt').all_text_contents()==['“Hey Buddy”','“Go Buddy”','“Stop Buddy”']
    out['buddy_default_checked']=await page.locator('#buddy-mode').is_checked()
+   server_state=await page.evaluate("fetch('/api/state').then(r=>r.json())")
+   expected_asr=server_state['asr_default_model']
    await page.click('#call');await page.wait_for_function('window.testMic && robo.captureBlocks>30',timeout=30000)
-   await wait(lambda:any(e['type']=='asr_settings' and e.get('selected_model')=='parakeet_ultra' for e in events),30)
+   if os.getenv('BUDDY_TEST_MODEL')=='inkling':
+    await page.locator('#llm-model').select_option('inkling')
+    await page.wait_for_function("robotFace.llmControls.current?.model==='inkling'")
+   await wait(lambda:any(e['type']=='asr_settings' and e.get('selected_model')==expected_asr for e in events),30)
    await page.wait_for_function("document.querySelector('#buddy-status')?.dataset.state==='waiting'",timeout=120000)
    def isolation_ready():
     # With the default filter already off, its state arrives inside ready.
@@ -103,6 +108,13 @@ async def main():
     assert any(e['type']=='endpoint' and e.get('asr',{}).get('buddy_control') for e in events)
     assert not any(e['type']=='ignored' and e.get('source')=='input_isolation' for e in events)
     out['spoken_audio_scheduled']=True
+    reply=next(e for e in events if e['type']=='reply')
+    out['reply_model']=(reply.get('timing') or {}).get('llm_model')
+    if os.getenv('BUDDY_TEST_MODEL')=='inkling':assert out['reply_model']=='thinkingmachines/inkling-2-mini',out['reply_model']
+    if os.getenv('BUDDY_EXPECT_ANSWER'):
+     import re
+     await wait(lambda:any(re.search(os.environ['BUDDY_EXPECT_ANSWER'],e.get('text',''),re.I) for e in events if e['type']=='reply'),30)
+     out['expected_answer_received']=True
     if stunt:
      await page.wait_for_function('stuntProbe.angle>345 && stuntProbe.overlap',timeout=25000)
      await wait(lambda:any(e['type']=='turn_done' for e in events),90)

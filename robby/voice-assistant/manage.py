@@ -35,6 +35,11 @@ def main():
             time.sleep(.05)
         if owned(pid):raise SystemExit('Robo still exiting; no force-kill issued.')
         RECORD.unlink(missing_ok=True);print('Stopped only Robo server PID',pid);return
+    web_only=os.environ.get('ROBO_WEB_ONLY')=='1'
+    if running and saved.get('web_only') and not web_only:
+        # A normal stack start takes over from the lightweight camera-page host.
+        subprocess.run([sys.executable,__file__,'stop'],check=True)
+        running=False
     if running:print('Robo already running, PID',pid);return
     if sys.version_info<(3,10):
         raise SystemExit('Robby requires Python >=3.10. Activate its documented virtual environment before starting; no process was launched.')
@@ -47,14 +52,14 @@ def main():
     allowed.update({'ROBO_DECISION_BASE','ROBO_DECISION_MODEL'})
     allowed.update({'ROBO_DIRECTOR_MODEL','ROBO_DIRECTOR_BASE'})
     if set(config)-allowed:raise SystemExit('Only documented non-secret runtime settings belong in config.local.json')
-    if config.get('ROBO_DECISION_BASE')=='http://127.0.0.1:8797':
+    if not web_only and config.get('ROBO_DECISION_BASE')=='http://127.0.0.1:8797':
         subprocess.run([sys.executable,'manage_laya.py','start'],cwd=ROOT,check=True)
     environment={**{k:str(v) for k,v in config.items()},**os.environ}
     environment.setdefault('CUDA_VISIBLE_DEVICES','0')
     with (ROOT/'logs/server.log').open('ab') as output:
         process=subprocess.Popen([sys.executable,'-u','server.py'],cwd=ROOT,env=environment,
             stdout=output,stderr=output,stdin=subprocess.DEVNULL,start_new_session=True)
-    RECORD.write_text(json.dumps({'pid':process.pid,'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}))
+    RECORD.write_text(json.dumps({'pid':process.pid,'web_only':web_only,'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}))
     print('Started only Robo server PID',process.pid)
 
 

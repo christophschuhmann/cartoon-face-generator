@@ -1,0 +1,8 @@
+[data-comp=status]{display:block;margin:.5rem 0}[data-comp=people] button{margin-left:.5rem}
+.comp-offer,.comp-camera{position:fixed;z-index:5;right:1rem;border-radius:1rem;padding:.45rem .8rem;background:#204f43;color:white}
+.comp-offer{bottom:6rem;border:1px solid #fff}.comp-camera{top:4.2rem;font-size:.75rem;pointer-events:none}
+.comp-review{max-width:min(26rem,90vw);border:1px solid #87988d;border-radius:1rem;padding:1.2rem;color:#173c31;background:#f6f7ef}
+.comp-review audio,.comp-review img{display:block;max-width:100%;margin:.8rem 0}.comp-review img{max-height:22vh}.comp-review::backdrop{background:#152c2566}
+[data-comp=owner][hidden]{display:none}
+
+.comp-notice{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%);z-index:6;border-radius:1rem;padding:.45rem .8rem;background:#204f43;color:white;text-align:center;max-width:90vw;pointer-events:none}

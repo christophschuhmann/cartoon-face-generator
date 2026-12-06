@@ -6,7 +6,11 @@ async function refresh(){
  try{
   const response=await fetch('/api/tts/models',{cache:'no-store'});
   if(!response.ok)throw Error('Voice model status unavailable');
-  const data=await response.json();select.disabled=Boolean(data.loading)||pending;
+  const data=await response.json();select.disabled=Boolean(data.loading)||pending||data.paused;
+  if(data.paused){status.textContent='Voice service paused on this host.';return;}
+  if(select.dataset.models!==JSON.stringify(data.models)){
+   select.replaceChildren(...data.models.map(m=>new Option(m.label,m.id)));select.dataset.models=JSON.stringify(data.models);
+  }
   select.value=data.loading||data.selected;
   if(requested&&!data.loading&&!pending){
    if(data.selected===requested&&!data.error){
@@ -17,10 +21,10 @@ async function refresh(){
   }
   const activeLabel=select.selectedOptions[0]?.textContent||data.selected;
   status.textContent=data.loading?'Loading '+activeLabel+' and warming streaming kernels…':
-   activeLabel+' selected · streaming'+(lastFailure?' · Last switch: '+lastFailure:'');
+   activeLabel+(data.selected==='piper_cpu'?' selected · sentence playback':' selected · streaming')+(lastFailure?' · Last switch: '+lastFailure:'');
   if(!restored&&!data.loading){
    restored=true;const saved=localStorage.getItem('robby.ttsModel');
-   if(saved&&['small_rl','large17'].includes(saved)&&saved!==data.selected){
+   if(saved&&data.models.some(m=>m.id===saved)&&saved!==data.selected){
     if(saved===data.failed_model){localStorage.setItem('robby.ttsModel',data.selected);lastFailure=data.error;}
     else await change(saved);
    }

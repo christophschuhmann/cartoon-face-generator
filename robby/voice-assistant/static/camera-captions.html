@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202c26"><title>Camera captions · Robby</title>
+<link rel="stylesheet" href="/static/camera-captions.css?v=spatial-2"></head>
+<body><header><nav><a class="brand" href="/desk-robot/" aria-label="Return to Robby"><span class="brand-icon" aria-hidden="true">••</span> robby</a><a class="back" href="/desk-robot/">← Back to Robby</a></nav></header>
+<main><h1>Camera captions<span>.</span></h1><p class="intro">Take a photo to see what Robby can spot, describe and place in the scene.</p>
+<section id="capture-panel" class="capture-panel" aria-labelledby="capture-title">
+<div class="viewfinder" id="viewfinder"><video id="preview" autoplay muted playsinline aria-label="Live camera preview"></video>
+<span id="live-tag" class="live-tag" hidden>● Live</span>
+<div id="camera-off"><span class="reticle" aria-hidden="true"></span><strong>Camera preview</strong><small>Allow camera access or choose a photo.</small></div></div>
+<div class="capture-tools"><h2 id="capture-title">Capture a scene</h2><label for="model">Vision model</label><select id="model"><option value="inkling">Inkling 2 Mini</option><option value="qwen">Qwen 3.8 27B</option></select>
+<label for="caption-language">Caption language</label><select id="caption-language"><option value="en">English</option><option value="de">German</option></select>
+<label for="spatial-domain">Local depth, gaze &amp; hands</label><select id="spatial-domain"><option value="indoor">Indoor · room and tabletop</option><option value="outdoor">Outdoor · street scenes</option><option value="off">Off · captions only</option></select>
+<p class="hint">One depth pass estimates metres for all boxes. Cyan marks gaze and amber marks hand joints and pointing. A target may remain unknown. <a href="/static/spatial-examples/index.html">View tested examples</a></p>
+<fieldset id="detail"><legend>Caption detail</legend><div class="detail-options">
+<label><input type="radio" name="words" value="20" checked><span>Brief<small>≤ 20 words</small></span></label>
+<label><input type="radio" name="words" value="50"><span>Medium<small>≤ 50 words</small></span></label>
+<label><input type="radio" name="words" value="100"><span>Detailed<small>≤ 100 words</small></span></label>
+</div><p class="hint">Applies to the scene and to each person or object separately.</p></fieldset>
+<p class="hint">Each capture sends one still to the selected model via OpenRouter. Distances are visual estimates.</p>
+<button type="button" id="primary" class="primary">Enable camera</button>
+<div class="options"><button type="button" id="flip" hidden>Switch camera</button><button type="button" id="off" hidden>Turn off</button><button type="button" id="pick">Choose photo</button></div>
+<input type="file" id="upload" accept="image/*" hidden><p id="status" role="status" aria-live="polite">Camera is off.</p></div></section>
+<details class="survey" id="target-guide"><summary><span>How gaze and pointing targets are estimated</span></summary><div class="survey-body">
+<p><strong>Reading the overlay.</strong> Amber H labels identify hands. Cyan G labels identify gaze estimates. A dashed line extends a direction through the photo. A ring marks the best supported point on a candidate box. An angular miss measures the gap to that box. A small gap can still make an object a plausible target.</p>
+<p><strong>Which models contribute?</strong> Inkling 2 Mini or Qwen 3.8 27B supplies the captions and candidate boxes via OpenRouter. Local MediaPipe Hand Landmarker estimates 21 joints and a hand-relative 3D finger direction. YuNet and MediaPipe Face Landmarker locate eyes. Intel’s head-pose-estimation-adas-0001 and gaze-estimation-adas-0002 use the face and eye crops to estimate gaze. Depth Anything V2 Metric Small estimates distance across the photo, using its indoor or outdoor checkpoint.</p>
+<p><strong>What does “near the lens” mean?</strong> A person could be looking at the camera operator or at something just behind them. A single image cannot distinguish those explanations. Two nearby boxes can also fit the same direction. Robby reports ambiguity and only combines gaze and pointing when both cues belong to one uniquely boxed person.</p>
+<details><summary>Target selection in pseudocode</summary><pre style="white-space:pre-wrap">For each eye pair or pointing hand:
+  Estimate a forward ray and its angle to the lens.
+  For each eligible visible object:
+    Find its closest direction to the ray.
+    For gaze, use the box at its estimated depth.
+    Keep forward intersections and small angular misses.
+  Compare the two strongest candidates.
+  Report a possible target, ambiguity, lens direction or no match.
+If one person's hand and gaze independently select the same box:
+  Report their agreement.</pre></details></div></details>
+<details id="circle-scan" class="survey">
+<summary><span>360° room scan</span><small>12 views · spatial map</small></summary>
+<div class="survey-body"><p>Stand in one spot, hold the camera upright and turn slowly in either direction. A photo is taken every 30°. Return to your starting view to send the 12 photos to Inkling 2 Mini for captions and object boxes.</p>
+<div class="survey-live"><video id="circle-preview" autoplay muted playsinline hidden aria-label="Room scan camera preview"></video>
+<div><div id="circle-sectors" aria-label="Captured directions"></div><p id="circle-status" role="status" aria-live="polite">Ready to scan.</p><p class="hint" id="circle-sensor"></p></div></div>
+<div class="options"><button type="button" class="primary" id="circle-start" disabled>Start 360° scan</button><button type="button" id="circle-manual">Manual angles</button><button type="button" id="circle-next" hidden></button><button type="button" id="circle-cancel" hidden>Cancel scan</button></div>
+<label class="survey-lens">Horizontal camera field of view <input id="circle-fov" type="number" min="35" max="120" value="65"> °</label>
+<p class="hint">The scan uses the local depth setting above. The latest finished scan and its photos stay in this browser. The 25 cm cells group approximate visual distances. Moving the camera through the room or switching lenses changes the map.</p>
+<div id="circle-results" hidden><div class="section-heading"><h2>Your room map</h2><span id="circle-coverage"></span></div>
+<p id="circle-origin"></p><div class="map-layout"><div><canvas id="circle-plan" width="400" height="400" aria-label="Top view of the estimated object positions"></canvas><p id="circle-point" class="hint" role="status"></p></div><div><h3>Remembered directions</h3><ul id="circle-directions" lang="en"></ul></div></div>
+<details><summary id="circle-cells-title">Occupied cells</summary><ul id="circle-cells"></ul></details>
+<details><summary>Photos, captions and object boxes</summary><div id="circle-views"></div></details>
+<div class="card-controls"><button type="button" id="circle-json">Download map JSON</button><button type="button" id="circle-ask">Ask Robby about this map</button><button type="button" id="circle-retry" hidden>Retry missing views</button><button type="button" id="circle-forget">Delete saved scan</button></div></div>
+</div></details>
+<section class="history" aria-labelledby="history-header"><div class="section-heading"><h2 id="history-header">Photo history</h2><span>On this device</span></div>
+<p id="empty">Your captured photos will appear here, newest first.</p><div id="gallery"></div><button type="button" id="more" hidden>Show older photos</button></section></main>
+<template id="card"><article class="card"><div class="card-top"><strong class="stamp"></strong><span class="model-name"></span></div>
+<div class="result-grid"><div class="visual"><div class="photo"><img class="still" alt="Captured scene"><div class="boxes"></div></div><div class="callout" lang="en" hidden></div></div>
+<div class="notes"><h3>Scene</h3><p class="scene" lang="en"></p><p class="progress" role="status"></p><h3 class="objects-title" hidden>Objects</h3><ol class="objects"></ol></div></div>
+<div class="card-controls"><button type="button" class="download" hidden>↓ Download annotated image</button><button type="button" class="share" hidden>Share image</button><button type="button" class="retry" hidden>Retry analysis</button><button type="button" class="redescribe" hidden></button><button type="button" class="remove">Remove</button></div>
+<details class="raw" hidden><summary>Raw model response</summary><pre tabindex="0"></pre></details></article></template>
+<script type="module" src="/static/camera-captions.js?v=spatial-2"></script></body></html>

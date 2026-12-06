@@ -65,7 +65,7 @@ class MouthBridge:
     def __init__(self,base=None):
         self.base=base or os.environ.get('ROBO_TTS_BASE','http://127.0.0.1:8792')
         self.active=0
-        self.tts_model='small_rl';self.tts_loading=None;self.tts_error=None
+        self.tts_model=os.environ.get('ROBO_TTS_MODEL') or ('piper_cpu' if os.environ.get('ROBO_SHARED_GPU')=='1' else 'small_rl');self.tts_loading=None;self.tts_error=None
         self.tts_ready=asyncio.Event();self.tts_ready.set()
         self.ack=None
         self.director_mode=os.environ.get('ROBO_DIRECTOR_MODE','compact')
@@ -73,6 +73,7 @@ class MouthBridge:
 
     async def prepare_ack(self):
         """One short synthetic acknowledgment, cached in RAM, never during a turn."""
+        if self.tts_model=='piper_cpu':return
         try:
             async with httpx.AsyncClient(base_url=self.base,timeout=90) as client:
                 state=(await client.get('/api/state')).json()
@@ -122,6 +123,7 @@ class MouthBridge:
                 memory.enqueue(record,history)
 
             async def warm_literals(replies,language,pending):
+                if self.tts_model=='piper_cpu':return
                 try:
                     if pending and not pending.done():await asyncio.shield(pending)
                     for literal in replies[:4]:
@@ -157,7 +159,7 @@ class MouthBridge:
 
             async def turn(record):
                 await self.tts_ready.wait()
-                turn_model=self.tts_model
+                turn_model='small_rl' if record.get('fixed_small_voice') else self.tts_model
                 text=record['text']
                 turn_voice=voice
                 self.active+=1
@@ -255,6 +257,9 @@ class MouthBridge:
                                 'interjection_cache_hit':(turn_model,turn_voice,directed['language'],record.get('interaction_reply')) in literal_cache}})
                         body.update(message=directed['manual_prompt'],input_mode='manual',history=[],language=directed['language'])
                         cached=literal_cache.get((turn_model,turn_voice,directed['language'],record.get('interaction_reply')))
+                        if turn_model=='piper_cpu' and cached is None:
+                            from cpu_voice import synthesize
+                            cached=resampler.process(await asyncio.to_thread(synthesize,reply,directed['language']),final=True)
                         if cached is not None:
                             for at in range(0,len(cached),9600):await send(b'A',cached[at:at+9600].astype(np.float32).tobytes())
                             remember(record);await send(b'D',{});return
@@ -325,7 +330,7 @@ class MouthBridge:
                     elif kind==b'T':
                         if warm_task and not warm_task.done():warm_task.cancel();await asyncio.gather(warm_task,return_exceptions=True)
                         if task and not task.done():task.cancel();await asyncio.gather(task,return_exceptions=True)
-                        latest={'text':payload['transcript'],'speaker':payload.get('speaker'),'reply':'','index':None,
+                        latest={'fixed_small_voice':payload.get('fixed_small_voice',False),'text':payload['transcript'],'speaker':payload.get('speaker'),'reply':'','index':None,
                             'verification_settings':payload.get('verification_settings') or {},'llm_selection':payload.get('llm_selection'),'llm_credential':payload.get('llm_credential'),'quick_replies':payload.get('quick_replies',False),
                             'interaction_state':payload.get('interaction_state'),'interaction_reply':payload.get('interaction_reply'),
                             'interaction_language':payload.get('interaction_language','de'),'stop_feedback':payload.get('stop_feedback',False),

@@ -2,7 +2,8 @@
 import hashlib,subprocess,sys,urllib.request
 from pathlib import Path
 root=Path(__file__).resolve().parent
-subprocess.run([sys.executable,str(root/'download_buddy_models.py'),'--browser'],check=True)
+if '--runtime-only' not in sys.argv:
+ subprocess.run([sys.executable,str(root/'download_buddy_models.py'),'--browser'],check=True)
 ort=root/'static/vendor/onnxruntime';ort.mkdir(parents=True,exist_ok=True)
 files={
  'ort.min.js':('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js','be6e560b64c03c99252eedc0e1989e9e51e44d9f191e7655c9bf011bf9f576c8'),
@@ -15,4 +16,4 @@ for name,(url,digest) in files.items():
  with urllib.request.urlopen(url,timeout=120) as f:content=f.read(20*1024*1024)
  if hashlib.sha256(content).hexdigest()!=digest:raise RuntimeError('Checksum mismatch: '+name)
  temp=p.with_suffix(p.suffix+'.partial');temp.write_bytes(content);temp.replace(p)
-print('Prepared browser wakeword models and ONNX Runtime Web 1.20.1')
+print('Prepared ONNX Runtime Web 1.20.1')
