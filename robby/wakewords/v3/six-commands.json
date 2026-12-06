@@ -1,0 +1,44 @@
+[
+  {
+    "command": "hey_robby",
+    "start_sample": 24000,
+    "end_sample": 34080,
+    "voice": "thorsten",
+    "speaker_id": 0
+  },
+  {
+    "command": "los_bitte",
+    "start_sample": 83680,
+    "end_sample": 93920,
+    "voice": "thorsten",
+    "speaker_id": 0
+  },
+  {
+    "command": "stop_robby",
+    "start_sample": 143520,
+    "end_sample": 153600,
+    "voice": "thorsten",
+    "speaker_id": 0
+  },
+  {
+    "command": "stop_bitte",
+    "start_sample": 203200,
+    "end_sample": 214720,
+    "voice": "thorsten",
+    "speaker_id": 0
+  },
+  {
+    "command": "stop_please",
+    "start_sample": 264320,
+    "end_sample": 286240,
+    "voice": "vctk",
+    "speaker_id": 42
+  },
+  {
+    "command": "go_please",
+    "start_sample": 335840,
+    "end_sample": 356480,
+    "voice": "vctk",
+    "speaker_id": 42
+  }
+]

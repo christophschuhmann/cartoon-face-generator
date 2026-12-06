@@ -1,15 +1,10 @@
 """Measure the shipped graph in Python/CPU and a real, single-thread Chromium/WASM replay."""
 
-import os
-import sys
-from pathlib import Path
 import json, mimetypes, shutil, subprocess, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 import soundfile as sf
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT))
+from generate import HERE, ROOT
 from detect_v2 import Listener
 from check_browser import PAGE
 
@@ -20,9 +15,12 @@ def play_browser(model_root, src, x):
         "/audio": (x.tobytes(), "application/octet-stream"),
         "/wakewords.js": (src.read_bytes(), "text/javascript"),
     }
+    vendor = ROOT.parent / "robo-integration/static/vendor/onnxruntime"
+    if not vendor.is_dir():
+        vendor = ROOT.parent / "voice-assistant/static/vendor/onnxruntime"
     for path, dir in [
         ("/models/", model_root),
-        ("/ort/", Path(os.environ.get("WAKE_ORT_WEB", str(ROOT / "assets/ort-web")))),
+        ("/ort/", vendor),
     ]:
         for f in dir.iterdir():
             if f.suffix in [".onnx", ".js", ".wasm", ".mjs", ".json"] and (
@@ -37,9 +35,10 @@ def play_browser(model_root, src, x):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path not in resources:
+            path = self.path.partition('?')[0]
+            if path not in resources:
                 return self.send_error(404)
-            data, mime = resources[self.path]
+            data, mime = resources[path]
             self.send_response(200)
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(data)))
@@ -151,7 +150,7 @@ def main():
         browser_v2=new,
         browser_alternate=alt,
     )
-    Path(os.environ.get("WAKE_RUNTIME_REPORT", HERE / "runtime.json")).write_text(json.dumps(result, indent=2))
+    (HERE / "runtime.json").write_text(json.dumps(result, indent=2))
     print(
         "browser v1/v2 median, p95",
         [(r["p50_ms"], r["p95_ms"]) for r in [previous, new]],

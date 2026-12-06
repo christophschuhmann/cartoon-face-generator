@@ -1,0 +1,33 @@
+{
+  "client": "Chromium, simulated microphone through public HTTPS",
+  "engine": "Inkling",
+  "fixture": "six-commands.wav",
+  "cancelled_before_upload": [
+    "stop_robby",
+    "stop_bitte",
+    "stop_please"
+  ],
+  "uploaded_samples_during_local_discards": 0,
+  "go_please": {
+    "reply_audio_received": true,
+    "control_removed_from_transcript": true
+  },
+  "stop_robby_during_reply": {
+    "at_first_scheduled_packet": {
+      "passed_on_repeat": true,
+      "reply_packets_received": 2,
+      "no_audio_sources_after_900_ms": true
+    },
+    "900_ms_after_first_packet": {
+      "interrupted": true,
+      "reply_packets_received": 4
+    },
+    "initial_onset_trial": "One immediately injected stop on the refined release timed out before an interrupt was observed."
+  },
+  "los_bitte": {
+    "recognized_question": "B. Wieviel ist 2 plus 2",
+    "answer_contained_four": true,
+    "reply_packets_received": 15,
+    "errors": []
+  }
+}

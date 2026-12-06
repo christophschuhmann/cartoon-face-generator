@@ -56,12 +56,15 @@ def randcrop(x, n, rng):
 
 
 class Dataset:
-    def __init__(self, rows, bg, size, base, crowd=False):
+    def __init__(self, rows, bg, size, base, crowd=False, *, labels=LABELS, probabilities=None, positives=("hey","los")):
+        self.labels = labels
+        self.probabilities = probabilities if probabilities is not None else [0.12, 0.235, 0.215, 0.215, 0.215]
+        self.positives = positives
         self.crowd = crowd
         self.base = base
         self.size = size
         self.pools = {}
-        for g in LABELS:
+        for g in self.labels:
             by = {}
             for r in rows:
                 if r["group"] == g:
@@ -79,7 +82,7 @@ class Dataset:
 
     def __getitem__(self, idx):
         rng = np.random.default_rng(seed(self.base, idx))
-        group = rng.choice(LABELS, p=[0.12, 0.235, 0.215, 0.215, 0.215])
+        group = rng.choice(self.labels, p=self.probabilities)
         pools = self.pools[group]
         if rng.random() < 0.5:
             pool = pools[rng.integers(len(pools))]
@@ -116,7 +119,7 @@ class Dataset:
         gain = rng.uniform(0.035, 0.145) / rms(x)
         wave = np.zeros(32000, "f")
         trailing = int(16000 * rng.uniform(-0.025, 0.48))
-        if group in ["hey", "los"] and rng.random() < 0.09:
+        if group in self.positives and rng.random() < 0.09:
             # Force genuinely incomplete prefixes into the negative class.
             x = x[: max(300, int(len(x) * rng.uniform(0.18, 0.50)))]
             group = "other"
@@ -174,4 +177,4 @@ class Dataset:
             t = rng.integers(0, 31600)
             wave[t : t + rng.integers(80, 400)] *= rng.uniform(0, 0.15)
         wave *= 10 ** rng.uniform(-0.65, 0.24)
-        return np.clip(wave, -0.999, 0.999).astype("f"), LABELS.index(group)
+        return np.clip(wave, -0.999, 0.999).astype("f"), self.labels.index(group)

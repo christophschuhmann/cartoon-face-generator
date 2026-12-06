@@ -1,0 +1,12 @@
+regression 0 / 3900
+regression 1024 / 3900
+regression 2048 / 3900
+regression 3072 / 3900
+v3 hey_robby 591 780 [17, 780] 0
+v3 los_bitte 623 780 [18, 780] 0
+v3 stop_robby 0 0 [0, 0] 0
+v3 stop_bitte 0 0 [0, 0] 0
+v3 stop_please 0 0 [0, 0] 0
+v3 go_please 0 0 [0, 0] 0
+v2 hey_robby 624 780 [38, 780] 0
+v2 los_bitte 670 780 [37, 780] 0

@@ -28,7 +28,7 @@ class Spectrum(nn.Module):
 
 
 class KeywordNet(Acoustic):
-    def __init__(self, depth):
+    def __init__(self, depth, classes=5):
         super().__init__()
         self.blocks = nn.ModuleList(Block() for _ in range(depth))
         del self.project
@@ -39,7 +39,7 @@ class KeywordNet(Acoustic):
             nn.Linear(6 * 96, 128),
             nn.GELU(),
             nn.Dropout(0.12),
-            nn.Linear(128, 5),
+            nn.Linear(128, classes),
         )
 
     def forward(self, db):
@@ -81,9 +81,10 @@ def spectral_aug(db, gen=None):
 
 
 class PCMModel(nn.Module):
-    def __init__(self, model):
+    def __init__(self, model, command_count=2):
         super().__init__()
         self.model = model
+        self.command_count = command_count
         basis = np.fft.rfft(np.eye(400), axis=0) * np.hanning(401)[:-1][None, :]
         self.register_buffer(
             "fft",
@@ -104,4 +105,4 @@ class PCMModel(nn.Module):
             )
             / 2.302585093
         )
-        return self.model(db.clamp(-10, 2.75).transpose(1, 2)).softmax(-1)[:, 1:3]
+        return self.model(db.clamp(-10, 2.75).transpose(1, 2)).softmax(-1)[:, 1 : 1 + self.command_count]

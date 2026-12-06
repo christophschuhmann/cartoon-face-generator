@@ -29,7 +29,8 @@ _STOP_END=re.compile(r'(?<!\w)stop+p?[\s,.:;!?-]+'+_BUDDY_NAME+_BREAK+r'$',re.I)
 _WAKE_START=re.compile(r'^\s*(?:(?:hey|hi)[\s,.:;!?-]+)?(?:buddy|body|bobby|bird\s*ie|burdy|murdy)\b'+_BREAK+
                        r'|^\s*(?:hey|hi)[\s,.:;!?-]+'+_BUDDY_NAME+r'\b'+_BREAK,re.I)
 
-_DE_GO_END=re.compile(r'(?<!\w)(?:los[\s,.:;!?-]+bitte'+_BREAK+r')+$',re.I)
+_DE_GO_END=re.compile(r'(?<!\w)(?:(?:los[\s,.:;!?-]+bitte|go[\s,.:;!?-]+please)'+_BREAK+r')+$',re.I)
+_DE_STOP_END=re.compile(r'(?<!\w)stopp?[\s,.:;!?-]+(?:robb?y|robb?ie|robb?i|bitte|please)'+_BREAK+r'$',re.I)
 _DE_WAKE_START=re.compile(r'^\s*(?:(?:hey|hej|hi|hallo)[\s,.:;!?-]+)?(?:robby|robb?ie|robb?i)\b'+_BREAK,re.I)
 
 async def confirm_go_tail(asr,model,audio,full,*,german=False):
@@ -235,9 +236,12 @@ class BuddySession:
                 text=full['text']
             # The small browser Go head can also fire on an actual Stop Buddy.
             # A transcribed terminal Stop discards this take before any submission.
-            if self.browser_mode and action=='go' and _STOP_END.search(text):
+            if self.browser_mode and action=='go' and (_STOP_END.search(text) or german and _DE_STOP_END.search(text)):
                 action='stop'
-            suffix=(_DE_GO_END if german else _GO_END) if action=='go' else _STOP_END
+            if action=='go':
+                suffix=_DE_GO_END if german else _GO_END
+            else:
+                suffix=_DE_STOP_END if german and _DE_STOP_END.search(text) else _STOP_END
             confirmed_prefix=None
             if self.browser_mode and action=='go' and model!='nemotron' and not suffix.search(text):
                 confirmed_prefix=await confirm_go_tail(ss.asr,model,audio,full,german=german)
@@ -246,14 +250,24 @@ class BuddySession:
                 return
             if action=='stop':
                 self.capture=[];self.state='waiting';ss.admission_epoch+=1
-                await self.notice('Stop Buddy confirmed — recording discarded');return
+                await self.notice('Stop command confirmed — recording discarded' if german else 'Stop Buddy confirmed — recording discarded');return
+            send_word='buddy_go'
+            reason='Go Buddy'
+            if german:
+                matched=suffix.search(text)
+                if matched is None:
+                    send_word,reason='robby_send','Send phrase confirmed'
+                elif re.search(r'go[\s,.:;!?-]+please\W*$',matched.group(),re.I):
+                    send_word,reason='go_please','Go please'
+                else:
+                    send_word,reason='los_bitte','Los bitte'
             text=(_DE_WAKE_START if german else _WAKE_START).sub('',suffix.sub('',confirmed_prefix if confirmed_prefix is not None else text)).strip().rstrip(' ,.:;!?-')
             if not text:raise ValueError('No spoken request recognized')
             if epoch!=ss.admission_epoch or not self.enabled:return
-            asr={'model':model,'endpoint_reason':'los_bitte' if german else 'buddy_go','buddy_control':True,'transcribe_ms':round((time.perf_counter()-tick)*1000,2)}
+            asr={'model':model,'endpoint_reason':send_word,'buddy_control':True,'transcribe_ms':round((time.perf_counter()-tick)*1000,2)}
             at=self.c.input_samples/16000
             ss.queue.put_nowait((text,audio,at,time.perf_counter(),None,asr,None,ss.admission_epoch,None))
-            await self.c.ws.send_json({'type':'asr_sentence','text':text,'queued':self.c.speaking,'reason':'Los bitte' if german else 'Go Buddy','asr':asr})
+            await self.c.ws.send_json({'type':'asr_sentence','text':text,'queued':self.c.speaking,'reason':reason,'asr':asr})
             self.capture=[];self.state='waiting';await self.notice('Request submitted — waiting for Hey Robby' if german else 'Request submitted — waiting for Hey Buddy')
         except asyncio.CancelledError:raise
         except Exception as exc:

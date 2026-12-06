@@ -1,0 +1,60 @@
+{
+  "prior_unique": 37039,
+  "new_generated": {
+    "train": 29700,
+    "val": 840,
+    "test": 1476
+  },
+  "admitted": {
+    "v2": {
+      "other": 3932,
+      "hey": 10769,
+      "los": 7042,
+      "stop_robby": 0,
+      "stop_bitte": 0,
+      "stop_please": 0,
+      "go_please": 0,
+      "hey_conf": 8324,
+      "los_conf": 6972,
+      "stop_robby_conf": 0,
+      "stop_bitte_conf": 0,
+      "stop_please_conf": 0,
+      "go_please_conf": 0
+    },
+    "new": {
+      "other": 0,
+      "hey": 2218,
+      "los": 2118,
+      "stop_robby": 2213,
+      "stop_bitte": 2172,
+      "stop_please": 2249,
+      "go_please": 2248,
+      "hey_conf": 2680,
+      "los_conf": 2651,
+      "stop_robby_conf": 2678,
+      "stop_bitte_conf": 2656,
+      "stop_please_conf": 2700,
+      "go_please_conf": 2700
+    },
+    "real": {
+      "other": 2758,
+      "hey": 0,
+      "los": 0,
+      "stop_robby": 0,
+      "stop_bitte": 0,
+      "stop_please": 0,
+      "go_please": 0,
+      "hey_conf": 0,
+      "los_conf": 0,
+      "stop_robby_conf": 0,
+      "stop_bitte_conf": 0,
+      "stop_please_conf": 0,
+      "go_please_conf": 0
+    }
+  },
+  "total_admitted": 69080,
+  "held_unique": {
+    "test": 2190,
+    "val": 1333
+  }
+}

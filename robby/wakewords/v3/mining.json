@@ -1,0 +1,54 @@
+{
+  "hey": {
+    "screened": 750,
+    "selected": 150
+  },
+  "los": {
+    "screened": 750,
+    "selected": 150
+  },
+  "hey_conf": {
+    "screened": 750,
+    "selected": 150
+  },
+  "los_conf": {
+    "screened": 750,
+    "selected": 150
+  },
+  "other": {
+    "screened": 750,
+    "selected": 150
+  },
+  "stop_robby": {
+    "screened": 750,
+    "selected": 150
+  },
+  "stop_robby_conf": {
+    "screened": 750,
+    "selected": 150
+  },
+  "stop_bitte": {
+    "screened": 750,
+    "selected": 150
+  },
+  "stop_bitte_conf": {
+    "screened": 750,
+    "selected": 150
+  },
+  "stop_please": {
+    "screened": 750,
+    "selected": 150
+  },
+  "stop_please_conf": {
+    "screened": 750,
+    "selected": 150
+  },
+  "go_please": {
+    "screened": 750,
+    "selected": 150
+  },
+  "go_please_conf": {
+    "screened": 750,
+    "selected": 150
+  }
+}
