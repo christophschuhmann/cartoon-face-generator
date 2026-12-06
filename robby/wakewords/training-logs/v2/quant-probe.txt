@@ -1,0 +1,2 @@
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md
+{'checkpoint': 'depth4-step4400', 'fp32_median_ms': 61.700000047683716, 'int8_median_ms': 47, 'int8_p95_ms': 49.5, 'same_fixture_events': True, 'bytes': 10416972, 'validation_trial_timelines_changed': 3, 'validation_trials': 120, 'p99_score_abs_error': 0.15940593354403915, 'max_score_abs_error': 0.5086085498332977}

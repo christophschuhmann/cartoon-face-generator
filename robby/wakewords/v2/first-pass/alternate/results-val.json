@@ -1,0 +1,1395 @@
+{
+  "trials": 2870,
+  "paired_recall_change": {
+    "hey_robby": {
+      "voice_clusters": 26,
+      "pp95": [
+        -17.57,
+        0.13
+      ]
+    },
+    "los_bitte": {
+      "voice_clusters": 14,
+      "pp95": [
+        -1.86,
+        11.46
+      ]
+    }
+  },
+  "v1": {
+    "hey_robby": {
+      "positive": [
+        531,
+        674
+      ],
+      "hard": [
+        49,
+        546
+      ],
+      "background": [
+        1,
+        0.8820611111111112
+      ],
+      "other": [
+        0,
+        1270
+      ],
+      "median_delay_ms": 349.5,
+      "by_view": {
+        "clean": [
+          282,
+          337
+        ],
+        "mixed": [
+          249,
+          337
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          49,
+          62
+        ],
+        "piper": [
+          69,
+          70
+        ],
+        "piper-context": [
+          68,
+          70
+        ],
+        "piper-phonetic": [
+          52,
+          70
+        ],
+        "piper-vctk": [
+          64,
+          70
+        ],
+        "silero": [
+          198,
+          300
+        ],
+        "silero-de": [
+          31,
+          32
+        ]
+      },
+      "confusables": {
+        "hey toby": [
+          0,
+          6
+        ],
+        "hey olli": [
+          0,
+          4
+        ],
+        "hallo robby": [
+          0,
+          6
+        ],
+        "hey buddy": [
+          0,
+          22
+        ],
+        "hey rocky": [
+          5,
+          20
+        ],
+        "hey": [
+          0,
+          14
+        ],
+        "hey dodi": [
+          0,
+          12
+        ],
+        "hey moby": [
+          0,
+          6
+        ],
+        "hey bobby": [
+          2,
+          24
+        ],
+        "hey lobby": [
+          1,
+          12
+        ],
+        "hey roxy": [
+          0,
+          6
+        ],
+        "hey tommy": [
+          0,
+          10
+        ],
+        "robby hey": [
+          0,
+          6
+        ],
+        "na robby": [
+          0,
+          6
+        ],
+        "hey modi": [
+          0,
+          18
+        ],
+        "robby": [
+          2,
+          14
+        ],
+        "hey dobby": [
+          0,
+          6
+        ],
+        "hey roboter": [
+          0,
+          16
+        ],
+        "hey rudi": [
+          0,
+          16
+        ],
+        "hej moni": [
+          0,
+          6
+        ],
+        "hey bubi": [
+          0,
+          8
+        ],
+        "hey robin": [
+          0,
+          4
+        ],
+        "hey rosi": [
+          0,
+          2
+        ],
+        "guten tag robby": [
+          0,
+          6
+        ],
+        "hey robert": [
+          0,
+          2
+        ],
+        "hey body": [
+          0,
+          6
+        ],
+        "hey kobi das ist gut": [
+          7,
+          16
+        ],
+        "hey rudi komm rüber": [
+          1,
+          16
+        ],
+        "hey dobbi": [
+          0,
+          14
+        ],
+        "schau mal robby": [
+          8,
+          14
+        ],
+        "hey mein hobby": [
+          5,
+          18
+        ],
+        "hallo da robby": [
+          1,
+          8
+        ],
+        "hey bodo schön dich zu sehen": [
+          0,
+          12
+        ],
+        "hey robert vielen dank": [
+          0,
+          8
+        ],
+        "he ronny": [
+          0,
+          2
+        ],
+        "heh toby": [
+          0,
+          2
+        ],
+        "hej tommy": [
+          0,
+          4
+        ],
+        "hej moby": [
+          0,
+          4
+        ],
+        "hej rudi": [
+          0,
+          4
+        ],
+        "heh roxy": [
+          0,
+          2
+        ],
+        "du da hej robin": [
+          0,
+          2
+        ],
+        "okay heh bubi": [
+          0,
+          2
+        ],
+        "heh modi": [
+          0,
+          6
+        ],
+        "he roboter": [
+          0,
+          2
+        ],
+        "hej body": [
+          0,
+          4
+        ],
+        "heh robin": [
+          0,
+          6
+        ],
+        "he bobby": [
+          0,
+          2
+        ],
+        "he moby": [
+          0,
+          2
+        ],
+        "hej roboter": [
+          0,
+          2
+        ],
+        "he olli": [
+          0,
+          4
+        ],
+        "hej rocky": [
+          1,
+          2
+        ],
+        "hör mal hej dobby": [
+          0,
+          2
+        ],
+        "heh ronny": [
+          0,
+          4
+        ],
+        "he bubi": [
+          0,
+          2
+        ],
+        "he buddy": [
+          0,
+          2
+        ],
+        "hej robin": [
+          1,
+          4
+        ],
+        "hör mal heh lobby": [
+          0,
+          2
+        ],
+        "hör mal hej bobby": [
+          0,
+          2
+        ],
+        "he robin": [
+          0,
+          2
+        ],
+        "he roxy": [
+          0,
+          2
+        ],
+        "hej toby": [
+          0,
+          2
+        ],
+        "hej olli": [
+          0,
+          2
+        ],
+        "hej lobby": [
+          1,
+          2
+        ],
+        "he dobby": [
+          0,
+          2
+        ],
+        "hej modi": [
+          0,
+          2
+        ],
+        "hey hobby": [
+          2,
+          6
+        ],
+        "heh body": [
+          0,
+          4
+        ],
+        "hej bobby": [
+          0,
+          6
+        ],
+        "hej robbiechen": [
+          2,
+          2
+        ],
+        "heh dobby": [
+          0,
+          4
+        ],
+        "heh dodi": [
+          0,
+          4
+        ],
+        "hey nobby": [
+          0,
+          4
+        ],
+        "hej tobi": [
+          0,
+          2
+        ],
+        "hej lotti": [
+          0,
+          2
+        ],
+        "hej rob": [
+          1,
+          4
+        ],
+        "heh robbiechen": [
+          1,
+          4
+        ],
+        "hey lotti": [
+          0,
+          8
+        ],
+        "hey robbiechen": [
+          3,
+          6
+        ],
+        "hej nobby": [
+          0,
+          2
+        ],
+        "heh tobi": [
+          0,
+          4
+        ],
+        "hey rob": [
+          2,
+          2
+        ],
+        "hej dobby": [
+          0,
+          2
+        ],
+        "hey ruby": [
+          1,
+          2
+        ],
+        "hey tobi": [
+          0,
+          4
+        ],
+        "heh hobby": [
+          2,
+          6
+        ],
+        "heh ruby": [
+          0,
+          2
+        ],
+        "heh buddy": [
+          0,
+          2
+        ],
+        "heh bobby": [
+          0,
+          6
+        ],
+        "hey ronny": [
+          0,
+          6
+        ],
+        "heh lotti": [
+          0,
+          2
+        ],
+        "heh rudi": [
+          0,
+          2
+        ]
+      }
+    },
+    "los_bitte": {
+      "positive": [
+        370,
+        442
+      ],
+      "hard": [
+        40,
+        472
+      ],
+      "background": [
+        1,
+        0.8820611111111112
+      ],
+      "other": [
+        2,
+        1576
+      ],
+      "median_delay_ms": 348.9,
+      "by_view": {
+        "clean": [
+          189,
+          221
+        ],
+        "mixed": [
+          181,
+          221
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          53,
+          64
+        ],
+        "piper": [
+          70,
+          70
+        ],
+        "piper-context": [
+          70,
+          70
+        ],
+        "silero": [
+          145,
+          200
+        ],
+        "silero-de": [
+          32,
+          38
+        ]
+      },
+      "confusables": {
+        "noch eine bitte": [
+          0,
+          12
+        ],
+        "los jetzt": [
+          0,
+          14
+        ],
+        "bloß bitte": [
+          18,
+          24
+        ],
+        "was bitte": [
+          1,
+          10
+        ],
+        "los damit": [
+          0,
+          12
+        ],
+        "leise bitte": [
+          0,
+          18
+        ],
+        "los mal": [
+          0,
+          8
+        ],
+        "los sofort": [
+          0,
+          12
+        ],
+        "bitte schön": [
+          0,
+          12
+        ],
+        "große bitte": [
+          0,
+          10
+        ],
+        "schluss bitte": [
+          1,
+          8
+        ],
+        "los geht es": [
+          0,
+          18
+        ],
+        "los geht’s": [
+          0,
+          10
+        ],
+        "du musst bitte": [
+          0,
+          6
+        ],
+        "bitte": [
+          0,
+          12
+        ],
+        "lauf bitte": [
+          0,
+          12
+        ],
+        "na dann los": [
+          0,
+          10
+        ],
+        "laut bitte": [
+          0,
+          10
+        ],
+        "hör bitte": [
+          0,
+          10
+        ],
+        "los rennen": [
+          0,
+          8
+        ],
+        "los komm": [
+          0,
+          14
+        ],
+        "lass bitte": [
+          0,
+          8
+        ],
+        "los": [
+          0,
+          6
+        ],
+        "los doch": [
+          0,
+          2
+        ],
+        "bitte leg los": [
+          0,
+          10
+        ],
+        "los danke": [
+          0,
+          12
+        ],
+        "fahr bitte los": [
+          0,
+          8
+        ],
+        "flussmitte": [
+          0,
+          16
+        ],
+        "erst auf mein loszeichen": [
+          0,
+          16
+        ],
+        "komm los dieter": [
+          1,
+          18
+        ],
+        "los besser sofort": [
+          2,
+          16
+        ],
+        "bitte lass los": [
+          1,
+          16
+        ],
+        "lies bitte mal vor": [
+          0,
+          10
+        ],
+        "los direkt weiter": [
+          0,
+          14
+        ],
+        "los leute": [
+          0,
+          8
+        ],
+        "na dann los damit": [
+          0,
+          2
+        ],
+        "hör mal los geht es": [
+          0,
+          2
+        ],
+        "hör mal bitte los": [
+          0,
+          2
+        ],
+        "okay los jetzt": [
+          0,
+          2
+        ],
+        "na dann na dann los": [
+          0,
+          2
+        ],
+        "hör mal los jetzt": [
+          0,
+          2
+        ],
+        "na dann große bitte": [
+          0,
+          2
+        ],
+        "okay bitte los": [
+          0,
+          2
+        ],
+        "los weiter": [
+          0,
+          8
+        ],
+        "das los gewinnt": [
+          0,
+          4
+        ],
+        "groß bitte": [
+          3,
+          4
+        ],
+        "bitte los": [
+          0,
+          4
+        ],
+        "gross bitte": [
+          0,
+          2
+        ],
+        "los mit dir": [
+          0,
+          4
+        ],
+        "kloß bitte": [
+          7,
+          10
+        ],
+        "los mit": [
+          0,
+          4
+        ],
+        "los bittest du": [
+          6,
+          6
+        ]
+      }
+    }
+  },
+  "v2": {
+    "hey_robby": {
+      "positive": [
+        488,
+        674
+      ],
+      "hard": [
+        8,
+        546
+      ],
+      "background": [
+        0,
+        0.8820611111111112
+      ],
+      "other": [
+        0,
+        1270
+      ],
+      "median_delay_ms": 341.2,
+      "by_view": {
+        "clean": [
+          272,
+          337
+        ],
+        "mixed": [
+          216,
+          337
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          43,
+          62
+        ],
+        "piper": [
+          63,
+          70
+        ],
+        "piper-context": [
+          68,
+          70
+        ],
+        "piper-phonetic": [
+          57,
+          70
+        ],
+        "piper-vctk": [
+          28,
+          70
+        ],
+        "silero": [
+          210,
+          300
+        ],
+        "silero-de": [
+          19,
+          32
+        ]
+      },
+      "confusables": {
+        "hey toby": [
+          0,
+          6
+        ],
+        "hey olli": [
+          0,
+          4
+        ],
+        "hallo robby": [
+          0,
+          6
+        ],
+        "hey buddy": [
+          0,
+          22
+        ],
+        "hey rocky": [
+          0,
+          20
+        ],
+        "hey": [
+          0,
+          14
+        ],
+        "hey dodi": [
+          0,
+          12
+        ],
+        "hey moby": [
+          0,
+          6
+        ],
+        "hey bobby": [
+          0,
+          24
+        ],
+        "hey lobby": [
+          0,
+          12
+        ],
+        "hey roxy": [
+          0,
+          6
+        ],
+        "hey tommy": [
+          0,
+          10
+        ],
+        "robby hey": [
+          2,
+          6
+        ],
+        "na robby": [
+          0,
+          6
+        ],
+        "hey modi": [
+          0,
+          18
+        ],
+        "robby": [
+          1,
+          14
+        ],
+        "hey dobby": [
+          0,
+          6
+        ],
+        "hey roboter": [
+          0,
+          16
+        ],
+        "hey rudi": [
+          0,
+          16
+        ],
+        "hej moni": [
+          0,
+          6
+        ],
+        "hey bubi": [
+          0,
+          8
+        ],
+        "hey robin": [
+          0,
+          4
+        ],
+        "hey rosi": [
+          0,
+          2
+        ],
+        "guten tag robby": [
+          1,
+          6
+        ],
+        "hey robert": [
+          0,
+          2
+        ],
+        "hey body": [
+          0,
+          6
+        ],
+        "hey kobi das ist gut": [
+          0,
+          16
+        ],
+        "hey rudi komm rüber": [
+          0,
+          16
+        ],
+        "hey dobbi": [
+          0,
+          14
+        ],
+        "schau mal robby": [
+          2,
+          14
+        ],
+        "hey mein hobby": [
+          0,
+          18
+        ],
+        "hallo da robby": [
+          1,
+          8
+        ],
+        "hey bodo schön dich zu sehen": [
+          0,
+          12
+        ],
+        "hey robert vielen dank": [
+          0,
+          8
+        ],
+        "he ronny": [
+          0,
+          2
+        ],
+        "heh toby": [
+          0,
+          2
+        ],
+        "hej tommy": [
+          0,
+          4
+        ],
+        "hej moby": [
+          0,
+          4
+        ],
+        "hej rudi": [
+          0,
+          4
+        ],
+        "heh roxy": [
+          0,
+          2
+        ],
+        "du da hej robin": [
+          0,
+          2
+        ],
+        "okay heh bubi": [
+          0,
+          2
+        ],
+        "heh modi": [
+          0,
+          6
+        ],
+        "he roboter": [
+          0,
+          2
+        ],
+        "hej body": [
+          0,
+          4
+        ],
+        "heh robin": [
+          0,
+          6
+        ],
+        "he bobby": [
+          0,
+          2
+        ],
+        "he moby": [
+          0,
+          2
+        ],
+        "hej roboter": [
+          0,
+          2
+        ],
+        "he olli": [
+          0,
+          4
+        ],
+        "hej rocky": [
+          0,
+          2
+        ],
+        "hör mal hej dobby": [
+          0,
+          2
+        ],
+        "heh ronny": [
+          0,
+          4
+        ],
+        "he bubi": [
+          0,
+          2
+        ],
+        "he buddy": [
+          0,
+          2
+        ],
+        "hej robin": [
+          0,
+          4
+        ],
+        "hör mal heh lobby": [
+          0,
+          2
+        ],
+        "hör mal hej bobby": [
+          0,
+          2
+        ],
+        "he robin": [
+          0,
+          2
+        ],
+        "he roxy": [
+          0,
+          2
+        ],
+        "hej toby": [
+          0,
+          2
+        ],
+        "hej olli": [
+          0,
+          2
+        ],
+        "hej lobby": [
+          0,
+          2
+        ],
+        "he dobby": [
+          0,
+          2
+        ],
+        "hej modi": [
+          0,
+          2
+        ],
+        "hey hobby": [
+          0,
+          6
+        ],
+        "heh body": [
+          0,
+          4
+        ],
+        "hej bobby": [
+          0,
+          6
+        ],
+        "hej robbiechen": [
+          1,
+          2
+        ],
+        "heh dobby": [
+          0,
+          4
+        ],
+        "heh dodi": [
+          0,
+          4
+        ],
+        "hey nobby": [
+          0,
+          4
+        ],
+        "hej tobi": [
+          0,
+          2
+        ],
+        "hej lotti": [
+          0,
+          2
+        ],
+        "hej rob": [
+          0,
+          4
+        ],
+        "heh robbiechen": [
+          0,
+          4
+        ],
+        "hey lotti": [
+          0,
+          8
+        ],
+        "hey robbiechen": [
+          0,
+          6
+        ],
+        "hej nobby": [
+          0,
+          2
+        ],
+        "heh tobi": [
+          0,
+          4
+        ],
+        "hey rob": [
+          0,
+          2
+        ],
+        "hej dobby": [
+          0,
+          2
+        ],
+        "hey ruby": [
+          0,
+          2
+        ],
+        "hey tobi": [
+          0,
+          4
+        ],
+        "heh hobby": [
+          0,
+          6
+        ],
+        "heh ruby": [
+          0,
+          2
+        ],
+        "heh buddy": [
+          0,
+          2
+        ],
+        "heh bobby": [
+          0,
+          6
+        ],
+        "hey ronny": [
+          0,
+          6
+        ],
+        "heh lotti": [
+          0,
+          2
+        ],
+        "heh rudi": [
+          0,
+          2
+        ]
+      }
+    },
+    "los_bitte": {
+      "positive": [
+        383,
+        442
+      ],
+      "hard": [
+        7,
+        472
+      ],
+      "background": [
+        0,
+        0.8820611111111112
+      ],
+      "other": [
+        0,
+        1576
+      ],
+      "median_delay_ms": 284.3,
+      "by_view": {
+        "clean": [
+          200,
+          221
+        ],
+        "mixed": [
+          183,
+          221
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          49,
+          64
+        ],
+        "piper": [
+          66,
+          70
+        ],
+        "piper-context": [
+          70,
+          70
+        ],
+        "silero": [
+          164,
+          200
+        ],
+        "silero-de": [
+          34,
+          38
+        ]
+      },
+      "confusables": {
+        "noch eine bitte": [
+          0,
+          12
+        ],
+        "los jetzt": [
+          0,
+          14
+        ],
+        "bloß bitte": [
+          6,
+          24
+        ],
+        "was bitte": [
+          0,
+          10
+        ],
+        "los damit": [
+          0,
+          12
+        ],
+        "leise bitte": [
+          0,
+          18
+        ],
+        "los mal": [
+          0,
+          8
+        ],
+        "los sofort": [
+          0,
+          12
+        ],
+        "bitte schön": [
+          0,
+          12
+        ],
+        "große bitte": [
+          0,
+          10
+        ],
+        "schluss bitte": [
+          0,
+          8
+        ],
+        "los geht es": [
+          0,
+          18
+        ],
+        "los geht’s": [
+          0,
+          10
+        ],
+        "du musst bitte": [
+          0,
+          6
+        ],
+        "bitte": [
+          0,
+          12
+        ],
+        "lauf bitte": [
+          0,
+          12
+        ],
+        "na dann los": [
+          0,
+          10
+        ],
+        "laut bitte": [
+          0,
+          10
+        ],
+        "hör bitte": [
+          0,
+          10
+        ],
+        "los rennen": [
+          0,
+          8
+        ],
+        "los komm": [
+          0,
+          14
+        ],
+        "lass bitte": [
+          1,
+          8
+        ],
+        "los": [
+          0,
+          6
+        ],
+        "los doch": [
+          0,
+          2
+        ],
+        "bitte leg los": [
+          0,
+          10
+        ],
+        "los danke": [
+          0,
+          12
+        ],
+        "fahr bitte los": [
+          0,
+          8
+        ],
+        "flussmitte": [
+          0,
+          16
+        ],
+        "erst auf mein loszeichen": [
+          0,
+          16
+        ],
+        "komm los dieter": [
+          0,
+          18
+        ],
+        "los besser sofort": [
+          0,
+          16
+        ],
+        "bitte lass los": [
+          0,
+          16
+        ],
+        "lies bitte mal vor": [
+          0,
+          10
+        ],
+        "los direkt weiter": [
+          0,
+          14
+        ],
+        "los leute": [
+          0,
+          8
+        ],
+        "na dann los damit": [
+          0,
+          2
+        ],
+        "hör mal los geht es": [
+          0,
+          2
+        ],
+        "hör mal bitte los": [
+          0,
+          2
+        ],
+        "okay los jetzt": [
+          0,
+          2
+        ],
+        "na dann na dann los": [
+          0,
+          2
+        ],
+        "hör mal los jetzt": [
+          0,
+          2
+        ],
+        "na dann große bitte": [
+          0,
+          2
+        ],
+        "okay bitte los": [
+          0,
+          2
+        ],
+        "los weiter": [
+          0,
+          8
+        ],
+        "das los gewinnt": [
+          0,
+          4
+        ],
+        "groß bitte": [
+          0,
+          4
+        ],
+        "bitte los": [
+          0,
+          4
+        ],
+        "gross bitte": [
+          0,
+          2
+        ],
+        "los mit dir": [
+          0,
+          4
+        ],
+        "kloß bitte": [
+          0,
+          10
+        ],
+        "los mit": [
+          0,
+          4
+        ],
+        "los bittest du": [
+          0,
+          6
+        ]
+      }
+    }
+  }
+}

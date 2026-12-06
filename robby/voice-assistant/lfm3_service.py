@@ -13,17 +13,23 @@ async def start_worker(mode,gpu):
   args=[str(ROOT/'moss_audio_worker.py'),str(gpu)]
  else:args=[str(ROOT/'lfm3_worker.py'),mode,str(gpu)]
  p=await asyncio.create_subprocess_exec(sys.executable,*args,stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=None,env=env,limit=1024*1024)
- ready=await asyncio.wait_for(p.stdout.readline(),90);info=json.loads(ready);assert info.get('ready'),info
+ try:
+  ready=await asyncio.wait_for(p.stdout.readline(),90);info=json.loads(ready)
+  if not info.get('ready'):raise RuntimeError(mode+' model did not start')
+ except BaseException:
+  if p.returncode is None:p.kill()
+  await p.wait()
+  raise
  workers[mode]=p;return info
 async def startup(app):
  # Optional lab models are resident after use, and reload on demand after the
  # decision lab has borrowed their GPU slot. The conversation server is separate.
  status.update(ready=True,models=[],models_offloaded=True)
 
-async def ensure_workers():
+async def ensure_workers(options):
  info=[]
  for mode,gpu in [('audio',int(os.getenv('MOSS_AUDIO_GPU','0'))),('video',int(os.getenv('LFM3_VIDEO_GPU','0')))]:
-  if mode not in workers or workers[mode].returncode is not None:info.append(await start_worker(mode,gpu))
+  if options[mode] and (mode not in workers or workers[mode].returncode is not None):info.append(await start_worker(mode,gpu))
  if info:status['models']=info
  status.update(ready=True,error=None,models_offloaded=False)
 
@@ -47,7 +53,6 @@ async def optional_gpu_lease(request,handler):
     async with session.post('http://127.0.0.1:8815/internal/offload',timeout=aiohttp.ClientTimeout(total=30)) as r:
      if r.status!=200:raise web.HTTPConflict(text='Decision lab is busy; retry shortly')
   except aiohttp.ClientConnectorError:pass
-  await ensure_workers()
   return await handler(request)
  finally:lease.release()
 async def cleanup(app):
@@ -65,19 +70,20 @@ async def worker(mode,path,previous,duration,context):
  p=workers[mode]
  if p.returncode is not None:raise RuntimeError(mode+' model stopped')
  p.stdin.write((json.dumps({'path':str(path),'previous':previous,'duration_s':duration,'context':context},ensure_ascii=False)+'\n').encode());await p.stdin.drain()
- reading=asyncio.create_task(p.stdout.readline())
- try:response=await asyncio.wait_for(asyncio.shield(reading),120)
- except asyncio.CancelledError:
-  # Drain the current response before the lock is released, otherwise the
-  # next recording could receive a stale response from the previous one.
-  with contextlib.suppress(Exception):await asyncio.wait_for(reading,120)
+ # An abandoned JSONL response must never be consumed by the next recording.
+ try:
+  response=await asyncio.wait_for(p.stdout.readline(),600 if os.getenv('ROBBY_LAB_CPU')=='1' else 120)
+ except (TimeoutError,asyncio.CancelledError):
+  if p.returncode is None:p.kill()
+  await p.wait()
+  workers.pop(mode,None)
   raise
  if not response:raise RuntimeError(mode+' model disconnected')
  d=json.loads(response)
  if not d.get('ok'):raise RuntimeError(mode+' model error: '+d.get('error','unknown'))
  return d['result']
 async def get_status(request):
- return web.json_response({**status,'omni_ready':False,'busy':lock.locked(),'max_duration_s':MAX_DURATION,'max_upload_mb':LIMIT//1024//1024})
+ return web.json_response({**status,'primary_device':'CPU' if os.getenv('ROBBY_LAB_CPU')=='1' else 'GPU','omni_ready':False,'busy':lock.locked(),'max_duration_s':MAX_DURATION,'max_upload_mb':LIMIT//1024//1024})
 async def analyze(request):
  if not status['ready']:raise web.HTTPServiceUnavailable(text='Models are not ready')
  if lock.locked():raise web.HTTPConflict(text='Another analysis is running; please retry')
@@ -158,6 +164,7 @@ async def analyze(request):
       previous.append({'window_start_s':round(start,3),'window_end_s':round(start+length,3),'observations':observation} if mode=='video' else observation)
       results.append(result);path.unlink(missing_ok=True)
      return results
+    await ensure_workers(options)
     started=time.perf_counter()
     # A seekable MP4 is returned to the same browser for its window players;
     # MediaRecorder WebM often has infinite duration and cannot be sought.
@@ -175,7 +182,7 @@ async def analyze(request):
     # With shared GPUs, a second CUDA context plus concurrent video decoding can
     # exhaust VRAM. Finish the original analyses first, temporarily release the
     # video worker for GPU TUSS, then restore it before completing the request.
-    serial_gpu_tuss=separator=='tuss' and os.getenv('ROBO_TUSS_DEVICE','cuda:0')==f"cuda:{int(os.getenv('LFM3_VIDEO_GPU','0'))}"
+    serial_gpu_tuss=separator=='tuss' and 'video' in workers and os.getenv('ROBBY_LAB_CPU')!='1' and os.getenv('ROBO_TUSS_DEVICE','cuda:0')==f"cuda:{int(os.getenv('LFM3_VIDEO_GPU','0'))}"
     async def selected(mode):
      return await process(mode) if options[mode] else [None for _ in starts]
     async def av_models():
@@ -207,7 +214,7 @@ async def analyze(request):
       finally:
        try:
         info=await start_worker('video',int(os.getenv('LFM3_VIDEO_GPU','0')))
-        status.update(ready=True,error=None,models=[status['models'][0],info])
+        status.update(ready=True,error=None,models=[*filter(lambda m:m.get("mode")!="video",status["models"]),info])
        except Exception as exc:status.update(ready=False,error='Video restart failed: '+type(exc).__name__)
      else:audio,video,playable,stem_results,omni_results=values
     except BaseException:

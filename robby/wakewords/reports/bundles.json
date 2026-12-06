@@ -1,0 +1,14 @@
+{
+  "tiny": {
+    "file": "robby-wakewords-de-tiny.zip",
+    "bytes": 2091598,
+    "sha256": "1544ec2eabb43d9cc6b4231992214e460161eda70402c78f6d9b677d31af3bd4",
+    "replay_events": 10
+  },
+  "full": {
+    "file": "robby-wakewords-de-full.zip",
+    "bytes": 7497336,
+    "sha256": "eb92329b81f0af8672fba5b6be9a1a5a9e3f2e92c057b53acf62c448e6da6088",
+    "replay_events": 10
+  }
+}

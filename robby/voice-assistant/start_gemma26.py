@@ -38,9 +38,11 @@ def main():
     p.add_argument('--download',action='store_true',help='download pinned weights if absent')
     p.add_argument('--drafts',type=int,choices=range(4),default=1,help='MTP drafts; 0 disables MTP')
     p.add_argument('--gpu',type=int,default=1,help='physical CUDA GPU (default 1)')
+    p.add_argument('--cpu',action='store_true',help='CPU-only local Gemma for hosts with reserved GPUs')
     p.add_argument('--context',type=int,default=8192)
     p.add_argument('--engine',default=os.environ.get('ROBO_GEMMA_LLAMA_SERVER','/home/c4r33u19/moss15v2/llama.cpp/build/bin/llama-server'))
     a=p.parse_args()
+    if a.cpu:a.drafts=0
     if a.download:download(a.drafts)
     if not MODEL.is_file() or (a.drafts and not DRAFT.is_file()):
         p.error('Weights missing. Use --download; default model directory is temporary /dev/shm.')
@@ -48,15 +50,15 @@ def main():
     with socket.socket() as sock:
         if sock.connect_ex(('127.0.0.1',18826))==0:p.error('Port 18826 is already in use; no process was stopped')
     cmd=[a.engine,'-m',str(MODEL),'--alias','gemma-4-26b-a4b-q4','--host','127.0.0.1','--port','18826',
-         '--device','CUDA0','--fit','off','-ngl','all','-c',str(a.context),'-np','1','-fa','on',
+         '--device','none' if a.cpu else 'CUDA0','--fit','off','-ngl','0' if a.cpu else 'all','-c',str(a.context),'-np','1','-fa','on',
          '-ctk','q8_0','-ctv','q8_0','-b','512','-ub','256','--jinja','--no-mmproj',
          '--cors-origins','http://localhost:8793','--no-cors-credentials','-t','8']
     if a.drafts:cmd+=['--spec-type','draft-mtp','-md',str(DRAFT),'--spec-draft-n-max',str(a.drafts),'--spec-draft-ngl','all']
-    env=os.environ.copy();env['CUDA_VISIBLE_DEVICES']=str(a.gpu)
+    env=os.environ.copy();env['CUDA_VISIBLE_DEVICES']='' if a.cpu else str(a.gpu)
     (ROOT/'logs').mkdir(exist_ok=True);(ROOT/'.runtime').mkdir(exist_ok=True)
     with (ROOT/'logs/gemma26-server.log').open('ab') as out:
         proc=subprocess.Popen(cmd,cwd=ROOT,env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=out,start_new_session=True)
-    (ROOT/'.runtime/gemma26.json').write_text(json.dumps({'pid':proc.pid,'gpu':a.gpu,'port':18826,'drafts':a.drafts,'context':a.context,'model':str(MODEL),'engine':a.engine,'started':time.time()}))
+    (ROOT/'.runtime/gemma26.json').write_text(json.dumps({'pid':proc.pid,'gpu':None if a.cpu else a.gpu,'port':18826,'drafts':a.drafts,'context':a.context,'model':str(MODEL),'engine':a.engine,'started':time.time()}))
     print(f'Gemma server started on 127.0.0.1:18826 (PID {proc.pid}); check /health and logs/gemma26-server.log.')
 
 if __name__=='__main__':main()

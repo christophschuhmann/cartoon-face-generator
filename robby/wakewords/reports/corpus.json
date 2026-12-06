@@ -1,0 +1,83 @@
+{
+  "native": {
+    "rendered": 15420,
+    "admitted": 15420
+  },
+  "context": {
+    "rendered": 2260,
+    "admitted": 2260
+  },
+  "hv": {
+    "rendered": 840,
+    "admitted": 514
+  },
+  "hvextra": {
+    "rendered": 1872,
+    "admitted": 1048
+  },
+  "accent": {
+    "rendered": 2616,
+    "admitted": 514
+  },
+  "silero": {
+    "rendered": 2080,
+    "admitted": 922
+  },
+  "phonetic": {
+    "rendered": 5700,
+    "admitted": 5700
+  },
+  "splits": {
+    "train": {
+      "voices": 118,
+      "takes": 19425,
+      "groups": {
+        "hey": 5479,
+        "los": 3524,
+        "hey_conf": 4794,
+        "los_conf": 3446,
+        "other": 2182
+      }
+    },
+    "val": {
+      "voices": 16,
+      "takes": 2803,
+      "groups": {
+        "hey": 633,
+        "los": 421,
+        "hey_conf": 778,
+        "los_conf": 606,
+        "other": 365
+      }
+    },
+    "test": {
+      "voices": 19,
+      "takes": 4150,
+      "groups": {
+        "hey": 1002,
+        "los": 588,
+        "hey_conf": 1163,
+        "los_conf": 864,
+        "other": 533
+      }
+    }
+  },
+  "sound_sources": {
+    "fleurs_test": {
+      "recordings": 550,
+      "seconds": 7232.88
+    },
+    "fleurs_val": {
+      "recordings": 180,
+      "seconds": 2175.42
+    },
+    "fleurs_train": {
+      "recordings": 260,
+      "seconds": 2858.88
+    },
+    "esc": {
+      "recordings": 1000,
+      "seconds": 5000.0
+    }
+  }
+}

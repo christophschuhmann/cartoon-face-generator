@@ -1,0 +1,132 @@
+{
+  "hey": {
+    "deployment": {
+      "weight": 0.5,
+      "hits": 3,
+      "threshold": 0.6806142926216125,
+      "validation": {
+        "recall": 0.9525386313465783,
+        "hard_fpr": 0.039297658862876256,
+        "other_fpr": 0.0007680491551459293,
+        "early_rate": 0.004415011037527594,
+        "bg_alarms": 0,
+        "bg_hours": 0.8820611111111112,
+        "fpph": 0.0,
+        "positives": 906,
+        "hits": 863,
+        "confusables": 1196,
+        "false_confusables": 47
+      },
+      "core_fpr": 0.003968253968253968,
+      "macro": 0.91540479390681,
+      "verified_recall": 0.9426605504587156
+    },
+    "tiny": {
+      "weight": 0.0,
+      "hits": 3,
+      "threshold": 0.9128274321556091,
+      "validation": {
+        "recall": 0.8951434878587197,
+        "hard_fpr": 0.0225752508361204,
+        "other_fpr": 0.0007680491551459293,
+        "early_rate": 0.00772626931567329,
+        "bg_alarms": 0,
+        "bg_hours": 0.8820611111111112,
+        "fpph": 0.0,
+        "positives": 906,
+        "hits": 811,
+        "confusables": 1196,
+        "false_confusables": 27
+      },
+      "core_fpr": 0.011904761904761904,
+      "macro": 0.8010806451612902,
+      "verified_recall": 0.8807339449541285
+    },
+    "fusion": {
+      "weight": 0.5,
+      "hits": 3,
+      "threshold": 0.6806142926216125,
+      "validation": {
+        "recall": 0.9525386313465783,
+        "hard_fpr": 0.039297658862876256,
+        "other_fpr": 0.0007680491551459293,
+        "early_rate": 0.004415011037527594,
+        "bg_alarms": 0,
+        "bg_hours": 0.8820611111111112,
+        "fpph": 0.0,
+        "positives": 906,
+        "hits": 863,
+        "confusables": 1196,
+        "false_confusables": 47
+      },
+      "core_fpr": 0.003968253968253968,
+      "macro": 0.91540479390681,
+      "verified_recall": 0.9426605504587156
+    }
+  },
+  "los": {
+    "deployment": {
+      "weight": 0.5,
+      "hits": 4,
+      "threshold": 0.5272,
+      "validation": {
+        "recall": 0.9762470308788599,
+        "hard_fpr": 0.04188948306595366,
+        "other_fpr": 0.00036469730123997083,
+        "early_rate": 0.00831353919239905,
+        "bg_alarms": 0,
+        "bg_hours": 0.8820611111111112,
+        "fpph": 0.0,
+        "positives": 842,
+        "hits": 822,
+        "confusables": 1122,
+        "false_confusables": 47
+      },
+      "core_fpr": 0.0064516129032258064,
+      "macro": 0.9075246710526316,
+      "verified_recall": 0.9706840390879479
+    },
+    "tiny": {
+      "weight": 0.0,
+      "hits": 4,
+      "threshold": 0.8298,
+      "validation": {
+        "recall": 0.9465558194774347,
+        "hard_fpr": 0.04367201426024955,
+        "other_fpr": 0.0014587892049598833,
+        "early_rate": 0.007125890736342043,
+        "bg_alarms": 1,
+        "bg_hours": 0.8820611111111112,
+        "fpph": 1.133708296855219,
+        "positives": 842,
+        "hits": 797,
+        "confusables": 1122,
+        "false_confusables": 49
+      },
+      "core_fpr": 0.0064516129032258064,
+      "macro": 0.8649917763157895,
+      "verified_recall": 0.9429967426710097
+    },
+    "fusion": {
+      "weight": 0.5,
+      "hits": 4,
+      "threshold": 0.5272,
+      "validation": {
+        "recall": 0.9762470308788599,
+        "hard_fpr": 0.04188948306595366,
+        "other_fpr": 0.00036469730123997083,
+        "early_rate": 0.00831353919239905,
+        "bg_alarms": 0,
+        "bg_hours": 0.8820611111111112,
+        "fpph": 0.0,
+        "positives": 842,
+        "hits": 822,
+        "confusables": 1122,
+        "false_confusables": 47
+      },
+      "core_fpr": 0.0064516129032258064,
+      "macro": 0.9075246710526316,
+      "verified_recall": 0.9706840390879479
+    }
+  }
+}

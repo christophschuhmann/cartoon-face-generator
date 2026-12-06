@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "date": "2026-11-13",
+  "rows": [
+    {
+      "path": "Typed HTTPS + real LLM/TTS",
+      "request": "Dreh dich mal im Kreis.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "spin",
+          "duration_s": 6,
+          "sentence": 0,
+          "direction": "clockwise",
+          "scope": "body"
+        }
+      ],
+      "audio_chunks": 7,
+      "audio_during_animation": true,
+      "render_ms_median": 138.1,
+      "reply": "Schau mal, ich drehe eine kleine Runde! Passt auf, dass ich mich nicht gleich verheddere!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Typed HTTPS + real LLM/TTS",
+      "request": "Dreh dich gegen den Uhrzeigersinn.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "spin",
+          "duration_s": 6,
+          "sentence": 0,
+          "direction": "counterclockwise",
+          "scope": "body"
+        }
+      ],
+      "audio_chunks": 6,
+      "audio_during_animation": true,
+      "render_ms_median": 123.9,
+      "reply": "Sehr gerne, ich drehe mich jetzt gegen den Uhrzeigersinn! Halt dich fest, ich beginne gleich!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Typed HTTPS + real LLM/TTS",
+      "request": "Mach mal einen Salto.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "somersault",
+          "duration_s": 4.8,
+          "sentence": 0,
+          "direction": "forward"
+        }
+      ],
+      "audio_chunks": 2,
+      "audio_during_animation": true,
+      "render_ms_median": 125.6,
+      "reply": "Ich hole kurz Schwung, und dann geht es kopfüber!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Typed HTTPS + real LLM/TTS",
+      "request": "Mach einen Salto rückwärts.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "somersault",
+          "duration_s": 4.8,
+          "sentence": 0,
+          "direction": "backward"
+        }
+      ],
+      "audio_chunks": 3,
+      "audio_during_animation": true,
+      "render_ms_median": 133,
+      "reply": "Ich hole noch kurz Schwung, und dann geht es kopfüber!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Typed HTTPS + real LLM/TTS",
+      "request": "Sei mal wütend.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "emotion",
+          "duration_s": 3,
+          "sentence": 0,
+          "emotion": "anger"
+        }
+      ],
+      "audio_chunks": 6,
+      "audio_during_animation": true,
+      "render_ms_median": 24.7,
+      "reply": "Mein virtuelles Kaffeebecher-Modul ist wieder aus dem Takt geraten, das ist einfach unerträglich!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Typed HTTPS + real LLM/TTS",
+      "request": "Mach eine lustige Grimasse.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "grimace",
+          "duration_s": 3,
+          "sentence": 0,
+          "variant": "squishy"
+        }
+      ],
+      "audio_chunks": 3,
+      "audio_during_animation": true,
+      "render_ms_median": 141.2,
+      "reply": "Ah, die Knitter-Modi sind aktiv!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Synthetic microphone + real ASR/LLM/TTS",
+      "request": "Hey Robby, dreh dich bitte im Kreis.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "spin",
+          "duration_s": 6,
+          "sentence": 0,
+          "direction": "clockwise",
+          "scope": "body"
+        }
+      ],
+      "audio_chunks": 6,
+      "audio_during_animation": true,
+      "render_ms_median": null,
+      "reply": "Schau mal, ich drehe eine kleine Runde! Passt auf meine Räder auf, ich bin jetzt ganz schön im Schwung!",
+      "fallback_ack": false
+    },
+    {
+      "path": "Synthetic microphone + real ASR/LLM/TTS",
+      "request": "Hey Robby, mach bitte einen Salto.",
+      "passed": true,
+      "steps": [
+        {
+          "kind": "somersault",
+          "duration_s": 4.8,
+          "sentence": 0,
+          "direction": "forward"
+        }
+      ],
+      "audio_chunks": 4,
+      "audio_during_animation": true,
+      "render_ms_median": null,
+      "reply": "Schau mal, ich drehe eine kleine Runde!",
+      "fallback_ack": false
+    }
+  ],
+  "renderer_checks": {
+    "base_rest": [
+      0,
+      35,
+      0
+    ],
+    "base_spin": [
+      -1.3471114790620885e-14,
+      35,
+      -110
+    ],
+    "base_head_only": [
+      0,
+      35,
+      110
+    ],
+    "base_air": [
+      0,
+      415,
+      -1.469576158976824e-14
+    ],
+    "base_landed": [
+      0,
+      35.000000000000014,
+      2.939152317953648e-14
+    ]
+  },
+  "scope": "Authored test material, real public HTTPS and model calls; synthetic microphone, no physical room test."
+}

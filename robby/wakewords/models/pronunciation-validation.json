@@ -1,0 +1,44 @@
+{
+  "tiny": {
+    "alpha": 0.35,
+    "acoustic_weight": 0.0,
+    "threshold": 0.6883107423782349,
+    "hits": 4,
+    "validation": {
+      "recall": 0.8791469194312796,
+      "hard_fpr": 0.043059125964010285,
+      "other_fpr": 0.0014367816091954023,
+      "early_rate": 0.00315955766192733,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 1266,
+      "hits": 1113,
+      "confusables": 1556,
+      "false_confusables": 67
+    },
+    "phonetic_recall": 0.7222222222222222,
+    "macro": 0.8681699895459976
+  },
+  "default": {
+    "alpha": 0.35,
+    "acoustic_weight": 0.25,
+    "threshold": 0.6296259164810181,
+    "hits": 4,
+    "validation": {
+      "recall": 0.9044233807266983,
+      "hard_fpr": 0.04498714652956298,
+      "other_fpr": 0.0010775862068965517,
+      "early_rate": 0.002369668246445498,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 1266,
+      "hits": 1145,
+      "confusables": 1556,
+      "false_confusables": 70
+    },
+    "phonetic_recall": 0.7555555555555555,
+    "macro": 0.9016394115890084
+  }
+}

@@ -1,0 +1,11 @@
+LiveKit wake word toolkit and bundled acoustic frontend
+https://github.com/livekit/livekit-wakeword/tree/69324baa933e45a4606501c3d0e4832567032398
+Original OpenWakeWord mel frontend and Google speech embedding acknowledged by LiveKit.
+https://github.com/dscripka/openWakeWord
+https://tfhub.dev/google/speech_embedding/1
+
+The optional acoustic_de_int8.onnx uses the first two encoder blocks of OpenAI Whisper tiny multilingual, a deterministic projection and two newly trained binary classifiers.
+https://huggingface.co/openai/whisper-tiny/tree/169d4a4341b33bc18d8881c4b69c2e104e1cc0af
+https://github.com/openai/whisper
+
+Training used German voice models and background data from distinct source collections. Their individual notices and terms apply to the respective source materials. The deployment ZIP contains inference files. The audio corpora and reference voices are not bundled in it.

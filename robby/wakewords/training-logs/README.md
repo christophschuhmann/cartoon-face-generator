@@ -1,0 +1,5 @@
+# Reading the training logs
+
+The v1 directory contains the first-round training outputs. In v2, `fit2` and `fit4` are the initial fits of the two- and four-block networks. `extend*` resumes them to step 4,400 and `crowd*` includes the follow-up with more overlapping speech. Each fit progress line records the step within that stage, mean training loss, mean classification accuracy and elapsed wall seconds. The matching depth/step JSON files in [v2](../v2/) give the batch size, GPU, parameter count and peak allocated memory. Those training accuracies are distinct from the continuously replayed evaluation.
+
+The freeze logs record the validation-only model selection. The final confirmation set uses additional voice settings and all three listening conditions. `final-parity` checks the exported graph around the decision thresholds. The [results](../v2/RESULTS.md) give the event counts, false alarms, detection delays and runtime. In paths recorded by the trainer, `${WAKE_ROOT}` is the wakewords checkout and `${WAKE_V2_WORK}` is its scratch directory.

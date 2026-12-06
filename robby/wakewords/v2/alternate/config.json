@@ -1,0 +1,36 @@
+{
+  "checkpoint": "depth2-step8300",
+  "calibration_panel": "crowdval",
+  "words": [
+    "hey_robby",
+    "los_bitte"
+  ],
+  "window_samples": 32000,
+  "hop_samples": 2560,
+  "sample_rate": 16000,
+  "cooldown_seconds": 2,
+  "model": "wakewords.onnx",
+  "operating_points": {
+    "hey_robby": {
+      "hits": 3,
+      "threshold": 0.844923198223114,
+      "utility": 0.6133460348542595,
+      "validation_recall": 0.7181008902077152,
+      "validation_false_hard": 32,
+      "validation_false_other": 0,
+      "validation_background_alarms": 0
+    },
+    "los_bitte": {
+      "hits": 3,
+      "threshold": 0.7652838826179504,
+      "utility": 0.7893533788316947,
+      "validation_recall": 0.8416289592760181,
+      "validation_false_hard": 27,
+      "validation_false_other": 2,
+      "validation_background_alarms": 0
+    }
+  },
+  "sha256": "6619698b61716daba4cf534987d1082713192ad2896d98c5ccc780860017e589",
+  "bytes": 9216610,
+  "export_max_abs_error": 7.68899917602539e-06
+}

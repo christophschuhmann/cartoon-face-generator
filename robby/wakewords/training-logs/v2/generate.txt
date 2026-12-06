@@ -1,0 +1,155 @@
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 146
+completed shard 147
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 560
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 147
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 560
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 667
+completed shard 667
+completed shard 667
+completed shard 667
+completed shard 667
+completed shard 560
+completed shard 667
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 666
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+Missing phoneme from id map: ̧
+completed shard 666
+completed shard 666
+completed shard 942
+completed shard 942
+completed shard 942
+completed shard 942
+completed shard 942
+completed shard 941
+completed shard 941
+completed shard 941
+completed shard 941
+completed shard 942
+completed shard 942
+completed shard 942
+complete 19420

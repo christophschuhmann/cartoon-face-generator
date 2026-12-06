@@ -1,0 +1,194 @@
+{
+  "silent_window_scores": {
+    "hey_robby": 0.002291330136358738,
+    "los_bitte": 0.0023058969527482986
+  },
+  "immediate_followup_fixture_events": [
+    {
+      "seconds": 13.6,
+      "word": "los_bitte"
+    }
+  ],
+  "cpu_p50_ms": 11.322292033582926,
+  "cpu_p95_ms": 11.537813988979906,
+  "sample_count": 881120,
+  "chunk_parity": true,
+  "events": [
+    {
+      "seconds": 2.4,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 15.68,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 18.88,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 31.04,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 33.76,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 39.84,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 42.88,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 50.08,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 53.28,
+      "word": "hey_robby"
+    }
+  ],
+  "browser_v1": {
+    "events": [
+      {
+        "seconds": 2.56,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 9.6,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 15.68,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 18.88,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 31.04,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 33.92,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 40,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 43.04,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 50.24,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 53.28,
+        "word": "hey_robby"
+      }
+    ],
+    "hops": 344,
+    "p50_ms": 12.800000071525574,
+    "p95_ms": 39.700000047683716,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36"
+  },
+  "browser_v2": {
+    "events": [
+      {
+        "seconds": 2.4,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 15.68,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 18.88,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 31.04,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 33.76,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 39.84,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 42.88,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 50.08,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 53.28,
+        "word": "hey_robby"
+      }
+    ],
+    "hops": 344,
+    "p50_ms": 61.700000047683716,
+    "p95_ms": 62.5,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36"
+  },
+  "browser_alternate": {
+    "events": [
+      {
+        "seconds": 2.4,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 9.44,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 15.68,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 18.88,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 31.04,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 33.76,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 39.84,
+        "word": "hey_robby"
+      },
+      {
+        "seconds": 43.04,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 50.4,
+        "word": "los_bitte"
+      },
+      {
+        "seconds": 53.28,
+        "word": "hey_robby"
+      }
+    ],
+    "hops": 344,
+    "p50_ms": 36.300000071525574,
+    "p95_ms": 40.60000002384186,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36"
+  }
+}

@@ -1,0 +1,16 @@
+hey 16 2 best 0.548 3
+hey 16 4 best 0.69 4
+hey 16 7 best 0.733 4
+hey 16 10 best 0.751 4
+hey 32 2 best 0.751 4
+hey 32 4 best 0.751 4
+hey 32 7 best 0.751 4
+hey 32 10 best 0.751 4
+los 16 2 best 0.541 4
+los 16 4 best 0.541 4
+los 16 7 best 0.568 3
+los 16 10 best 0.568 3
+los 32 2 best 0.568 3
+los 32 4 best 0.568 3
+los 32 7 best 0.568 3
+los 32 10 best 0.581 4

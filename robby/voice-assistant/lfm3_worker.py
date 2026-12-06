@@ -14,14 +14,18 @@ if mode=='video':
   return _av_open(*args,**kwargs)
  av.open=_compatible_open
 from transformers import AutoProcessor,AutoModelForImageTextToText,AutoModelForMultimodalLM
-torch.cuda.set_device(gpu);device='cuda:'+str(gpu)
+cpu=os.getenv('ROBBY_LAB_CPU')=='1'
+device='cpu' if cpu else 'cuda:'+str(gpu)
+if not cpu:torch.cuda.set_device(gpu)
+def sync():
+ if not cpu:torch.cuda.synchronize()
 start=time.perf_counter()
 processor=AutoProcessor.from_pretrained(path,trust_remote_code=True,local_files_only=True)
 if mode=='video':processor.video_processor.fps=5.0
 cls=AutoModelForMultimodalLM if mode=='audio' else AutoModelForImageTextToText
-model=cls.from_pretrained(path,dtype=torch.bfloat16,device_map=device,trust_remote_code=True,local_files_only=True).eval()
+model=cls.from_pretrained(path,dtype=torch.float32 if cpu else torch.bfloat16,device_map=device,trust_remote_code=True,local_files_only=True).eval()
 if mode=='audio':processor.audio_tokenizer.to(device=device).eval()
-torch.cuda.synchronize();print(json.dumps({'ready':True,'mode':mode,'load_s':round(time.perf_counter()-start,2),'gpu':gpu}),flush=True)
+sync();print(json.dumps({'ready':True,'mode':mode,'load_s':round(time.perf_counter()-start,2),'device':device}),flush=True)
 system='Describe the actual recording in detail using only observable evidence. Previous descriptions may be mistaken; use them only for continuity, never to invent present details. Return one valid JSON object, without markdown. Use empty strings or arrays for absent or uncertain details; say when an impression is uncertain.'
 questions={'audio':'''What can you hear? Return a JSON array of audible observations with category, description and relevance (0, 1 or 2). Include intelligible speech, background sounds and music. Describe audible words, voice, musical style and changes when you can hear them. Do not invent sounds.''',
 'video':'''Analyze the video window as a concise, precise sequence of observable events. Return ONE valid JSON object with the keys at the same top level; never put events or changes inside people. Keep each description under 25 words. Use this structure:
@@ -40,12 +44,12 @@ def run(x):
    video_meta['temporal_patches']=int(inputs['video_grid_thw'][0][0])
    video_meta['encoded_frames_with_padding']=video_meta['temporal_patches']*int(processor.video_processor.temporal_patch_size)
    video_meta['sampling_fps']=float(processor.video_processor.fps)
-  torch.cuda.synchronize();prep=time.perf_counter()-t;t=time.perf_counter()
+  sync();prep=time.perf_counter()-t;t=time.perf_counter()
   with torch.inference_mode():
    args={'max_new_tokens':limit,'do_sample':False,'return_dict_in_generate':True}
    if mode=='audio':args.update(suppress_mixed=True,suppress_audio_out=True)
    out=model.generate(**inputs,**args)
-  torch.cuda.synchronize();elapsed=time.perf_counter()-t
+  sync();elapsed=time.perf_counter()-t
   seq=out.sequences[0,inputs['input_ids'].shape[1]:];raw=processor.decode(seq,skip_special_tokens=True).strip()
   raw=re.sub(r'<think>.*?</think>','',raw,flags=re.S).strip();raw=re.sub(r'^```(?:json)?\s*|\s*```$','',raw).strip()
   return raw,prep,elapsed,len(seq)

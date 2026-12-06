@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "seconds": 2.56,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 9.6,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 15.68,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 18.88,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 31.04,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 33.92,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 40,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 43.04,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 50.24,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 53.28,
+      "word": "hey_robby"
+    }
+  ],
+  "hops": 344,
+  "p50_ms": 12.699999928474426,
+  "p95_ms": 39.800000071525574,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+  "max_cpu_wasm_delta_ms": 0
+}

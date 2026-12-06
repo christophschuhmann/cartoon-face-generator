@@ -1,0 +1,309 @@
+{
+  "default": {
+    "hey_robby": {
+      "n": 1204,
+      "hits": 696,
+      "recall": 0.5780730897009967,
+      "unique_positive_takes": 602,
+      "hard_trials": 1526,
+      "hard_false": 45,
+      "other_trials": 3570,
+      "other_false": 0,
+      "background_hours": 2.286911111111111,
+      "background_alarms": 0,
+      "median_delay_ms": 339.8,
+      "p90_delay_ms": 514.3,
+      "confirmed": {
+        "n": 180,
+        "hits": 153,
+        "recall": 0.85
+      },
+      "conditions": {
+        "clean": {
+          "n": 602,
+          "hits": 376,
+          "recall": 0.6245847176079734
+        },
+        "mixed": {
+          "n": 602,
+          "hits": 320,
+          "recall": 0.53156146179402
+        }
+      },
+      "engines": {
+        "humaneness-small-1.1-alpha-rl": {
+          "n": 48,
+          "hits": 35,
+          "recall": 0.7291666666666666
+        },
+        "piper": {
+          "n": 880,
+          "hits": 435,
+          "recall": 0.4943181818181818
+        },
+        "piper-context": {
+          "n": 170,
+          "hits": 127,
+          "recall": 0.7470588235294118
+        },
+        "piper-vctk": {
+          "n": 70,
+          "hits": 66,
+          "recall": 0.9428571428571428
+        },
+        "silero-de": {
+          "n": 36,
+          "hits": 33,
+          "recall": 0.9166666666666666
+        }
+      },
+      "examples": {
+        "Hey Body": {
+          "n": 48,
+          "false": 0
+        },
+        "Hey Modi": {
+          "n": 48,
+          "false": 0
+        },
+        "Hey Dodi": {
+          "n": 48,
+          "false": 0
+        },
+        "Hey Buddy": {
+          "n": 46,
+          "false": 0
+        },
+        "Hey Bobby": {
+          "n": 54,
+          "false": 1
+        }
+      }
+    },
+    "los_bitte": {
+      "n": 1176,
+      "hits": 710,
+      "recall": 0.6037414965986394,
+      "unique_positive_takes": 588,
+      "hard_trials": 1528,
+      "hard_false": 73,
+      "other_trials": 3596,
+      "other_false": 1,
+      "background_hours": 2.286911111111111,
+      "background_alarms": 2,
+      "median_delay_ms": 488.7,
+      "p90_delay_ms": 630.8,
+      "confirmed": {
+        "n": 166,
+        "hits": 144,
+        "recall": 0.8674698795180723
+      },
+      "conditions": {
+        "clean": {
+          "n": 588,
+          "hits": 385,
+          "recall": 0.6547619047619048
+        },
+        "mixed": {
+          "n": 588,
+          "hits": 325,
+          "recall": 0.5527210884353742
+        }
+      },
+      "engines": {
+        "humaneness-small-1.1-alpha-rl": {
+          "n": 48,
+          "hits": 44,
+          "recall": 0.9166666666666666
+        },
+        "piper": {
+          "n": 880,
+          "hits": 437,
+          "recall": 0.4965909090909091
+        },
+        "piper-context": {
+          "n": 170,
+          "hits": 153,
+          "recall": 0.9
+        },
+        "silero-de": {
+          "n": 78,
+          "hits": 76,
+          "recall": 0.9743589743589743
+        }
+      },
+      "examples": {
+        "Los danke": {
+          "n": 46,
+          "false": 0
+        },
+        "Bitte los": {
+          "n": 44,
+          "false": 0
+        },
+        "Los jetzt": {
+          "n": 46,
+          "false": 0
+        },
+        "Bloß bitte": {
+          "n": 46,
+          "false": 38
+        }
+      }
+    }
+  },
+  "tiny": {
+    "hey_robby": {
+      "n": 1204,
+      "hits": 538,
+      "recall": 0.446843853820598,
+      "unique_positive_takes": 602,
+      "hard_trials": 1526,
+      "hard_false": 22,
+      "other_trials": 3570,
+      "other_false": 0,
+      "background_hours": 2.286911111111111,
+      "background_alarms": 1,
+      "median_delay_ms": 333.8,
+      "p90_delay_ms": 511.4,
+      "confirmed": {
+        "n": 180,
+        "hits": 128,
+        "recall": 0.7111111111111111
+      },
+      "conditions": {
+        "clean": {
+          "n": 602,
+          "hits": 306,
+          "recall": 0.5083056478405316
+        },
+        "mixed": {
+          "n": 602,
+          "hits": 232,
+          "recall": 0.3853820598006645
+        }
+      },
+      "engines": {
+        "humaneness-small-1.1-alpha-rl": {
+          "n": 48,
+          "hits": 29,
+          "recall": 0.6041666666666666
+        },
+        "piper": {
+          "n": 880,
+          "hits": 319,
+          "recall": 0.3625
+        },
+        "piper-context": {
+          "n": 170,
+          "hits": 105,
+          "recall": 0.6176470588235294
+        },
+        "piper-vctk": {
+          "n": 70,
+          "hits": 65,
+          "recall": 0.9285714285714286
+        },
+        "silero-de": {
+          "n": 36,
+          "hits": 20,
+          "recall": 0.5555555555555556
+        }
+      },
+      "examples": {
+        "Hey Body": {
+          "n": 48,
+          "false": 0
+        },
+        "Hey Modi": {
+          "n": 48,
+          "false": 0
+        },
+        "Hey Dodi": {
+          "n": 48,
+          "false": 0
+        },
+        "Hey Buddy": {
+          "n": 46,
+          "false": 0
+        },
+        "Hey Bobby": {
+          "n": 54,
+          "false": 0
+        }
+      }
+    },
+    "los_bitte": {
+      "n": 1176,
+      "hits": 504,
+      "recall": 0.42857142857142855,
+      "unique_positive_takes": 588,
+      "hard_trials": 1528,
+      "hard_false": 42,
+      "other_trials": 3596,
+      "other_false": 1,
+      "background_hours": 2.286911111111111,
+      "background_alarms": 2,
+      "median_delay_ms": 457.4,
+      "p90_delay_ms": 609.3,
+      "confirmed": {
+        "n": 166,
+        "hits": 123,
+        "recall": 0.7409638554216867
+      },
+      "conditions": {
+        "clean": {
+          "n": 588,
+          "hits": 271,
+          "recall": 0.4608843537414966
+        },
+        "mixed": {
+          "n": 588,
+          "hits": 233,
+          "recall": 0.39625850340136054
+        }
+      },
+      "engines": {
+        "humaneness-small-1.1-alpha-rl": {
+          "n": 48,
+          "hits": 36,
+          "recall": 0.75
+        },
+        "piper": {
+          "n": 880,
+          "hits": 247,
+          "recall": 0.2806818181818182
+        },
+        "piper-context": {
+          "n": 170,
+          "hits": 149,
+          "recall": 0.8764705882352941
+        },
+        "silero-de": {
+          "n": 78,
+          "hits": 72,
+          "recall": 0.9230769230769231
+        }
+      },
+      "examples": {
+        "Los danke": {
+          "n": 46,
+          "false": 0
+        },
+        "Bitte los": {
+          "n": 44,
+          "false": 0
+        },
+        "Los jetzt": {
+          "n": 46,
+          "false": 0
+        },
+        "Bloß bitte": {
+          "n": 46,
+          "false": 28
+        }
+      }
+    }
+  },
+  "auxiliary_fraction": 0.16616423870326236
+}

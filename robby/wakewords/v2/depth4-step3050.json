@@ -1,0 +1,13 @@
+{
+  "depth": 4,
+  "step": 3050,
+  "stage_steps": 1350,
+  "resumed_from": 1700,
+  "seconds": 48.10458766599186,
+  "training_takes": 37039,
+  "training_examples": 146400,
+  "peak_vram_mib": 554.07421875,
+  "parameters": 7744997,
+  "batch": 48,
+  "device": "NVIDIA GeForce RTX 3090"
+}

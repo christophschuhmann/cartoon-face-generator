@@ -1,0 +1,6 @@
+crowdval 0 4115 0.3
+crowdval 1024 4115 11.3
+crowdval 2048 4115 22.2
+crowdval 3072 4115 33.1
+crowdval 4096 4115 45.7
+done crowdval 4115 139589 45.760928503004834

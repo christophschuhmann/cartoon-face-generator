@@ -1,0 +1,2091 @@
+{
+  "trials": 12178,
+  "paired_recall_change": {
+    "hey_robby": {
+      "voice_clusters": 28,
+      "pp95": [
+        -5.02,
+        19.41
+      ]
+    },
+    "los_bitte": {
+      "voice_clusters": 16,
+      "pp95": [
+        -2.24,
+        16.93
+      ]
+    }
+  },
+  "v1": {
+    "hey_robby": {
+      "positive": [
+        1387,
+        2580
+      ],
+      "hard": [
+        95,
+        2902
+      ],
+      "background": [
+        0,
+        3.4457222222222224
+      ],
+      "other": [
+        0,
+        5506
+      ],
+      "median_delay_ms": 456.6,
+      "by_view": {
+        "clean": [
+          720,
+          1290
+        ],
+        "mixed": [
+          667,
+          1290
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          39,
+          48
+        ],
+        "mms-de": [
+          3,
+          144
+        ],
+        "piper": [
+          518,
+          880
+        ],
+        "piper-context": [
+          133,
+          170
+        ],
+        "piper-external": [
+          180,
+          240
+        ],
+        "piper-phonetic": [
+          279,
+          800
+        ],
+        "piper-vctk": [
+          69,
+          70
+        ],
+        "silero-de": [
+          33,
+          36
+        ],
+        "silero-reserved": [
+          133,
+          192
+        ]
+      },
+      "confusables": {
+        "hey body": [
+          0,
+          84
+        ],
+        "hey buddy": [
+          2,
+          72
+        ],
+        "hey modi": [
+          0,
+          94
+        ],
+        "hey dodi": [
+          0,
+          92
+        ],
+        "hey bobby": [
+          4,
+          74
+        ],
+        "hey hobby": [
+          15,
+          68
+        ],
+        "hey rudi": [
+          2,
+          48
+        ],
+        "hey ronny": [
+          1,
+          50
+        ],
+        "hey tommy": [
+          0,
+          68
+        ],
+        "hey toby": [
+          2,
+          58
+        ],
+        "hey rocky": [
+          7,
+          54
+        ],
+        "hey lobby": [
+          1,
+          58
+        ],
+        "hey olli": [
+          0,
+          58
+        ],
+        "hey robin": [
+          3,
+          76
+        ],
+        "hey robert": [
+          0,
+          62
+        ],
+        "hey rosi": [
+          0,
+          50
+        ],
+        "hey moby": [
+          2,
+          54
+        ],
+        "hey dobby": [
+          0,
+          56
+        ],
+        "hey roxy": [
+          0,
+          54
+        ],
+        "hey roboter": [
+          2,
+          60
+        ],
+        "robby": [
+          2,
+          56
+        ],
+        "na robby": [
+          0,
+          52
+        ],
+        "guten tag robby": [
+          0,
+          54
+        ],
+        "robby hey": [
+          0,
+          72
+        ],
+        "hallo robby": [
+          2,
+          50
+        ],
+        "hey": [
+          0,
+          58
+        ],
+        "hej moni": [
+          0,
+          50
+        ],
+        "hey bubi": [
+          4,
+          56
+        ],
+        "na dann hej hobby": [
+          0,
+          4
+        ],
+        "heh lobby": [
+          0,
+          6
+        ],
+        "he bubi": [
+          0,
+          14
+        ],
+        "heh rosi": [
+          0,
+          6
+        ],
+        "hej ronny": [
+          0,
+          16
+        ],
+        "he buddy": [
+          0,
+          6
+        ],
+        "hej bobby": [
+          0,
+          18
+        ],
+        "hej toby": [
+          0,
+          12
+        ],
+        "hej rosi": [
+          0,
+          26
+        ],
+        "okay hej roxy": [
+          0,
+          4
+        ],
+        "hej rudi": [
+          2,
+          32
+        ],
+        "hej hobby": [
+          3,
+          26
+        ],
+        "he dobby": [
+          0,
+          12
+        ],
+        "na dann hej dobby": [
+          0,
+          2
+        ],
+        "he bobby": [
+          0,
+          8
+        ],
+        "hej dodi": [
+          0,
+          26
+        ],
+        "hej dobby": [
+          0,
+          18
+        ],
+        "na dann he moby": [
+          0,
+          2
+        ],
+        "hej tommy": [
+          0,
+          12
+        ],
+        "na dann hej lobby": [
+          0,
+          4
+        ],
+        "hej robin": [
+          0,
+          16
+        ],
+        "heh bobby": [
+          0,
+          2
+        ],
+        "he robin": [
+          0,
+          4
+        ],
+        "hej olli": [
+          0,
+          16
+        ],
+        "du da heh dodi": [
+          0,
+          2
+        ],
+        "hej lobby": [
+          0,
+          22
+        ],
+        "he lobby": [
+          0,
+          6
+        ],
+        "okay hej dodi": [
+          0,
+          2
+        ],
+        "hej robert": [
+          0,
+          16
+        ],
+        "hej rocky": [
+          1,
+          16
+        ],
+        "heh robert": [
+          0,
+          6
+        ],
+        "na dann heh rosi": [
+          0,
+          6
+        ],
+        "heh roboter": [
+          0,
+          14
+        ],
+        "he rocky": [
+          0,
+          2
+        ],
+        "heh robin": [
+          1,
+          12
+        ],
+        "heh modi": [
+          0,
+          12
+        ],
+        "du da he moby": [
+          0,
+          2
+        ],
+        "he modi": [
+          0,
+          6
+        ],
+        "hej body": [
+          0,
+          58
+        ],
+        "okay hej robert": [
+          0,
+          2
+        ],
+        "na dann hej bobby": [
+          0,
+          2
+        ],
+        "he hobby": [
+          0,
+          6
+        ],
+        "na dann hej roxy": [
+          0,
+          2
+        ],
+        "hej roxy": [
+          0,
+          22
+        ],
+        "du da hej dobby": [
+          0,
+          2
+        ],
+        "heh rudi": [
+          0,
+          4
+        ],
+        "hör mal hej rocky": [
+          0,
+          2
+        ],
+        "hej moby": [
+          0,
+          12
+        ],
+        "na dann hej dodi": [
+          0,
+          2
+        ],
+        "hej buddy": [
+          0,
+          16
+        ],
+        "heh body": [
+          0,
+          8
+        ],
+        "du da hej dodi": [
+          0,
+          2
+        ],
+        "heh bubi": [
+          0,
+          6
+        ],
+        "heh ronny": [
+          0,
+          4
+        ],
+        "na dann heh tommy": [
+          0,
+          2
+        ],
+        "heh buddy": [
+          0,
+          10
+        ],
+        "na dann hej modi": [
+          0,
+          2
+        ],
+        "hej modi": [
+          0,
+          30
+        ],
+        "he roxy": [
+          0,
+          4
+        ],
+        "na dann hej bubi": [
+          0,
+          2
+        ],
+        "he rudi": [
+          0,
+          12
+        ],
+        "du da heh dobby": [
+          0,
+          2
+        ],
+        "he body": [
+          0,
+          6
+        ],
+        "heh dodi": [
+          0,
+          10
+        ],
+        "du da he robert": [
+          0,
+          2
+        ],
+        "hör mal hej lobby": [
+          0,
+          2
+        ],
+        "hej roboter": [
+          0,
+          20
+        ],
+        "okay hej bobby": [
+          0,
+          4
+        ],
+        "heh tommy": [
+          0,
+          8
+        ],
+        "na dann hej moby": [
+          0,
+          4
+        ],
+        "he dodi": [
+          0,
+          6
+        ],
+        "hör mal hej rudi": [
+          0,
+          2
+        ],
+        "he tommy": [
+          0,
+          4
+        ],
+        "hör mal hej bobby": [
+          0,
+          4
+        ],
+        "he moby": [
+          0,
+          8
+        ],
+        "du da hej rosi": [
+          0,
+          2
+        ],
+        "he robert": [
+          0,
+          10
+        ],
+        "du da hej bubi": [
+          0,
+          2
+        ],
+        "na dann hej buddy": [
+          0,
+          2
+        ],
+        "hör mal heh bobby": [
+          0,
+          2
+        ],
+        "na dann heh modi": [
+          0,
+          4
+        ],
+        "okay he rudi": [
+          0,
+          2
+        ],
+        "okay hej rudi": [
+          0,
+          2
+        ],
+        "na dann he toby": [
+          0,
+          2
+        ],
+        "du da hej body": [
+          0,
+          2
+        ],
+        "heh dobby": [
+          0,
+          2
+        ],
+        "hör mal hej body": [
+          0,
+          2
+        ],
+        "hej bubi": [
+          0,
+          4
+        ],
+        "du da hej bobby": [
+          0,
+          4
+        ],
+        "du da heh rudi": [
+          0,
+          2
+        ],
+        "heh toby": [
+          0,
+          8
+        ],
+        "okay hej lobby": [
+          0,
+          2
+        ],
+        "he ronny": [
+          0,
+          2
+        ],
+        "okay heh rocky": [
+          0,
+          2
+        ],
+        "heh olli": [
+          0,
+          4
+        ],
+        "du da hej modi": [
+          0,
+          2
+        ],
+        "okay hej toby": [
+          0,
+          2
+        ],
+        "du da hej toby": [
+          0,
+          2
+        ],
+        "na dann heh roxy": [
+          0,
+          2
+        ],
+        "du da heh buddy": [
+          0,
+          2
+        ],
+        "okay heh body": [
+          0,
+          2
+        ],
+        "du da heh lobby": [
+          0,
+          2
+        ],
+        "okay hej moby": [
+          0,
+          2
+        ],
+        "hör mal hej rosi": [
+          0,
+          4
+        ],
+        "na dann hej ronny": [
+          0,
+          4
+        ],
+        "du da hej lobby": [
+          0,
+          2
+        ],
+        "he roboter": [
+          0,
+          4
+        ],
+        "okay heh dodi": [
+          0,
+          2
+        ],
+        "he toby": [
+          0,
+          2
+        ],
+        "hör mal heh toby": [
+          0,
+          2
+        ],
+        "heh rocky": [
+          0,
+          2
+        ],
+        "hör mal he toby": [
+          0,
+          2
+        ],
+        "hör mal he lobby": [
+          0,
+          2
+        ],
+        "hör mal hej hobby": [
+          2,
+          4
+        ],
+        "du da heh robin": [
+          0,
+          2
+        ],
+        "na dann heh moby": [
+          0,
+          2
+        ],
+        "okay hej rosi": [
+          0,
+          2
+        ],
+        "hör mal heh modi": [
+          0,
+          2
+        ],
+        "hör mal hej roboter": [
+          0,
+          2
+        ],
+        "heh hobby": [
+          0,
+          2
+        ],
+        "okay hej roboter": [
+          0,
+          2
+        ],
+        "na dann heh dobby": [
+          0,
+          2
+        ],
+        "heh moby": [
+          0,
+          2
+        ],
+        "na dann he rudi": [
+          0,
+          2
+        ],
+        "heh roxy": [
+          0,
+          2
+        ],
+        "du da hej rocky": [
+          0,
+          2
+        ],
+        "du da he body": [
+          0,
+          2
+        ],
+        "du da hej tommy": [
+          0,
+          2
+        ],
+        "he rosi": [
+          0,
+          2
+        ],
+        "hey kobi das ist gut": [
+          10,
+          38
+        ],
+        "hey dobbi": [
+          0,
+          48
+        ],
+        "hey rudi komm rüber": [
+          0,
+          36
+        ],
+        "hey mein hobby": [
+          10,
+          38
+        ],
+        "schau mal robby": [
+          17,
+          30
+        ],
+        "hey robert vielen dank": [
+          0,
+          40
+        ],
+        "hey bodo schön dich zu sehen": [
+          0,
+          42
+        ],
+        "hallo da robby": [
+          0,
+          44
+        ]
+      },
+      "asr_confirmed_positive": [
+        200,
+        222
+      ]
+    },
+    "los_bitte": {
+      "positive": [
+        1205,
+        1752
+      ],
+      "hard": [
+        119,
+        2304
+      ],
+      "background": [
+        4,
+        3.4457222222222224
+      ],
+      "other": [
+        4,
+        6932
+      ],
+      "median_delay_ms": 468.3,
+      "by_view": {
+        "clean": [
+          639,
+          876
+        ],
+        "mixed": [
+          566,
+          876
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          44,
+          48
+        ],
+        "mms-de": [
+          98,
+          144
+        ],
+        "piper": [
+          437,
+          880
+        ],
+        "piper-context": [
+          153,
+          170
+        ],
+        "piper-external": [
+          228,
+          240
+        ],
+        "silero-de": [
+          76,
+          78
+        ],
+        "silero-reserved": [
+          169,
+          192
+        ]
+      },
+      "confusables": {
+        "los danke": [
+          0,
+          100
+        ],
+        "los jetzt": [
+          3,
+          98
+        ],
+        "los geht’s": [
+          0,
+          62
+        ],
+        "los geht es": [
+          0,
+          60
+        ],
+        "los komm": [
+          0,
+          64
+        ],
+        "los weiter": [
+          0,
+          96
+        ],
+        "los mal": [
+          0,
+          58
+        ],
+        "los damit": [
+          0,
+          62
+        ],
+        "los doch": [
+          0,
+          60
+        ],
+        "los sofort": [
+          0,
+          56
+        ],
+        "los rennen": [
+          0,
+          60
+        ],
+        "los": [
+          1,
+          64
+        ],
+        "bitte los": [
+          1,
+          84
+        ],
+        "bitte leg los": [
+          0,
+          58
+        ],
+        "bitte": [
+          0,
+          54
+        ],
+        "bloß bitte": [
+          61,
+          72
+        ],
+        "lass bitte": [
+          3,
+          58
+        ],
+        "hör bitte": [
+          0,
+          54
+        ],
+        "laut bitte": [
+          0,
+          56
+        ],
+        "leise bitte": [
+          0,
+          62
+        ],
+        "lauf bitte": [
+          2,
+          56
+        ],
+        "was bitte": [
+          0,
+          52
+        ],
+        "du musst bitte": [
+          11,
+          44
+        ],
+        "schluss bitte": [
+          10,
+          60
+        ],
+        "große bitte": [
+          0,
+          56
+        ],
+        "noch eine bitte": [
+          0,
+          58
+        ],
+        "los leute": [
+          0,
+          54
+        ],
+        "na dann los": [
+          2,
+          54
+        ],
+        "bitte schön": [
+          0,
+          54
+        ],
+        "das los gewinnt": [
+          2,
+          50
+        ],
+        "du da bitte": [
+          0,
+          2
+        ],
+        "hör mal los mal": [
+          0,
+          2
+        ],
+        "du da lauf bitte": [
+          0,
+          2
+        ],
+        "hör mal bitte": [
+          0,
+          2
+        ],
+        "hör mal schluss bitte": [
+          1,
+          2
+        ],
+        "du da los geht es": [
+          0,
+          2
+        ],
+        "du da los danke": [
+          0,
+          6
+        ],
+        "du da bitte schön": [
+          0,
+          2
+        ],
+        "na dann noch eine bitte": [
+          0,
+          2
+        ],
+        "hör mal du musst bitte": [
+          2,
+          2
+        ],
+        "du da leise bitte": [
+          0,
+          2
+        ],
+        "okay los danke": [
+          0,
+          2
+        ],
+        "na dann los weiter": [
+          0,
+          2
+        ],
+        "du da bloß bitte": [
+          2,
+          2
+        ],
+        "na dann bitte schön": [
+          0,
+          2
+        ],
+        "na dann los danke": [
+          0,
+          2
+        ],
+        "du da das los gewinnt": [
+          0,
+          2
+        ],
+        "hör mal los geht es": [
+          0,
+          2
+        ],
+        "fahr bitte los": [
+          0,
+          50
+        ],
+        "los direkt weiter": [
+          4,
+          48
+        ],
+        "komm los dieter": [
+          3,
+          46
+        ],
+        "lies bitte mal vor": [
+          0,
+          36
+        ],
+        "flussmitte": [
+          0,
+          36
+        ],
+        "los besser sofort": [
+          7,
+          42
+        ],
+        "bitte lass los": [
+          0,
+          42
+        ],
+        "erst auf mein loszeichen": [
+          0,
+          40
+        ],
+        "los morgen": [
+          0,
+          16
+        ],
+        "los dieter": [
+          3,
+          16
+        ],
+        "lies bitte": [
+          1,
+          16
+        ]
+      },
+      "asr_confirmed_positive": [
+        313,
+        346
+      ]
+    }
+  },
+  "v2": {
+    "hey_robby": {
+      "positive": [
+        1553,
+        2580
+      ],
+      "hard": [
+        49,
+        2902
+      ],
+      "background": [
+        0,
+        3.4457222222222224
+      ],
+      "other": [
+        0,
+        5506
+      ],
+      "median_delay_ms": 378.3,
+      "by_view": {
+        "clean": [
+          844,
+          1290
+        ],
+        "mixed": [
+          709,
+          1290
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          41,
+          48
+        ],
+        "mms-de": [
+          38,
+          144
+        ],
+        "piper": [
+          440,
+          880
+        ],
+        "piper-context": [
+          136,
+          170
+        ],
+        "piper-external": [
+          186,
+          240
+        ],
+        "piper-phonetic": [
+          432,
+          800
+        ],
+        "piper-vctk": [
+          69,
+          70
+        ],
+        "silero-de": [
+          36,
+          36
+        ],
+        "silero-reserved": [
+          175,
+          192
+        ]
+      },
+      "confusables": {
+        "hey body": [
+          0,
+          84
+        ],
+        "hey buddy": [
+          0,
+          72
+        ],
+        "hey modi": [
+          0,
+          94
+        ],
+        "hey dodi": [
+          1,
+          92
+        ],
+        "hey bobby": [
+          0,
+          74
+        ],
+        "hey hobby": [
+          10,
+          68
+        ],
+        "hey rudi": [
+          0,
+          48
+        ],
+        "hey ronny": [
+          0,
+          50
+        ],
+        "hey tommy": [
+          0,
+          68
+        ],
+        "hey toby": [
+          0,
+          58
+        ],
+        "hey rocky": [
+          1,
+          54
+        ],
+        "hey lobby": [
+          0,
+          58
+        ],
+        "hey olli": [
+          0,
+          58
+        ],
+        "hey robin": [
+          0,
+          76
+        ],
+        "hey robert": [
+          0,
+          62
+        ],
+        "hey rosi": [
+          0,
+          50
+        ],
+        "hey moby": [
+          3,
+          54
+        ],
+        "hey dobby": [
+          0,
+          56
+        ],
+        "hey roxy": [
+          0,
+          54
+        ],
+        "hey roboter": [
+          0,
+          60
+        ],
+        "robby": [
+          0,
+          56
+        ],
+        "na robby": [
+          0,
+          52
+        ],
+        "guten tag robby": [
+          0,
+          54
+        ],
+        "robby hey": [
+          0,
+          72
+        ],
+        "hallo robby": [
+          3,
+          50
+        ],
+        "hey": [
+          0,
+          58
+        ],
+        "hej moni": [
+          0,
+          50
+        ],
+        "hey bubi": [
+          2,
+          56
+        ],
+        "na dann hej hobby": [
+          0,
+          4
+        ],
+        "heh lobby": [
+          0,
+          6
+        ],
+        "he bubi": [
+          0,
+          14
+        ],
+        "heh rosi": [
+          0,
+          6
+        ],
+        "hej ronny": [
+          0,
+          16
+        ],
+        "he buddy": [
+          0,
+          6
+        ],
+        "hej bobby": [
+          0,
+          18
+        ],
+        "hej toby": [
+          0,
+          12
+        ],
+        "hej rosi": [
+          0,
+          26
+        ],
+        "okay hej roxy": [
+          0,
+          4
+        ],
+        "hej rudi": [
+          2,
+          32
+        ],
+        "hej hobby": [
+          1,
+          26
+        ],
+        "he dobby": [
+          0,
+          12
+        ],
+        "na dann hej dobby": [
+          0,
+          2
+        ],
+        "he bobby": [
+          0,
+          8
+        ],
+        "hej dodi": [
+          0,
+          26
+        ],
+        "hej dobby": [
+          0,
+          18
+        ],
+        "na dann he moby": [
+          0,
+          2
+        ],
+        "hej tommy": [
+          0,
+          12
+        ],
+        "na dann hej lobby": [
+          0,
+          4
+        ],
+        "hej robin": [
+          0,
+          16
+        ],
+        "heh bobby": [
+          0,
+          2
+        ],
+        "he robin": [
+          1,
+          4
+        ],
+        "hej olli": [
+          0,
+          16
+        ],
+        "du da heh dodi": [
+          0,
+          2
+        ],
+        "hej lobby": [
+          0,
+          22
+        ],
+        "he lobby": [
+          0,
+          6
+        ],
+        "okay hej dodi": [
+          0,
+          2
+        ],
+        "hej robert": [
+          0,
+          16
+        ],
+        "hej rocky": [
+          2,
+          16
+        ],
+        "heh robert": [
+          0,
+          6
+        ],
+        "na dann heh rosi": [
+          0,
+          6
+        ],
+        "heh roboter": [
+          0,
+          14
+        ],
+        "he rocky": [
+          0,
+          2
+        ],
+        "heh robin": [
+          1,
+          12
+        ],
+        "heh modi": [
+          0,
+          12
+        ],
+        "du da he moby": [
+          0,
+          2
+        ],
+        "he modi": [
+          0,
+          6
+        ],
+        "hej body": [
+          0,
+          58
+        ],
+        "okay hej robert": [
+          0,
+          2
+        ],
+        "na dann hej bobby": [
+          0,
+          2
+        ],
+        "he hobby": [
+          0,
+          6
+        ],
+        "na dann hej roxy": [
+          0,
+          2
+        ],
+        "hej roxy": [
+          0,
+          22
+        ],
+        "du da hej dobby": [
+          0,
+          2
+        ],
+        "heh rudi": [
+          0,
+          4
+        ],
+        "hör mal hej rocky": [
+          1,
+          2
+        ],
+        "hej moby": [
+          0,
+          12
+        ],
+        "na dann hej dodi": [
+          0,
+          2
+        ],
+        "hej buddy": [
+          0,
+          16
+        ],
+        "heh body": [
+          0,
+          8
+        ],
+        "du da hej dodi": [
+          0,
+          2
+        ],
+        "heh bubi": [
+          0,
+          6
+        ],
+        "heh ronny": [
+          0,
+          4
+        ],
+        "na dann heh tommy": [
+          0,
+          2
+        ],
+        "heh buddy": [
+          0,
+          10
+        ],
+        "na dann hej modi": [
+          0,
+          2
+        ],
+        "hej modi": [
+          0,
+          30
+        ],
+        "he roxy": [
+          0,
+          4
+        ],
+        "na dann hej bubi": [
+          0,
+          2
+        ],
+        "he rudi": [
+          0,
+          12
+        ],
+        "du da heh dobby": [
+          0,
+          2
+        ],
+        "he body": [
+          0,
+          6
+        ],
+        "heh dodi": [
+          0,
+          10
+        ],
+        "du da he robert": [
+          0,
+          2
+        ],
+        "hör mal hej lobby": [
+          0,
+          2
+        ],
+        "hej roboter": [
+          0,
+          20
+        ],
+        "okay hej bobby": [
+          0,
+          4
+        ],
+        "heh tommy": [
+          0,
+          8
+        ],
+        "na dann hej moby": [
+          0,
+          4
+        ],
+        "he dodi": [
+          0,
+          6
+        ],
+        "hör mal hej rudi": [
+          0,
+          2
+        ],
+        "he tommy": [
+          0,
+          4
+        ],
+        "hör mal hej bobby": [
+          0,
+          4
+        ],
+        "he moby": [
+          0,
+          8
+        ],
+        "du da hej rosi": [
+          0,
+          2
+        ],
+        "he robert": [
+          0,
+          10
+        ],
+        "du da hej bubi": [
+          0,
+          2
+        ],
+        "na dann hej buddy": [
+          0,
+          2
+        ],
+        "hör mal heh bobby": [
+          0,
+          2
+        ],
+        "na dann heh modi": [
+          0,
+          4
+        ],
+        "okay he rudi": [
+          0,
+          2
+        ],
+        "okay hej rudi": [
+          0,
+          2
+        ],
+        "na dann he toby": [
+          0,
+          2
+        ],
+        "du da hej body": [
+          0,
+          2
+        ],
+        "heh dobby": [
+          0,
+          2
+        ],
+        "hör mal hej body": [
+          0,
+          2
+        ],
+        "hej bubi": [
+          0,
+          4
+        ],
+        "du da hej bobby": [
+          0,
+          4
+        ],
+        "du da heh rudi": [
+          0,
+          2
+        ],
+        "heh toby": [
+          0,
+          8
+        ],
+        "okay hej lobby": [
+          0,
+          2
+        ],
+        "he ronny": [
+          0,
+          2
+        ],
+        "okay heh rocky": [
+          0,
+          2
+        ],
+        "heh olli": [
+          0,
+          4
+        ],
+        "du da hej modi": [
+          0,
+          2
+        ],
+        "okay hej toby": [
+          0,
+          2
+        ],
+        "du da hej toby": [
+          0,
+          2
+        ],
+        "na dann heh roxy": [
+          0,
+          2
+        ],
+        "du da heh buddy": [
+          0,
+          2
+        ],
+        "okay heh body": [
+          0,
+          2
+        ],
+        "du da heh lobby": [
+          0,
+          2
+        ],
+        "okay hej moby": [
+          0,
+          2
+        ],
+        "hör mal hej rosi": [
+          0,
+          4
+        ],
+        "na dann hej ronny": [
+          0,
+          4
+        ],
+        "du da hej lobby": [
+          0,
+          2
+        ],
+        "he roboter": [
+          0,
+          4
+        ],
+        "okay heh dodi": [
+          0,
+          2
+        ],
+        "he toby": [
+          0,
+          2
+        ],
+        "hör mal heh toby": [
+          0,
+          2
+        ],
+        "heh rocky": [
+          0,
+          2
+        ],
+        "hör mal he toby": [
+          0,
+          2
+        ],
+        "hör mal he lobby": [
+          0,
+          2
+        ],
+        "hör mal hej hobby": [
+          2,
+          4
+        ],
+        "du da heh robin": [
+          0,
+          2
+        ],
+        "na dann heh moby": [
+          0,
+          2
+        ],
+        "okay hej rosi": [
+          0,
+          2
+        ],
+        "hör mal heh modi": [
+          0,
+          2
+        ],
+        "hör mal hej roboter": [
+          0,
+          2
+        ],
+        "heh hobby": [
+          0,
+          2
+        ],
+        "okay hej roboter": [
+          0,
+          2
+        ],
+        "na dann heh dobby": [
+          0,
+          2
+        ],
+        "heh moby": [
+          1,
+          2
+        ],
+        "na dann he rudi": [
+          0,
+          2
+        ],
+        "heh roxy": [
+          0,
+          2
+        ],
+        "du da hej rocky": [
+          0,
+          2
+        ],
+        "du da he body": [
+          0,
+          2
+        ],
+        "du da hej tommy": [
+          0,
+          2
+        ],
+        "he rosi": [
+          0,
+          2
+        ],
+        "hey kobi das ist gut": [
+          1,
+          38
+        ],
+        "hey dobbi": [
+          0,
+          48
+        ],
+        "hey rudi komm rüber": [
+          1,
+          36
+        ],
+        "hey mein hobby": [
+          2,
+          38
+        ],
+        "schau mal robby": [
+          14,
+          30
+        ],
+        "hey robert vielen dank": [
+          0,
+          40
+        ],
+        "hey bodo schön dich zu sehen": [
+          0,
+          42
+        ],
+        "hallo da robby": [
+          0,
+          44
+        ]
+      },
+      "asr_confirmed_positive": [
+        205,
+        222
+      ]
+    },
+    "los_bitte": {
+      "positive": [
+        1329,
+        1752
+      ],
+      "hard": [
+        68,
+        2304
+      ],
+      "background": [
+        0,
+        3.4457222222222224
+      ],
+      "other": [
+        0,
+        6932
+      ],
+      "median_delay_ms": 332.2,
+      "by_view": {
+        "clean": [
+          685,
+          876
+        ],
+        "mixed": [
+          644,
+          876
+        ]
+      },
+      "by_engine": {
+        "humaneness-small-1.1-alpha-rl": [
+          43,
+          48
+        ],
+        "mms-de": [
+          109,
+          144
+        ],
+        "piper": [
+          515,
+          880
+        ],
+        "piper-context": [
+          168,
+          170
+        ],
+        "piper-external": [
+          233,
+          240
+        ],
+        "silero-de": [
+          73,
+          78
+        ],
+        "silero-reserved": [
+          188,
+          192
+        ]
+      },
+      "confusables": {
+        "los danke": [
+          0,
+          100
+        ],
+        "los jetzt": [
+          0,
+          98
+        ],
+        "los geht’s": [
+          0,
+          62
+        ],
+        "los geht es": [
+          0,
+          60
+        ],
+        "los komm": [
+          0,
+          64
+        ],
+        "los weiter": [
+          1,
+          96
+        ],
+        "los mal": [
+          0,
+          58
+        ],
+        "los damit": [
+          0,
+          62
+        ],
+        "los doch": [
+          0,
+          60
+        ],
+        "los sofort": [
+          0,
+          56
+        ],
+        "los rennen": [
+          0,
+          60
+        ],
+        "los": [
+          0,
+          64
+        ],
+        "bitte los": [
+          0,
+          84
+        ],
+        "bitte leg los": [
+          0,
+          58
+        ],
+        "bitte": [
+          0,
+          54
+        ],
+        "bloß bitte": [
+          21,
+          72
+        ],
+        "lass bitte": [
+          1,
+          58
+        ],
+        "hör bitte": [
+          0,
+          54
+        ],
+        "laut bitte": [
+          0,
+          56
+        ],
+        "leise bitte": [
+          0,
+          62
+        ],
+        "lauf bitte": [
+          0,
+          56
+        ],
+        "was bitte": [
+          1,
+          52
+        ],
+        "du musst bitte": [
+          2,
+          44
+        ],
+        "schluss bitte": [
+          0,
+          60
+        ],
+        "große bitte": [
+          0,
+          56
+        ],
+        "noch eine bitte": [
+          0,
+          58
+        ],
+        "los leute": [
+          0,
+          54
+        ],
+        "na dann los": [
+          0,
+          54
+        ],
+        "bitte schön": [
+          0,
+          54
+        ],
+        "das los gewinnt": [
+          0,
+          50
+        ],
+        "du da bitte": [
+          0,
+          2
+        ],
+        "hör mal los mal": [
+          0,
+          2
+        ],
+        "du da lauf bitte": [
+          0,
+          2
+        ],
+        "hör mal bitte": [
+          0,
+          2
+        ],
+        "hör mal schluss bitte": [
+          0,
+          2
+        ],
+        "du da los geht es": [
+          0,
+          2
+        ],
+        "du da los danke": [
+          0,
+          6
+        ],
+        "du da bitte schön": [
+          0,
+          2
+        ],
+        "na dann noch eine bitte": [
+          0,
+          2
+        ],
+        "hör mal du musst bitte": [
+          2,
+          2
+        ],
+        "du da leise bitte": [
+          0,
+          2
+        ],
+        "okay los danke": [
+          0,
+          2
+        ],
+        "na dann los weiter": [
+          0,
+          2
+        ],
+        "du da bloß bitte": [
+          2,
+          2
+        ],
+        "na dann bitte schön": [
+          0,
+          2
+        ],
+        "na dann los danke": [
+          0,
+          2
+        ],
+        "du da das los gewinnt": [
+          0,
+          2
+        ],
+        "hör mal los geht es": [
+          0,
+          2
+        ],
+        "fahr bitte los": [
+          0,
+          50
+        ],
+        "los direkt weiter": [
+          0,
+          48
+        ],
+        "komm los dieter": [
+          17,
+          46
+        ],
+        "lies bitte mal vor": [
+          8,
+          36
+        ],
+        "flussmitte": [
+          1,
+          36
+        ],
+        "los besser sofort": [
+          0,
+          42
+        ],
+        "bitte lass los": [
+          0,
+          42
+        ],
+        "erst auf mein loszeichen": [
+          0,
+          40
+        ],
+        "los morgen": [
+          0,
+          16
+        ],
+        "los dieter": [
+          4,
+          16
+        ],
+        "lies bitte": [
+          8,
+          16
+        ]
+      },
+      "asr_confirmed_positive": [
+        329,
+        346
+      ]
+    }
+  }
+}
