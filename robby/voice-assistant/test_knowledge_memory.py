@@ -56,7 +56,8 @@ class Store(unittest.TestCase):
   self.assertEqual(found[0]['title'],'Alice');self.assertIn('Jazz',found[0]['detail']);self.assertIn('Garten',found[0]['detail'])
  def test_settings_strict_limits(self):
   self.assertFalse(settings({})['enabled'])
-  for data in ({'knowledge_budget':10001},{'history_budget':-1},{'hops':3},{'enabled':'false'},{'history_budget':True}):
+  self.assertEqual(settings({'knowledge_budget':30000})['knowledge_budget'],30000)
+  for data in ({'knowledge_budget':30001},{'history_budget':-1},{'hops':3},{'enabled':'false'},{'history_budget':True}):
    with self.assertRaises(ValueError):settings(data)
 
 class Session(unittest.IsolatedAsyncioTestCase):

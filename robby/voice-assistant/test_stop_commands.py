@@ -20,9 +20,9 @@ class StopCommandTests(unittest.TestCase):
         for text in ('Danke!','Danke, das reicht nicht.','Das Geld reicht für den Urlaub.','Was bedeutet halt die Klappe?','Sag halt die Klappe.','Halt bitte nicht die Klappe.'):
             self.assertFalse(is_stop_command(text),text);self.assertFalse(has_stop_intent(text),text)
     def test_wait_commands_are_consumed_but_waiting_statements_are_not(self):
-        for text in ('Warte bitte.','Bitte warte kurz.','Warte einen Moment.','Wait, please.','Hold on.'):
+        for text in ('Warte bitte.','Warto bitte.','Warto bitter.','Bitte warte kurz.','Warte einen Moment.','Wait, please.','Hold on.'):
             self.assertTrue(is_stop_command(text),text);self.assertTrue(has_stop_intent(text),text)
-        for text in ('Warte nicht auf mich.','Warte auf den Bus.','Wait for the train.','Ich warte noch.','Do not stop.'):
+        for text in ('Warte nicht auf mich.','Ist Warto bitter?','Warte auf den Bus.','Wait for the train.','Ich warte noch.','Do not stop.'):
             self.assertFalse(has_stop_intent(text),text)
     def test_bounded_asr_homophone_not_arbitrary_person_mention(self):
         self.assertTrue(is_stop_command('Herr bitte auf.'))

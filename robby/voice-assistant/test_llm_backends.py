@@ -9,6 +9,19 @@ from llm_backends import config,request_body,catalog,metrics,selection
 def test_key():return 'sk-or-v1-'+'unit-test-private-'*4
 
 class VaultTests(unittest.TestCase):
+    def test_inkling_uses_its_own_fast_route_during_gpu_training(self):
+        from llm_backends import default_selection,recovery_body
+        with patch.dict(os.environ,{'ROBO_SHARED_GPU':'1','ROBO_LLM_PROVIDER_RECOVERY':'1'}), patch('llm_backends.store') as vault:
+            vault.return_value.owner.return_value=test_key()
+            self.assertEqual(default_selection(),{'model':'gemma26','provider':'local'})
+            self.assertEqual({m['id'] for m in catalog()['models']},{'gemma26','inkling','qwen'})
+            cfg=config({'model':'inkling'})
+            body=request_body(cfg,{'stream':True})
+            self.assertEqual(body['model'],'thinkingmachines/inkling-2-mini')
+            self.assertEqual(body['provider'],{'allow_fallbacks':True,'sort':'latency'})
+            self.assertIsNone(recovery_body(cfg,{}))
+            with self.assertRaises(ValueError):selection({'model':'inkling','provider':'cerebras/fp16'})
+
     def test_qwen_nebius_remains_explicitly_pinned(self):
         with tempfile.TemporaryDirectory() as tmp:
             vault=CredentialStore(tmp);vault.store_owner(test_key())

@@ -44,6 +44,12 @@ class RoboConversation(Conversation):
         if kind==b'T' and isinstance(payload,dict):
             from verification_settings import DEFAULTS
             payload={**payload,'verification_settings':dict(getattr(self,'verification_settings',DEFAULTS))}
+            if getattr(self,'inkling_live',False):
+                from mobile_character import action_context
+                payload.update(fixed_small_voice=True, llm_selection={'model':'inkling','provider':'auto'},
+                               avatar_context={**(payload.get('avatar_context') or {}),
+                                               'companion':getattr(self,'companion',{}), 'current_speaker':getattr(self,'companion_speaker',{}),
+                                               'visible_movements':action_context(self.visible_movements)})
         return await super().to_mouth(kind,payload)
 
     async def _on_text(self,payload):
@@ -247,6 +253,10 @@ class RoboConversation(Conversation):
         if getattr(self,'stop_feedback',None):self.stop_feedback.cancel()
         self.speaker_reply_start_s=self.hop_pos/self.ears.sr
         super()._start_speaking()
+        if getattr(self,'inkling_live',False) and self.sentence_stream:
+            self.sentence_stream.reply_started=self.input_samples/16000
+            self.sentence_stream.reply_seen=self.playback.rid
+            self.open_agent_text=''
 
     async def run(self):
         if self.sentence_stream:
@@ -420,6 +430,8 @@ class RoboConversation(Conversation):
         # lexical ASR and the semantic controller may commit in the same hop.
         log.info('Reply cancellation: source=%s, before_audio=%s',event.get('source','manual'),getattr(self.playback,'n16',0)==0)
         self.speaking=False;self.halting=True
+        if getattr(self,'inkling_live',False) and self.sentence_stream:
+            self.sentence_stream.admission_epoch+=1
         if event.get('source')=='verified_stop_command' and self.speaker_ext is not None:
             self.speaker_ext.remember_stop((self.current_speaker or {}).get('speaker_id'),event.get('stop_text',''),hop_end/self.ears.sr)
         self.pending_barge_proposal=None
@@ -462,7 +474,14 @@ class RoboConversation(Conversation):
                             'seconds':round(self.input_samples/16000,2),
                             'rms_dbfs':round(20*np.log10(max(1e-7,float(np.sqrt(np.mean(pcm**2))))),1)})
                 return
-            await self.input_isolation.receive(msg.data)
+            data=msg.data
+            if getattr(self,'inkling_live',False) and len(data)>=10 and len(data)%2==0:
+                from app.ears.playback import MIC_HEADER
+                rid,offset=MIC_HEADER.unpack_from(data)
+                raw=data[MIC_HEADER.size:]
+                cleaned=self.inkling_echo.clean(raw,rid,offset,playback=self.playback)
+                if cleaned is not raw:data=data[:MIC_HEADER.size]+cleaned
+            await self.input_isolation.receive(data)
             return
         await super()._on_browser(msg)
 
@@ -488,6 +507,22 @@ class RoboConversation(Conversation):
         await super()._on_browser(WSMessage(WSMsgType.BINARY,data,None))
 
     async def _on_command(self,data):
+        if getattr(self,'inkling_live',False) and data.startswith('companion:'):
+            import companion
+            if len(data)<=1500:
+                value=json.loads(data[10:])
+                self.companion=companion.settings(value)
+                self.companion_speaker=companion.observation(value.get('speaker')) if self.companion['profiles'] else {}
+            return
+        if getattr(self,'inkling_live',False) and data.startswith('avatar-events:'):
+            from mobile_character import recent_actions
+            try:self.visible_movements=recent_actions(json.loads(data[14:]))
+            except ValueError:pass
+            return
+        if getattr(self,'inkling_live',False) and data.startswith('interrupt:'):
+            if data[10:]==str(self.playback.rid) and self.speaking:
+                await self._on_barge({'onset_s':0.,'yield_prob':1.,'source':'browser_interrupt'},self.hop_pos)
+            return
         if data in ('buddy:on','buddy:off') and self.buddy:
             enabled=data.endswith(':on')
             await self.input_isolation.set_buddy_mode(enabled)
@@ -867,7 +902,11 @@ async def startup(app):
                 await asyncio.to_thread(get_model)
                 from speaker_teacher import get_cached_teacher
                 await asyncio.to_thread(lambda:get_cached_teacher().embed(np.ones(16000,np.float32)*.01))
-            STATE.update(ready=True,phase='Ready: Small RL + Nemotron 3.5 + TYGER')
+            if bridge.tts_model=='piper_cpu':
+                from cpu_voice import warm
+                await asyncio.to_thread(warm)
+            voice='Piper CPU' if bridge.tts_model=='piper_cpu' else 'Small RL'
+            STATE.update(ready=True,phase=f'Ready: {voice} + Nemotron 3.5 + TYGER')
             app['tasks'].append(asyncio.create_task(bridge.prepare_ack()))
         except Exception as exc:
             log.exception('EARS startup failed');STATE.update(error=type(exc).__name__+': '+str(exc),phase='EARS error')
@@ -942,6 +981,12 @@ async def llm_models(request):
 
 
 async def socket(request):
+    inkling_live=request.path=='/desk-robot/inkling/ws'
+    if inkling_live:
+        from urllib.parse import urlsplit
+        origin=urlsplit(request.headers.get('Origin',''))
+        if origin.scheme not in ('http','https') or origin.netloc!=request.host:
+            raise web.HTTPForbidden(text='Open the conversation from the Robby page.')
     synthetic_diagnostics=request.query.get('synthetic_diagnostics')=='1'
     if synthetic_diagnostics:local_only(request)
     failure=audio_failure(STATE.get('ears'))
@@ -959,6 +1004,12 @@ async def socket(request):
         await ws.prepare(request)
         conv=RoboConversation(ws,ears,sess,request.app['cfg'],voices=['emolia_c1699'],
             default_voice='emolia_c1699',labels={'emolia_c1699':'Mira · fixed reference'})
+        conv.inkling_live=inkling_live
+        if inkling_live:
+            conv.llm.selected={'model':'inkling','provider':'auto'}
+            conv.visible_movements=[]
+            from haru_echo import PlaybackReference
+            conv.inkling_echo=PlaybackReference()
         conv.synthetic_diagnostics=synthetic_diagnostics
         conv.synthetic_stop_audio=synthetic_diagnostics and request.query.get('synthetic_stop_audio')=='1'
         await conv.run()
@@ -988,6 +1039,8 @@ async def lfm3_analyze(request):
 
 
 async def desk_robot(request):
+    if request.query.get('engine') != 'classic':
+        return web.FileResponse(ROOT/'static/gemini-live.html', headers={'Cache-Control':'no-store'})
     # Share the actual conversation UI, not a second diverging chat client.
     html=(ROOT/'static/index.html').read_text()
     html=html.replace('<body>','<body data-robot-view="desk3d">')
@@ -1000,6 +1053,11 @@ async def desk_robot(request):
     html=html.replace('smoothly varying brows, eyelids, gaze, mouth, head and arms.',
         'smoothly varying brows, eyelids, gaze and mouth. This construction has pan and tilt only, no arms or roll axis.')
     html=html.replace('Show the robot’s 101 animation anchors','Show display anchors and mechanical axes')
+    if request.query.get('embed') in ('settings','conversation'):
+        mode=request.query['embed']
+        html=html.replace('data-robot-view="desk3d"',f'data-robot-view="desk3d" data-embed="{mode}"')
+        html=html.replace('</head>','<link rel="stylesheet" href="/static/classic-embed.css"></head>')
+        html=html.replace('ui.js?v=live-settings-links-3','ui.js?v=inline-settings-2')
     return web.Response(text=html,content_type='text/html',headers={'Cache-Control':'no-store'})
 
 
@@ -1095,6 +1153,17 @@ def main():
     app.router.add_get('/desk-robot/',desk_robot)
     app.router.add_get('/desk-robot',lambda request:web.HTTPFound('/desk-robot/'))
     app.router.add_get('/api/state',state);app.router.add_get('/ws',socket)
+    from live_memory import controls as live_memory_controls
+    app.router.add_post('/desk-robot/api/memory',live_memory_controls)
+    from gemini_live import socket as gemini_socket
+    app.router.add_get('/desk-robot/gemini/ws',gemini_socket)
+    app.router.add_get('/desk-robot/inkling/ws',socket)
+    app.router.add_get('/desk-robot/mobile/ws',gemini_socket)
+    async def mobile_page(request):
+        return web.FileResponse(ROOT/'static/mobile/index.html', headers={'Cache-Control':'no-cache'})
+    app.router.add_get('/desk-robot/mobile/',mobile_page)
+    from haru_proxy import socket as haru_socket
+    app.router.add_get('/desk-robot/haru/ws',haru_socket)
     app.router.add_get('/api/lfm3/status',lfm3_status);app.router.add_post('/api/lfm3/analyze',lfm3_analyze)
     import lfm3_jobs
     app.router.add_post('/api/lfm3/jobs',lfm3_jobs.start);app.router.add_get('/api/lfm3/jobs',lfm3_jobs.status);app.router.add_delete('/api/lfm3/jobs',lfm3_jobs.delete)

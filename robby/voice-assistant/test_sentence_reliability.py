@@ -26,6 +26,41 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         s.records.append((0.,3.,np.ones(48000,np.float32)*.03))
         return s,c,v
 
+    async def test_open_inkling_interruption_preserves_new_question_and_checks_reply_owner(self):
+        s,c,_=self.session()
+        c.inkling_live=True;c.speaking=True;s.focus.enabled=False;s.addressed.enabled=False
+        s.reply_started=1.;s.begin=1.5;s.foreground_peak=.10
+        c.open_agent_text='Das Wasser im Kessel verwandelt sich in Dampf.'
+        self.assertFalse(await s.open_overlap(c.open_agent_text,3.,1,True))
+        self.assertFalse(await s.open_overlap('And it',3.,1,True))
+        self.assertFalse(await s.open_overlap('Wie spät ist es?',3.,0,True))
+        s.focus.enabled=True
+        self.assertFalse(await s.open_overlap('Wie spät ist es?',3.,1,True))
+        s.focus.enabled=False
+        self.assertTrue(await s.open_overlap('Wie spät ist es?',3.,1,False))
+        self.assertEqual(s.begin,1.5)
+        self.assertEqual(c._on_barge.await_args.args[0]['source'],'open_speech_takeover')
+
+    async def test_open_inkling_stop_does_not_consume_a_followup_in_the_same_breath(self):
+        for partial,text,queued in [('Stopp','Stopp Robby!',False),('Stop.','Що?',False),('Wie viel geht','Warto bitter.',False),('Stopp','Stopp, wie spät ist es?',True)]:
+            s,c,_=self.session();c.inkling_live=True;c.speaking=True
+            s.focus.enabled=False;s.addressed.enabled=False;s.reply_started=1.;s.foreground_peak=.10
+            self.assertTrue(await s.open_overlap(partial,3.,1,False))
+            c.speaking=False;s.mic_now=s.now=4.5
+            self.assertTrue(await s.commit_pause(text,4.5,s.epoch,3.))
+            self.assertEqual(not s.queue.empty(),queued)
+            if queued:self.assertEqual(s.queue.get_nowait()[0],text)
+
+    async def test_short_ambiguous_audio_needs_independent_acoustic_evidence(self):
+        for confirmed in (False,True):
+            s,c,_=self.session();c.inkling_live=True;c.speaking=True
+            s.focus.enabled=False;s.addressed.enabled=False;s.reply_started=1.;s.foreground_peak=.10
+            with patch('command_verifier.recognized_stop',return_value='Stop' if confirmed else '') as check:
+                self.assertEqual(await s.open_recognition('Что?',3.,1,True,np.zeros(12800)),confirmed)
+                self.assertEqual(c._on_barge.await_count,int(confirmed))
+                self.assertFalse(await s.open_recognition('Что?',3.1,1,True,np.zeros(12800)))
+                check.assert_called_once()
+
     def test_common_elliptical_rotations_and_playful_actions(self):
         for text in ('Im Kreis drehen.','Bitte im Kreis drehen!','Dreh mal im Kreis!',
                      'Drehe dich einmal ganz herum.','Kannst du dich nochmal drehen?'):

@@ -8,20 +8,28 @@ MODELS=[{'id':'small_rl','label':'Humaneness Small · 1.1 Alpha RL'},
         {'id':'large17','label':'Humaneness Large · 1.7 BF16'}]
 
 
+def choices(bridge):
+    if bridge.tts_model=='piper_cpu':return [{'id':'piper_cpu','label':'Piper · German / English · CPU'}]
+    return MODELS
+
+
 def snapshot(bridge):
-    return {'models':MODELS,'selected':bridge.tts_model,'loading':bridge.tts_loading,
+    return {'models':choices(bridge),'selected':bridge.tts_model,'loading':bridge.tts_loading,
             'error':bridge.tts_error,'failed_model':getattr(bridge,'tts_failed_model',None),'switch_seconds':getattr(bridge,'tts_switch_seconds',None)}
 
 
 async def status(request):
+    if 'bridge' not in request.app:
+        return web.json_response({'models':[],'selected':None,'loading':None,'paused':True},headers={'Cache-Control':'no-store'})
     return web.json_response(snapshot(request.app['bridge']),headers={'Cache-Control':'no-store'})
 
 
 async def select(request):
-    bridge=request.app['bridge']
+    bridge=request.app.get('bridge')
+    if bridge is None:raise web.HTTPServiceUnavailable(text='Voice service paused.')
     try:choice=(await request.json())['model']
     except Exception:raise web.HTTPBadRequest(text='Expected a model ID')
-    if choice not in {m['id'] for m in MODELS}:raise web.HTTPBadRequest(text='Unknown TTS model')
+    if choice not in {m['id'] for m in choices(bridge)}:raise web.HTTPBadRequest(text='Unknown TTS model')
     if bridge.active or bridge.tts_loading:raise web.HTTPConflict(text='Wait for the current reply or model swap.')
     if choice==bridge.tts_model and not bridge.tts_error:return await status(request)
     bridge.tts_loading=choice;bridge.tts_error=None;bridge.tts_failed_model=None;bridge.tts_ready.clear()

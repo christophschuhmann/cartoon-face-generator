@@ -5,7 +5,8 @@ from knowledge_memory import MemoryStore,DEFAULTS,settings,bounded_history,retri
 EXTRACT_PROMPT='''Maintain a small personal wiki from USER statements. Return ONLY JSON:
 {"entries":[{"title":"Bob","kind":"person","triggers":["Bob"],"facts":[
 {"key":"partner","value":"Alice","evidence":"Ich bin Bob, meine Freundin ist Alice.","related":"Alice"}]}]}
-Kinds: person, object, group, concept, place, preference, event.
+Kinds: person, object, group, concept, place, preference, event, routine.
+Use routine for an explicitly described recurring practice, with its steps and trigger words as sourced facts.
 Use stable canonical titles already present. Each fact has a stable key, an updated
 value, and an EXACT literal quote from supplied user messages. related is an entity
 title or null. Create both ends of a relationship when supported, with reciprocal
@@ -27,6 +28,8 @@ technical skills or external tools. At most 8 entries and 12 facts each. Use
 {"entries":[]} when nothing factual and durable was said. No markdown or prose.'''
 
 class MemorySession:
+    extract_prompt = EXTRACT_PROMPT
+    extraction_timeout = 20
     def __init__(self,send,root=None):
         self.send=send;self.root=root;self.config=dict(DEFAULTS);self.store=None
         self.epoch=0;self.persist_start=0;self.pending=None;self.worker=None;self.closed=False
@@ -114,14 +117,14 @@ class MemorySession:
         # Never persist turns from before the checkbox was enabled.
         authorized=[dict(r) for r in history[self.persist_start:]]
         self.pending={'history':authorized,'backend':record.get('llm_selection'),'credential':record.get('llm_credential'),
-                      'epoch':self.epoch,'generation':self.generation}
+                      'epoch':self.epoch,'generation':self.generation,'history_saved':record.get('history_saved',False)}
         if not self.worker or self.worker.done():self.worker=asyncio.create_task(self._work())
     async def _work(self):
         while self.pending and self.config['enabled']:
             job=self.pending;self.pending=None;started=time.perf_counter()
             try:
                 await self.notice(state='updating')
-                await asyncio.to_thread(self.store.save_history,job['history'],self.config['history_budget'],job['epoch'])
+                if not job['history_saved']:await asyncio.to_thread(self.store.save_history,job['history'],self.config['history_budget'],job['epoch'])
                 _,entries=await asyncio.to_thread(self.store.snapshot)
                 recent=bounded_history(job['history'],6000)[0][-10:]
                 users=[r['content'] for r in recent if r['role']=='user'];evidence='\n'.join(users)
@@ -129,12 +132,12 @@ class MemorySession:
                 selected,_=retrieve(entries,evidence[-4000:],5000,1)
                 from llm_backends import config,request_body
                 cfg=config(job['backend'],job['credential'])
-                body=request_body(cfg,{'messages':[{'role':'system','content':EXTRACT_PROMPT},
+                body=request_body(cfg,{'messages':[{'role':'system','content':self.extract_prompt},
                     {'role':'user','content':compact({'user_statements':users,'existing_entries':selected})}],
                     'max_tokens':1600,'temperature':0.,'response_format':{'type':'json_object'},
                     'chat_template_kwargs':{'enable_thinking':False,'conversational_mode':False}})
                 import httpx
-                async with httpx.AsyncClient(timeout=20) as client:
+                async with httpx.AsyncClient(timeout=self.extraction_timeout) as client:
                     r=await client.post(cfg['url'],json=body,headers=cfg['headers']);r.raise_for_status()
                     raw=r.json()['choices'][0]['message'].get('content') or ''
                 if raw.strip().startswith('```'):
@@ -153,5 +156,5 @@ class MemorySession:
         # A completed exchange can finish its bounded background update after
         # the page closes. Disabling/reset explicitly cancels instead.
         if self.worker and not self.worker.done():
-            try:await asyncio.wait_for(asyncio.shield(self.worker),22.)
+            try:await asyncio.wait_for(asyncio.shield(self.worker),self.extraction_timeout+2)
             except (TimeoutError,asyncio.CancelledError):await self.cancel()

@@ -42,6 +42,8 @@ def is_stop_command(text):
     value=' '.join(words(text))
     value=re.sub(r'^(?:(?:hey|hallo|hi)\s+)?r[oa]b{1,2}(?:y|ie|i|o)\s+','',value)
     value=re.sub(r'^(?:(?:bitte|please)\s+){1,3}','',value)
+    # Redux sometimes transcribes German “Warte bitte” as these two words.
+    if value in ('warto bitte','warto bitter','warte bitter'):return True
     value=re.sub(r'\s+(?:bitte|please)$','',value)
     # ASR often joins the separable infinitive; keep this exact and anchored,
     # rather than fuzzy-matching arbitrary sentences containing "stop".
@@ -59,6 +61,10 @@ def is_stop_command(text):
         r'höre? auf zu (?:reden|sprechen)|sei (?:mal )?(?:leise|still)|sei bitte (?:leise|still)|'
         r'sei mal bitte leise|stopp? bitte hör auf|halt bitte hör auf|'
         r'stop (?:talking|speaking)|be quiet|stop please|enough)',value))
+
+def is_control_only(text):
+    tokens=set(words(text))
+    return bool(tokens) and (is_stop_command(text) or tokens<=ROBBY_NAMES|INSTANT_WORDS|{'hey','bitte','please','стоп','стопп'})
 
 def has_stop_intent(text):
     """A direct stop may precede a new request; mentions/questions are not stops."""

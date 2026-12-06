@@ -28,7 +28,14 @@ export class BrowserBuddy {
   }
   // Only one in-flight inference. While it runs, update the ring locally;
   // the next job uses the newest window rather than queued stale frames.
-  const probeEnd=Math.floor(this.count/2560)*2560;
+  // A weak Hey can peak between two 160-ms evaluations. Sample at the
+  // native 80-ms embedding hop near a candidate; standby keeps its usual cost.
+  const previous=this.history[this.history.length-1];
+  const candidate=this.state==='waiting' && previous?.state==='waiting' && previous.scores.hey>.05;
+  // Stop/Go can peak between two 160 ms probes. While recording or during
+  // playout check every native 80 ms hop. Standby still uses the lower rate.
+  const hop=(candidate || this.state!=='waiting' || this.client.sources.length)?1280:2560;
+  const probeEnd=Math.floor(this.count/hop)*hop;
   if(this.worker&&this.ready&&!this.pending&&probeEnd>=16000&&probeEnd>this.lastProbe){
    const window=new Float32Array(32000),from=Math.max(0,probeEnd-32000);
    for(const part of this.ring){
@@ -42,20 +49,30 @@ export class BrowserBuddy {
  scores(m){
   const {hey,go,stop}=m.scores;
   this.history.push({state:this.state,end:m.end,scores:m.scores,ms:m.ms});if(this.history.length>180)this.history.shift();
-  if(!this.enabled||!this.ready||this.state==='processing'||m.end-this.last<12000)return;
+  if(!this.enabled||!this.ready)return;
+  const pendingGo=this.state==='processing';
+  const replyActive=!!(this.client.sources.length || this.client.on?.canInterrupt?.());
+  if(!pendingGo && m.end-this.last<12000)return;
   let event=null;
   // Both Medium heads can score strongly on Stop. Give a clear Stop
   // priority and allow Go only with weak Stop evidence.
-  if((this.state==='recording'||this.client.sources.length)&&stop>=.64)event='stop';
+  const clearStop=stop>=.64 || (stop>=.48 && stop>go+.24 && stop>hey+.24);
+  // A Go prediction is provisional during its 800 ms tail; the Stop head
+  // sometimes peaks later. A late clear Stop discards the local buffer.
+  if((this.state==='recording'||pendingGo||replyActive)&&clearStop)event='stop';
   else if(this.state==='waiting'&&hey>=.18&&hey>Math.max(go,stop)+.07)event='hey';
   else if(this.state==='recording'&&go>=.55&&stop<.30&&go>hey+.18)event='go';
   if(!event)return;this.last=m.end;
   if(event==='hey'){
+   if(replyActive)this.client.on?.interruptForWake?.();
    const from=Math.max(0,m.end-12800);this.blocks=this.ring.filter(z=>z.start+z.x.length>from).map(z=>z.x.slice(Math.max(0,from-z.start)));
    this.state='recording';this.onStatus('🔴 Hey Buddy detected. Speak, then say “Go Buddy” to send or “Stop Buddy” to discard.','recording');
   }else if(event==='stop'){
-   this.state='waiting';this.blocks=[];this.client.send('buddy:browser:cancel');
-   if(this.client.sources.length){this.client.stopAudio();this.client.send('interrupt');}
+   clearTimeout(this.timer);this.state='waiting';this.blocks=[];this.client.send('buddy:browser:cancel');
+   if(replyActive){
+    if(this.client.on?.canInterrupt?.())this.client.on.interruptForWake();
+    else {this.client.stopAudio();this.client.send('interrupt');}
+   }
    this.onStatus('Stopped. Say “Hey Buddy” to begin again.','waiting');
   }else{
    this.state='processing';this.onStatus('Go Buddy detected. Preparing your recording…','processing');

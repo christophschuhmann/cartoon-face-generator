@@ -1,10 +1,15 @@
 # Robby voice chat and TYGER speaker predictor
 
 [Open the live Robby demo](https://ourselves-edgar-outlets-pump.trycloudflare.com/desk-robot/).
-Allow the microphone, say **“Hey Buddy”**, and wait for the red recording indicator above the live transcript.
-Speak your request, then say **“Go Buddy”** to send it. **“Stop Buddy”** discards
-a recording or interrupts playback. The public Quick Tunnel address can change
-after a restart. Local installations serve the same page at `/desk-robot/`.
+The default is **Inkling 2 Mini** through OpenRouter with local **Humaneness Small 1.1 Alpha RL** speech. Choose **Gemini 4 Live** above the avatar to use Google's native voice instead. Press **Gespräch starten** to open the microphone. To use wakewords, enable **„Hey Buddy“ verwenden**,
+say **“Hey Buddy”**, wait for the red light, speak, and say **“Go Buddy”** to send
+or **“Stop Buddy”** to discard. The public tunnel address can change after a
+restart. Local installations serve the same page at `/desk-robot/`.
+[Live models, expression controls and deployment](GEMINI_LIVE.md)
+
+Android 1.3 adds a playful Münster personality, automatic voice references after a spoken introduction in Adopt Me mode, and on-device face following. [Download the signed APK](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-android-v1.3/Robby.apk) · [Mobile setup and privacy controls](mobile/README.md)
+
+In the classic demo (`/desk-robot/?engine=classic`), choose **Inkling 2 Mini · OpenRouter** in the Language model menu to use it for voice conversations. When both GPUs are reserved for training, the optional CPU voice profile keeps the microphone and spoken replies available. [Shared deployment and restart instructions](SHARED_VOICE.md)
 
 [Recognizing returning speakers with a TV in the background](HOUSEHOLD_SPEAKER_IDENTIFICATION.md) covers browser profile storage, comparisons with commercial assistants and a reproducible identification and diarization pilot.
 
@@ -30,7 +35,6 @@ Run the geometry checks with `node --experimental-default-type=module test_camer
 
 **Buddy command mode and causal quality search:** [Wake controls](BUDDY_WAKE.md)
 and [Best-of-N streaming implementation and reward](STREAMING_BEST_OF_N.md).
-Small RL releases confirmed words in order and plays verified sentences to their natural ending.
 
 **2026-11-20 remote API:** An authenticated TLS gateway exposes the running
 local Gemma and Humaneness Voice models with OpenAI-compatible chat and speech
@@ -101,9 +105,9 @@ The canonical repository for this conversational demo is [cartoon-face-generator
 
 **Current conversation fix:** The streaming and tool directors no longer forcibly append a name question to a provisional voice track. A new track is not proof of a new person. The system prompts instruct Robby to use relevant remembered information, avoid asking what is already known, and avoid guessing an uncertain acoustic identity. Test with `python check_name_continuity.py` and `python run_unit_checks.py`.
 
-**Current auto-start update:** The microphone, camera and gaze following now start automatically when server readiness and browser permissions allow. In the default Buddy mode, say “Hey Buddy” to record and “Go Buddy” to send. Turning Buddy off makes ordinary voice control available, including the optional “Hey Robby” mode. Face ID and camera-based speech gating remain off. Users can explicitly turn Robby or the camera off, and those choices persist. Persistent text memory is on by default, can be disabled or reset, and is not encrypted at rest. [Behavior and reproduction](WAKE_MODE.md) · [Memory and privacy](PERSISTENT_MEMORY.md).
+**Current auto-start update:** The microphone, camera and gaze following now start automatically when server readiness and browser permissions allow. Robby waits for “Hey Robby”, “Hi Robbie” and equivalent spellings. The same speaker's 10-second follow-up window is renewed after playback finishes. Face ID and camera-based speech gating remain off. Users can explicitly turn Robby or the camera off, and those choices persist. Persistent text memory is on by default, can be disabled or reset, and is not encrypted at rest. [Behavior and reproduction](WAKE_MODE.md) · [Memory and privacy](PERSISTENT_MEMORY.md).
 
-**Ordinary voice control with Buddy turned off:** When “Hey Robby” mode is enabled, the same voice can continue for ten seconds after playback finishes. Speech-pause default: 300 ms. Automatic environmental reactions are off by default and can be enabled beside the avatar; explicit questions about recent/following sounds still work. [Wake mode, limits and reproducible tests](WAKE_MODE.md). Older defaults described below are historical.
+**Current wake-mode update:** “Hey Robby” is required by default, followed by a 10-second window for the same voice. Speech-pause default: 300 ms. Automatic environmental reactions are off by default and can be enabled beside the avatar; explicit questions about recent/following sounds still work. [Wake mode, limits and reproducible tests](WAKE_MODE.md). Older defaults described below are historical.
 
 **Current identity update:** explicit user/robot role grounding; direct registered-name lookup; open-speaker threshold **0.32** with cautious temporal continuity; multiple acoustic prototypes; and **default-on uncertain vocal age/gender/timbre impressions**. A lower profile panel provides separate, consented, default-off browser persistence. Repeated audible background voices can invite a tentative question without taking over the conversation. Camera now starts automatically if permitted; Face ID remains opt-in, with the missing sentence-pipeline connection repaired. [Implementation and reproducible checks](SOCIAL_IDENTITY.md) · [English results](static/social-identity-report.html).
 

@@ -194,6 +194,10 @@ class BoltDirector:
         cfg=config(backend if backend is not None else {'model':'local','provider':'local'},credential)
         from social_profiles import context_note
         model=cfg['model'];metrics.update(backend_metrics(cfg));messages=[{'role':'system','content':SYSTEM+context_note(identity)}]
+        if cfg.get('selection',{}).get('model')=='inkling':
+            from mobile_character import CHARACTER
+            from companion import instructions
+            messages[0]['content']+='\n'+CHARACTER+'\n'+instructions((avatar_context or {}).get('companion',{}))
         plan={'kind':'chat','units':None,'guidance':''}
         if not reply_words and not (avatar_context or {}).get('event'):
             plan=response_plan(text,history)

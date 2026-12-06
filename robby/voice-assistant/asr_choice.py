@@ -1,7 +1,7 @@
 """Per-session ASR selection and bounded pause-final transcription requests."""
 import asyncio,re
 import numpy as np
-from asr_catalog import MODELS,worker_url
+from asr_catalog import MODELS,worker_url,default_model
 
 def overlapped_words(previous,current,offset_seconds):
     """Count duplicate words at a window seam; timed ASR must agree in time too."""
@@ -29,7 +29,7 @@ class ASRChoice:
         self.session=session;self.selected='nemotron';self.loading=None;self.switch_ms=None
         self.task=None;self.http=None
     def settings(self):
-        return {'selected_model':self.selected,'loading_model':self.loading,'switch_ms':self.switch_ms,
+        return {'default_model':default_model(),'selected_model':self.selected,'loading_model':self.loading,'switch_ms':self.switch_ms,
             'models':[{'id':key,'label':s['label']} for key,s in MODELS.items()],
             'preview_model':'nemotron','final_model':self.selected,'reply_language':'de'}
     def client(self):

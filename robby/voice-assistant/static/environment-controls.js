@@ -39,7 +39,7 @@ export class EnvironmentControls{
   this.status.textContent=this.auto?'Starts listening for “Hey Buddy” when the server and browser permissions are ready.':'Automatic start is off. Use Start talking or re-enable automatic start.';
  }
  configure(){this.client.send('environment:'+JSON.stringify({enabled:this.enabled,voices:this.voices,impressions:this.impressions,events:this.events,prominence_db:this.prominence}));}
- poll(ready){this.ready=ready;if(ready&&this.auto&&!this.attempted)void this.start();}
+ poll(ready,allowAuto=true){this.ready=ready;if(allowAuto&&ready&&this.auto&&!this.attempted)void this.start();}
  showMicrophoneMode(){this.status.textContent='Microphone active. '+(document.getElementById('buddy-mode')?.checked?'Say “Hey Buddy”; wait for the recording indicator, then say “Go Buddy” to send.':document.getElementById('wake-mode')?.checked===false?'Speak normally.':'Say “Hey Robby” to begin.')+' Turn Robby off to stop listening and playback.';}
  async start(){
   if(!this.ready)return;this.attempted=true;this.enable.hidden=true;this.status.textContent='Starting microphone & sound…';

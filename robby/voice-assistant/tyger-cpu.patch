@@ -1,0 +1,60 @@
+diff --git a/app/plugins/ears/tyger/asr.py b/app/plugins/ears/tyger/asr.py
+index 321ec8d..1e61c31 100644
+--- a/app/plugins/ears/tyger/asr.py
++++ b/app/plugins/ears/tyger/asr.py
+@@ -30,7 +30,7 @@ class NemotronAsr:
+         # work per tick. Thread-local, so the ASR thread's full-depth encodes of the same module are untouched.
+         self._tls = threading.local()
+         self.enc.layers[L15 - 1].register_forward_hook(self._l15_hook)
+-        self.stream = torch.cuda.Stream()      # transcription runs here, beside the hop clock's stream
++        self.stream = None      # transcription runs here, beside the hop clock's stream
+         self._gen_lock = threading.Lock()      # the decoder's static graph buffers: one transcription at a time
+         self.rnnt = GraphedRNNT(self.model, max_batch=max_batch, max_frames=int(TURN_MAX_S / FRAME_S) + 8)
+         if cuda_graph:
+@@ -94,7 +94,7 @@ class NemotronAsr:
+         graph (rnnt.py): same text as nemotron's generate(), ~4x faster and without its per-step Python."""
+         if not wavs:
+             return []
+-        with self._gen_lock, torch.cuda.stream(self.stream):
++        with self._gen_lock:
+             feats, am = self.features(wavs)
+             seqs = self.rnnt(feats, am)
+             return [self.proc.decode(q, skip_special_tokens=True).strip() for q in seqs]
+diff --git a/app/plugins/ears/tyger/engine.py b/app/plugins/ears/tyger/engine.py
+index 2350af3..a9f3be2 100644
+--- a/app/plugins/ears/tyger/engine.py
++++ b/app/plugins/ears/tyger/engine.py
+@@ -109,7 +109,7 @@ class EarsEngine:
+             res[sess] = ([words] if words else [], [])
+         t0 = time.perf_counter()
+         hs = self.asr.encode([w for sess, *_ in items for w in (sess.win_u, sess.win_a)])
+-        torch.cuda.current_stream().synchronize(); t1 = time.perf_counter()
++        t1 = time.perf_counter()
+         plan = []                                              # (sess, mode, hu, ha, act, n)
+         for k, (sess, uh, ah, mode) in enumerate(items):
+             hu, ha = hs[2 * k], hs[2 * k + 1]
+diff --git a/app/plugins/ears/tyger/plugin.py b/app/plugins/ears/tyger/plugin.py
+index fd0d8d5..03b2c9b 100644
+--- a/app/plugins/ears/tyger/plugin.py
++++ b/app/plugins/ears/tyger/plugin.py
+@@ -52,6 +52,6 @@ class Tyger(EarsPlugin):
+         self.slots = int(ctx.cfg["server"].get("max_sessions", 4))
+         log.info("loading EARS (tyger: %s) for %d sessions, ep_thr=%s ep_deb=%s", o.model, self.slots,
+                  self.defaults["ep_thr"], self.defaults["ep_deb"])
+-        engine = EarsEngine(fetch(o.model, o.revision), slots=self.slots)
++        engine = EarsEngine(fetch(o.model, o.revision), slots=self.slots, device="cpu", cuda_graph=False)
+         self.service = EarsService(engine, gather_s=o.gather_ms / 1e3, expect_s=o.expect_ms / 1e3,
+                                    stats_every_s=o.stats_s)
+diff --git a/app/plugins/ears/tyger/rnnt.py b/app/plugins/ears/tyger/rnnt.py
+index 1f84704..53b40e3 100644
+--- a/app/plugins/ears/tyger/rnnt.py
++++ b/app/plugins/ears/tyger/rnnt.py
+@@ -119,6 +119,8 @@ class GraphedRNNT:
+     @torch.no_grad()
+     def __call__(self, input_features, attention_mask=None):
+         """-> list of 1-D token tensors (start token first; may end in pad), one per input row."""
++        if self.graph is None:
++            return list(greedy_rnnt(self.asr, input_features, attention_mask))
+         cfg = self.asr.config; n = input_features.shape[0]
+         eo = self.asr.get_audio_features(input_features=input_features, attention_mask=attention_mask,
+                                          output_attention_mask=True,

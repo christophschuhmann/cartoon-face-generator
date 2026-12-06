@@ -1,6 +1,7 @@
 // TYGER wire and capture worklet adapted from nineninesix-ai/tyger-s2s (Apache-2.0).
 // One AudioContext owns capture AND playback; tags represent DAC playback, not arrival.
 import {PlaybackClock} from './clock.js';
+import {WakeEcho} from './wake-echo.js?v=2';
 export function playbackStart(context,next,firstReply,reserve=.45){
  const deviceLead=Math.max(128/context.sampleRate,(context.baseLatency||0)*1.25);
  // A short first codec block can run out before the next TTS chunk arrives.
@@ -12,16 +13,17 @@ export function initialReserve(seconds,adaptive=.18,quick=false){
  // inter-sentence generation gap must not permanently delay every new reply.
  return seconds>=.8 ? .18 : Math.max(quick?.22:.3,Math.min(.35,adaptive));
 }
-const WORKLET=`
+export const WORKLET=`
 class Mic16k extends AudioWorkletProcessor {
- constructor(){super();this.step=sampleRate/16000;this.pos=-1;this.prev=0;this.out=new Float32Array(320);this.n=0;this.t0=0;}
- process(inputs){const x=inputs[0]?.[0];if(!x?.length)return true;const f0=currentFrame;
+ constructor(){super();this.step=sampleRate/16000;this.pos=-1;this.prev=0;this.prevRef=0;this.ref=new Float32Array(320);this.out=new Float32Array(320);this.n=0;this.t0=0;}
+ process(inputs){const x=inputs[0]?.[0];if(!x?.length)return true;const ref=inputs[1]?.[0],f0=currentFrame;
  if(this.pos<f0-1)this.pos=f0;
  for(;;){const p=Math.floor(this.pos),i=p-f0;if(i+1>=x.length)break;
  const a=i<0?this.prev:x[i],f=this.pos-p;if(!this.n)this.t0=this.pos/sampleRate;
+ if(inputs.length>1){const r=i<0?this.prevRef:(ref?.[i]||0);this.ref[this.n]=r+((ref?.[i+1]||0)-r)*f;}
  this.out[this.n++]=a+(x[i+1]-a)*f;
- if(this.n===320){this.port.postMessage({t:this.t0,x:this.out.slice()});this.n=0;}this.pos+=this.step;}
- this.prev=x[x.length-1];return true;}}
+ if(this.n===320){this.port.postMessage({t:this.t0,x:this.out.slice(),ref:inputs.length>1?this.ref.slice():null});this.n=0;}this.pos+=this.step;}
+ this.prev=x[x.length-1];this.prevRef=ref?.[x.length-1]||0;return true;}}
 registerProcessor('robo-mic',Mic16k);`;
 
 export class RoboClient {
@@ -33,6 +35,7 @@ export class RoboClient {
  }
  async _start(withMic,connectionEpoch){
   try{
+  this.on.beforeStart?.();
   if(!this.ctx){this.ctx=new AudioContext({latencyHint:'interactive'});this.clock=new PlaybackClock(this.ctx);
    this.output=this.ctx.createGain();this.analyser=this.ctx.createAnalyser();this.analyser.fftSize=256;
    this.output.connect(this.analyser);this.analyser.connect(this.ctx.destination);}
@@ -45,7 +48,7 @@ export class RoboClient {
   if(connectionEpoch!==this.connectionEpoch)throw new Error('Conversation start cancelled.');
   if(withMic&&!this.stream){let timer;try{await Promise.race([this.microphone(connectionEpoch),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Please allow microphone access, then enable Robby.')),20000);})]);}finally{clearTimeout(timer);}}
   if(this.ws?.readyState===1)return;
-  await new Promise((resolve,reject)=>{const u=new URL('/ws',location.href);u.protocol=location.protocol==='https:'?'wss:':'ws:';
+  await new Promise((resolve,reject)=>{const u=new URL(this.on.socketPath?.() || '/ws',location.href);u.protocol=location.protocol==='https:'?'wss:':'ws:';
    // These counters describe THIS connection, like input_status on the server.
    this.sentMicSamples=0;this.captureClock=null;this.quickReplyId=null;this.metrics={mic_blocks:0,tagged_blocks:0,chunks:0,reply_chunks:0};
    const ws=this.ws=new WebSocket(u);ws.binaryType='arraybuffer';
@@ -66,12 +69,14 @@ export class RoboClient {
   const url=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));
   try{await this.ctx.audioWorklet.addModule(url);}finally{URL.revokeObjectURL(url);}
   if(connectionEpoch!==this.connectionEpoch){stream.getTracks().forEach(t=>t.stop());throw new Error('Microphone start cancelled.');}
-  this.micSource=this.ctx.createMediaStreamSource(this.stream);this.worklet=new AudioWorkletNode(this.ctx,'robo-mic');
+  this.micSource=this.ctx.createMediaStreamSource(this.stream);const wakeReference=this.on.wakeEcho?.();
+  this.worklet=new AudioWorkletNode(this.ctx,'robo-mic',{numberOfInputs:wakeReference?2:1});
+  if(wakeReference){this.wakeEcho=new WakeEcho();this.output.connect(this.worklet,0,1);}
   const silent=this.ctx.createGain();silent.gain.value=0;this.micSource.connect(this.worklet);this.worklet.connect(silent);silent.connect(this.ctx.destination);
   this.captureStarted=performance.now();this.lastCapture=0;this.captureBlocks=0;
   this.stream.getAudioTracks()[0].onended=()=>{if(connectionEpoch===this.connectionEpoch){this.on.input?.({state:'ended'});this.stop();}};
   this.worklet.port.onmessage=e=>{if(connectionEpoch!==this.connectionEpoch)return;
-   const x=e.data.x;this.captureBlocks++;this.lastCapture=performance.now();
+   const x=e.data.ref?this.wakeEcho.clean(e.data.x,e.data.ref):e.data.x;this.captureBlocks++;this.lastCapture=performance.now();
    if(!this.lastInputNotice||this.lastCapture-this.lastInputNotice>250){
     this.lastInputNotice=this.lastCapture;let square=0;for(const v of x)square+=v*v;
     this.on.input?.({state:this.ctx.state,rms:Math.sqrt(square/x.length),captured:this.captureBlocks,sent:this.metrics.mic_blocks});
@@ -113,7 +118,7 @@ export class RoboClient {
   // The short optional reaction has 160-ms TTS chunks. Keep adaptive recovery
   // after an underrun. A 220-ms reserve covers admission of the second TTS
   // prefix while keeping warm first playback below the old 300-ms floor.
-  const reserve=initialReserve(b.duration,this.startupReserve,id===this.quickReplyId);
+  const reserve=this.on.playbackReserve ?? initialReserve(b.duration,this.startupReserve,id===this.quickReplyId);
   if(firstReply){this.metrics.startup_buffer_ms=reserve*1000;this.startupReserve=.18+(this.startupReserve-.18)*.5;}
   const start=playbackStart(this.ctx,this.next,firstReply,reserve),end=start+b.duration;
   const first=this.queued[id]||0;this.queued[id]=first+pcm.length;

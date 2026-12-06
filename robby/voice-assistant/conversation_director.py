@@ -133,6 +133,10 @@ class CompactDirector:
         event=(avatar_context or {}).get('event')
         knowledge_enabled=not event and (relevant(text,history) or bool((avatar_context or {}).get('tool_routing_requested')))
         messages=[{'role':'system','content':POLICY+'\n'+DIRECTOR_NOTE+'\n'+RECIPE}]
+        if transport and transport.get('selection',{}).get('model')=='inkling':
+            from mobile_character import CHARACTER
+            from companion import instructions
+            messages[0]['content']+='\n'+CHARACTER+'\n'+instructions((avatar_context or {}).get('companion',{}))
         from speech_language import reply_language
         spoken_language=reply_language(text,history)
         messages[0]['content']+='\nReply in '+spoken_language+'. German is the default unless the user explicitly requests another language. Acting directions remain English.'
@@ -219,7 +223,7 @@ class CompactDirector:
                 import asyncio
                 request=request_body(transport,body);retries=0
                 for attempt in range(3):
-                    response,extra=await provider_post(client,transport['url'],json=request,headers=transport['headers'],timeout=25.)
+                    response,extra=await provider_post(client,transport['url'],json=request,headers=transport['headers'],timeout=150. if transport.get('local_device')=='CPU' else 25.)
                     retries+=extra
                     if not transport.get('remote') or response.status_code!=429 or attempt==2:
                         check_response(response);return response,retries

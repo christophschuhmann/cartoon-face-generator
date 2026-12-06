@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robby · Live-Gespräch</title>
+<link rel="stylesheet" href="/static/gemini-live.css?v=inkling-barge-1"><link rel="stylesheet" href="/static/companion.css"></head>
+<body><header><strong>◉ robby</strong><nav><a href="/camera-captions/">Kameralabor</a><a href="#memory-settings" id="memory-link">Gedächtnis</a></nav></header>
+<main><h1>Sprich mit Robby.</h1><p class="intro">Wähle, wie du mit Robby sprechen möchtest.</p>
+<div class="engine"><label for="live-model">Sprachmodell</label><select id="live-model" autocomplete="off" disabled><option value="inkling" selected>Inkling 2 Mini · Humaneness Voice</option><option value="gemini">Gemini 4 Live</option></select><small id="engine-detail"></small></div>
+<div class="layout">
+<section class="stage" aria-label="Robby und Mikrofon">
+<div id="avatar" aria-label="Animierter Roboter"></div>
+<div class="console"><div class="statusline"><span class="lamp" id="lamp"></span><strong id="status" role="status">Mikrofon aus</strong></div>
+<label class="switch"><input type="checkbox" id="buddy-mode"> „Hey Buddy“ verwenden</label>
+<p id="guide"></p>
+<div class="buttons"><button id="call" disabled>Gespräch starten</button><button id="interrupt" class="secondary" disabled>Antwort stoppen</button><button type="button" class="secondary" id="speech-retry" hidden>Sprachausgabe erneut versuchen</button></div></div>
+</section>
+<section class="chat"><h2>Gespräch</h2><p id="empty">Probiere „Mach einen Salto“ oder „Was gibt es heute in den Nachrichten?“.</p>
+<ol id="turns" aria-label="Gesprächsverlauf"></ol>
+<form id="typing"><label for="message">Nachricht tippen</label><div><input id="message" maxlength="2000" autocomplete="off"><button type="submit" class="secondary">Senden</button></div></form>
+<p id="activity" role="status"></p></section>
+</div>
+<details class="memory-card"><summary>Adopt Me · Kamera und Personen</summary><div class="memory-body" id="comp-settings"></div></details>
+<details class="memory-card" id="memory-settings">
+<summary><span>Gespräch und Gedächtnis</span><small id="memory-badge"></small></summary>
+<div class="memory-body">
+<section><h3>Aktuelles Gespräch</h3><p>Beginne mit leerem Gesprächsverlauf. Robby behält seine Stimme, Persönlichkeit und gespeicherten Wissenseinträge.</p>
+<button type="button" class="secondary" id="context-reset">Gespräch neu beginnen</button>
+<small id="context-info"></small></section>
+<section><h3>Über Besuche hinweg</h3><label class="switch"><input type="checkbox" id="memory-enabled"> Wissen für diesen Browser merken</label>
+<p>Robby speichert Text auf diesem Server. Bei Gemini können frühere Nachrichten und passende Wissenseinträge an Google gehen. Bei Inkling gehen das Transkript und passende Textinformationen über OpenRouter an den Modellanbieter. Die Spracherkennung und die Humaneness-Stimme laufen auf Robbys Server. Ein Wechsel beginnt ein frisches Gespräch.</p>
+<small id="memory-counts"></small><small id="memory-used"></small></section>
+<details id="memory-library"><summary>Gespeichertes Wissen ansehen und verwalten</summary>
+<label for="memory-query">Einträge durchsuchen</label><div class="memory-search"><input type="search" id="memory-query" maxlength="500" placeholder="Name, Thema oder Interesse"><button type="button" class="secondary" id="memory-search">Suchen</button><button type="button" class="secondary" id="memory-browse">Alle anzeigen</button></div><div id="memory-entries"></div>
+<button type="button" class="danger" id="memory-reset">Gesamtes Gedächtnis löschen …</button></details>
+<details><summary>Umfang der Erinnerung einstellen</summary><p>Die Obergrenzen gelten für diesen Browser. Live lädt beim Start bis zu 1.000 UTF-8-Bytes Verlauf und pro Suche bis zu 1.400 Bytes Wissen. Kleinere Einstellungen haben Vorrang.</p>
+<label>Wissensbudget <output id="kb-out"></output><input type="range" id="kb" min="0" max="30000" step="500"></label>
+<label>Verlaufsbudget <output id="hb-out"></output><input type="range" id="hb" min="0" max="5000" step="250"></label>
+<label>Verwandte Begriffe <select id="hops"><option value="0">Nur direkte Treffer</option><option value="1">Eine Verbindung</option><option value="2">Zwei Verbindungen</option></select></label>
+<small>Budgetänderungen gelten ab dem nächsten Gespräch.</small></details>
+<p id="memory-status" role="status"></p></div></details>
+<section class="extras" aria-labelledby="extras-title">
+<h2 id="extras-title">Labore und Einstellungen</h2>
+<div class="lab-links">
+<a href="/camera-captions/"><strong>Visual Grounding</strong><span>Kamerabild aufnehmen und Objekte, Entfernungen, Blick- und Zeigerichtung ansehen.</span></a>
+<button id="lfm-open" type="button"><strong>Audio- &amp; Videolabor</strong><span>Kurze Aufnahmen mit mehreren Modellen vergleichen und einzelne Tonspuren untersuchen.</span></button>
+<a href="/static/downloads/Robby.apk" download><strong>Robby für Android</strong><span>Die App mit einer großen Sprechtaste und Live-Gespräch installieren.</span></a>
+<a href="/desk-robot/mobile/"><strong>Mobile Ansicht</strong><span>Robby im Browser öffnen und auf dem iPhone zum Home-Bildschirm hinzufügen.</span></a>
+<a href="/audio-decision/"><strong>AudioSet-Labor</strong><span>Geräusche im Zeitverlauf erkennen und den Einfluss des Szenenkontexts vergleichen.</span></a>
+<a href="/expressions/"><strong>Mimik und Kunststücke</strong><span>Gesichtsausdrücke, Gesten und die passenden Sprachbefehle ausprobieren.</span></a>
+</div>
+<details class="classic-options" id="classic-options"><summary>OpenRouter und klassische Sprachmodelle</summary>
+<p>Hier wählst du das Modell für die klassische Gesprächspipeline mit separater Spracherkennung und Sprachausgabe. Beim Wechsel endet das aktuelle Live-Gespräch.</p>
+<div class="classic-fields"><label>Sprachmodell<select id="classic-model" disabled></select></label><label>Anbieter<select id="classic-provider" disabled></select></label><button id="open-classic" disabled>Mit diesem Modell öffnen</button></div>
+<p id="classic-notice" role="status"></p></details>
+<details class="classic-options" id="classic-settings"><summary>Weitere Gesprächs- und Kameraoptionen</summary>
+<p>Diese Einstellungen gehören zur klassischen Sprachpipeline. Du kannst sie hier durchsehen. Wenn du eine klassische Sprachverbindung startest, endet dein Live-Gespräch.</p>
+<label for="settings-category">Bereich</label>
+<select id="settings-category"><option value="model-settings">Spracherkennung und schnelle Antworten</option><option value="tts-model-controls">Stimme und Sprachsynthese</option><option value="conversation-options">Sprechpausen und Unterbrechen</option><option value="recognition-settings">Sprechererkennung und Stimmfilter</option><option value=".people-panel">Personen und Referenzbilder</option><option value="social-profiles">Gespeicherte Sprecherprofile</option><option value="environment-settings">Umgebung und proaktives Zuhören</option><option value="avatar-action-controls">Gesten, Grimassen und Persönlichkeit</option><option value="verification-controls">Prüfung der Sprachausgabe</option><option value="camera-settings">Kamera und Blickkontakt</option><option value=".gaze-controls">Blickkontakt kalibrieren</option><option value="advanced-settings">Animation und Diagnose</option></select>
+<div id="settings-host"></div><a href="/speaker-training/">Sprechertraining öffnen</a></details>
+<section id="classic-workspace" hidden><div class="workspace-title"><h3>Klassisches Gespräch</h3><button class="secondary" id="classic-close">Zur Live-Stimme wechseln</button></div><div id="classic-host"></div></section>
+</section></main><script type="module" src="/static/gemini-live.js?v=companion-1"></script><script type="module" src="/static/live-labs.js?v=inline-2"></script><script type="module" src="/static/room-scan-draft.js"></script></body></html>

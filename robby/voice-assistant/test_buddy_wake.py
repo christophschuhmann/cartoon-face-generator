@@ -18,6 +18,13 @@ class BuddyTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(row[5]['buddy_control']);self.assertEqual(b.state,'waiting')
         s.asr.transcribe.assert_awaited_once()
 
+    async def test_redux_terminal_go_mardi_after_browser_wake(self):
+        for command in ('Go Mardi.', 'Komadi.', 'Do Madi.'):
+            b,_,s=self.make('Wie viele Beine hat eine Katze? '+command)
+            b.browser_mode=True
+            await b.submit(np.ones(32000,np.float32))
+            self.assertEqual(s.queue.get_nowait()[0],'Wie viele Beine hat eine Katze')
+
     async def test_go_bunny_is_not_submitted(self):
         b,c,s=self.make('Erzähl mir eine Geschichte. Go bunny.');b.state='processing';b.capture=[np.ones(32000)]
         await b.submit(np.ones(32000,np.float32))
@@ -33,6 +40,31 @@ class BuddyTests(unittest.IsolatedAsyncioTestCase):
         await b.submit(np.ones(4*16000,np.float32))
         self.assertEqual(s.queue.get_nowait()[0],'Bitte drehen')
         self.assertEqual(len(s.asr.transcribe.call_args_list[1].args[1]),38400)
+
+    async def test_uncertain_redux_uses_timed_english_command_check(self):
+        b,_,ss=self.make('')
+        b.browser_mode=True
+        ss.effective_final_model=lambda:'parakeet_redux'
+        ss.asr.transcribe.side_effect=[
+            {'text':'Wie geht es? Komani', 'timestamps':[{'word':'Wie','start':0.2},{'word':'geht','start':0.5},
+                                                       {'word':'es?','start':0.9},{'word':'Komani','start':2.9}]},
+            {'text':'Komani', 'timestamps':[{'word':'Komani','start':1.3}]}]
+        with patch.dict('os.environ',{'ROBO_COMMAND_WHISPER_DIR':'test'}),patch('command_verifier.command_words',
+                return_value=[{'word':'Go,','start':1.2,'end':1.4},{'word':'buddy.','start':1.5,'end':1.9}]) as check:
+            await b.submit(np.ones(64000,np.float32))
+        self.assertEqual(ss.queue.get_nowait()[0],'Wie geht es')
+        self.assertEqual(len(check.call_args.args[0]),38400)
+
+    async def test_go_after_takeover_uses_quiet_gap_and_absolute_word_times(self):
+        from buddy_wake import confirm_go_tail
+        asr=SimpleNamespace(transcribe=AsyncMock(return_value={'timestamps':[{'word':'Joe','start':1.}]}))
+        full={'timestamps':[{'word':'Sieben','start':3.5},{'word':'plus','start':3.8},
+                            {'word':'zwei','start':4.1},{'word':'Joe','start':5.0}]}
+        audio=np.zeros(6*16000,np.float32)
+        with patch.dict('os.environ',{'ROBO_COMMAND_WHISPER_DIR':'test'}),patch('command_verifier.command_words',
+                side_effect=[[{'word':'Joe','start':1.}], [{'word':'Go','start':0.},{'word':'Buddy','start':.5}]]) as check:
+            self.assertEqual(await confirm_go_tail(asr,'parakeet_redux',audio,full),'Sieben plus zwei')
+            self.assertEqual(len(check.call_args.args[0]),28800)
 
     async def test_browser_rejects_unconfirmed_tail_and_keeps_audio(self):
         b,c,s=self.make('');b.browser_mode=True;b.capture=[np.ones(64000,np.float32)]

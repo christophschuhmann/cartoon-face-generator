@@ -47,7 +47,7 @@ async def pipeline(client,text,identity,history,voice='emolia_c1699',avatar_cont
     immediate=bool(requested)
     action_id=uuid.uuid4().hex if immediate else None
     if requested:context['requested_actions']=requested
-    if context.get('event'):
+    if context.get('event') and tts_model!='piper_cpu':
         state=await client.get('/api/state',timeout=3.)
         if state.json().get('busy'):
             yield 'done',{'silent':True,'reason':'optional event skipped while TTS is busy'};return
@@ -60,7 +60,7 @@ async def pipeline(client,text,identity,history,voice='emolia_c1699',avatar_cont
     from quick_reaction import eligible,generate,duplicate_acknowledgment
     from social_profiles import identity_answer
     reaction_enabled=bool(not identity_answer(text,identity) and quick_replies and tts and eligible(text,history,context,preset,reply_words,
-        remote=(llm_selection or {}).get('model')=='qwen'))
+        remote=(llm_selection or {}).get('model') in ('qwen','inkling')))
     metrics['quick_reply_status']='preparing_contextual_reaction' if reaction_enabled else 'disabled_or_ineligible'
     from speech_language import reply_language
     reaction_task=asyncio.create_task(generate(client,text,identity,history,reply_language(text,history),memory=context.get('knowledge_memory'),environment=context.get('environment'))) if reaction_enabled else None
@@ -241,6 +241,9 @@ async def pipeline(client,text,identity,history,voice='emolia_c1699',avatar_cont
                 'temperature':.8,'guidance':2.,'voice_mode':'profile','voice_profile':voice,
                 'voice_conversion':False,'speaker_steering':False,'dynamic_reference':False,
                 **verify,'seed':int(os.environ.get('ROBO_BOLT_SEED','777'))+index+seed_offset}
+            if context.get('companion',{}).get('adopt'):
+                from companion import BABY_VOICE
+                body['message']=body['message'].replace('GENERAL: ','GENERAL: '+BABY_VOICE+' ',1)
             body.update(search_options(verification_settings,tts_model,role=='answer' and not context.get('event')))
             metrics['tts_generation_mode']=body['generation']
             if role=='reaction':
@@ -259,7 +262,13 @@ async def pipeline(client,text,identity,history,voice='emolia_c1699',avatar_cont
                 metrics.setdefault('tts_admissions',[]).append({'sentence':index,**row})
                 if index==0:metrics.setdefault('tts_first_admission_ms',row['admission_ms'])
             async def wait_notice(text,stage):pass
-            async for event in retained_speech_events(client,body,wait_notice,timeout=.25 if context.get('event') else 45.,attempts=1 if context.get('event') else 3,telemetry=note_admission):
+            if tts_model=='piper_cpu':
+                from cpu_voice import speech_events
+                metrics['tts_generation_mode']='cpu_sentence'
+                stream=speech_events(sentence.text,spec['language'])
+            else:
+                stream=retained_speech_events(client,body,wait_notice,timeout=.25 if context.get('event') else 45.,attempts=1 if context.get('event') else 3,telemetry=note_admission)
+            async for event in stream:
                 kind=event.get('event')
                 if kind=='speech_unavailable':
                     text_only=True

@@ -11,7 +11,7 @@ import copy,fcntl,hashlib,json,math,os,re,secrets,threading,time,unicodedata
 
 DEFAULTS={'enabled':False,'knowledge_budget':10000,'history_budget':5000,'hops':1}
 STOP=set('der die das und ist ich du wir sie er ein eine auf in mit von zu den dem des für nicht auch als aber oder wenn dass hat habe haben bin sind war wird kann was wie noch nur nach bei the and for that this with you are was have has can will my mein meine'.split())
-TYPES={'person','object','group','concept','place','preference','event'}
+TYPES={'person','object','group','concept','place','preference','event','routine'}
 _LOCKS={};_GUARD=threading.Lock()
 
 def normalize(s):return ' '.join(re.findall(r'[^\W_]+',unicodedata.normalize('NFKC',str(s)).casefold(),re.UNICODE))
@@ -44,7 +44,7 @@ def settings(value):
     if 'enabled'in value:
         if not isinstance(value['enabled'],bool):raise ValueError('enabled must be boolean')
         out['enabled']=value['enabled']
-    for key,maximum in [('knowledge_budget',10000),('history_budget',5000),('hops',2)]:
+    for key,maximum in [('knowledge_budget',30000),('history_budget',5000),('hops',2)]:
         if key in value:
             v=value[key]
             if isinstance(v,bool) or not isinstance(v,int) or not 0<=v<=maximum:raise ValueError('Invalid memory budget/depth')
@@ -99,13 +99,16 @@ def validate_updates(value,user_text,existing):
 
 class MemoryStore:
     MAX_ENTRIES=256;MAX_BYTES=12_000_000
-    def __init__(self,capability,root=None):
+    def __init__(self,capability,root=None,*,create=True):
         if not isinstance(capability,str) or not re.fullmatch('[a-f0-9]{64}',capability):raise ValueError('Invalid private memory capability')
         root=Path(root or os.environ.get('ROBO_MEMORY_DIR',str(Path.home()/'.local/share/robby-memory'))).expanduser()
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         if root.is_symlink():raise ValueError('Memory directory must not be a symlink')
         self.path=root/hashlib.sha256(capability.encode()).hexdigest()
-        if not self.path.exists() and len(list(root.iterdir()))>=128:raise ValueError('Memory workspace limit reached')
+        if not create and not self.path.exists():raise FileNotFoundError('No saved memory')
+        limit=int(os.environ.get('ROBO_MEMORY_MAX_WORKSPACES','512'))
+        if not self.path.exists() and sum(1 for path in root.iterdir() if path.is_dir())>=limit:
+            raise ValueError('Memory workspace limit reached')
         self.path.mkdir(mode=0o700,exist_ok=True)
         if self.path.is_symlink():raise ValueError('Invalid memory workspace')
         with _GUARD:self.lock=_LOCKS.setdefault(str(self.path),threading.RLock())
@@ -140,6 +143,28 @@ class MemoryStore:
             state=self._state()
             if state['epoch']!=epoch:return False
             state['history']=bounded_history(history,budget)[0];self._write('state.json',state);return True
+    def append_exchange(self,rows,budget,epoch):
+        with self.transaction():
+            state=self._state()
+            if state['epoch']!=epoch:return None
+            history=state['history']+rows
+            state['history']=bounded_history(history,budget)[0]
+            self._write('state.json',state)
+            return history
+    def compress_prefix(self,epoch,prefix,summary):
+        """Keep newer turns and discard a stale result after reset or another writer."""
+        with self.transaction():
+            state=self._state()
+            if state['epoch']!=epoch or not prefix or state['history'][:len(prefix)]!=prefix:return False
+            state['mobile_summary']=summary
+            state['history']=state['history'][len(prefix):]
+            self._write('state.json',state)
+            return True
+    def clear_history(self):
+        with self.transaction():
+            epoch=self._state()['epoch']+1
+            self._write('state.json',{'epoch':epoch,'history':[]})
+            return epoch
     def update(self,updates,user_text,epoch):
         with self.transaction():
             if self._state()['epoch']!=epoch:return []
@@ -163,7 +188,7 @@ class MemoryStore:
     def delete(self,key):
         if not isinstance(key,str) or not re.fullmatch('[a-f0-9]{24}',key):raise ValueError('Invalid entry ID')
         with self.transaction():
-            state=self._state();state['epoch']+=1;state['history']=[];self._write('state.json',state)
+            state=self._state();state['epoch']+=1;state['history']=[];state.pop('mobile_summary',None);self._write('state.json',state)
             (self.path/(key+'.json')).unlink(missing_ok=True)
             return state['epoch']
     def invalidate(self):

@@ -55,7 +55,7 @@ async def state(request:Request):
         except Exception as exc:return False,{'error':type(exc).__name__}
     llm,asr,tts=await asyncio.gather(check(base+'/health'),check(ASR_BASE+'/api/state'),check(TTS_BASE+'/api/state'))
     from llm_backends import default_selection,catalog,MODELS
-    chosen=default_selection();remote=chosen['model']=='qwen';configured=catalog()['server_key_available']
+    chosen=default_selection();remote=chosen['model'] in ('qwen','inkling');configured=catalog()['server_key_available']
     return {'model':MODELS[chosen['model']]['model'],'repository':None if remote else MODEL_REPO,'revision':None if remote else MODEL_REVISION,
         'engine':'OpenRouter · '+chosen['provider'] if remote else 'llama.cpp CUDA Q4_K_M','templates':len(CATALOGUE),
         'default_llm':chosen,'server_key_available':configured,
@@ -70,7 +70,7 @@ async def templates():return [{k:v for k,v in row.items() if k!='keywords'} for 
 @app.post('/api/bolt/llm')
 async def llm(body:Chat,request:Request):
     from llm_backends import selection
-    try:chosen=selection({'model':body.llm_model,'provider':body.llm_provider or ('local' if body.llm_model=='local' else 'cerebras/fp16')} if body.llm_model else None)
+    try:chosen=selection({'model':body.llm_model,**({'provider':body.llm_provider} if body.llm_provider else {'provider':'cerebras/fp16'} if body.llm_model=='qwen' else {})} if body.llm_model else None)
     except ValueError as exc:raise HTTPException(422,str(exc))
     async def events():
         metrics={}
@@ -86,7 +86,7 @@ async def llm(body:Chat,request:Request):
 async def chat(body:Chat,request:Request):
     if body.chunk_frames not in (2,5,10,20):raise HTTPException(422,'chunk_frames must be 2, 5, 10 or 20')
     from llm_backends import selection
-    try:chosen=selection({'model':body.llm_model,'provider':body.llm_provider or ('local' if body.llm_model=='local' else 'cerebras/fp16')} if body.llm_model else None)
+    try:chosen=selection({'model':body.llm_model,**({'provider':body.llm_provider} if body.llm_provider else {'provider':'cerebras/fp16'} if body.llm_model=='qwen' else {})} if body.llm_model else None)
     except ValueError as exc:raise HTTPException(422,str(exc))
     async def events():
         from bolt_pipeline import pipeline

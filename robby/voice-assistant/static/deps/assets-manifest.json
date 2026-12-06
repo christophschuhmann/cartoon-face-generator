@@ -1,0 +1,86 @@
+[
+  {
+    "file": "mediapipe-vision-0.10.21.js",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.cjs",
+    "sha256": "bf58c9b3f592304422947b51e1f7de360c67d4dfeaa900064352da0c5a7c9115",
+    "bytes": 137890
+  },
+  {
+    "file": "vision_bundle_cjs.js.map",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.cjs.map",
+    "sha256": "9d2b6acc99567ced48cd5af4e02fecfe72236fd83b3250f5fd05266c401315c9",
+    "bytes": 345021
+  },
+  {
+    "file": "mediapipe-README.txt",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/README.md",
+    "sha256": "7ba4e6e531c8a158020d545025024ab636e0e54bbcdd01dbc37b618506ef3d2e",
+    "bytes": 8937
+  },
+  {
+    "file": "mediapipe-LICENSE.txt",
+    "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "bytes": 11358
+  },
+  {
+    "file": "face_landmarker.task",
+    "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    "bytes": 3758596
+  },
+  {
+    "file": "face-api-0.22.2.js",
+    "source": "https://raw.githubusercontent.com/justadudewhohacks/face-api.js/8609b25a15f417398a4d2b95dc91985cd1e0c0c3/dist/face-api.min.js",
+    "sha256": "5d66ec95338d7fcc365ce15481b8599baf4b6e22c9a624b76d4ca821a669a659",
+    "bytes": 663829
+  },
+  {
+    "file": "face-api-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/justadudewhohacks/face-api.js/8609b25a15f417398a4d2b95dc91985cd1e0c0c3/LICENSE",
+    "sha256": "d5480b4d4e46880107a56db666697ec3e90def81a8fc829e530b1c291e3172a5",
+    "bytes": 1072
+  },
+  {
+    "file": "wasm/vision_wasm_internal.js",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_internal.js",
+    "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+    "bytes": 204284
+  },
+  {
+    "file": "wasm/vision_wasm_internal.wasm",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_internal.wasm",
+    "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+    "bytes": 9574032
+  },
+  {
+    "file": "wasm/vision_wasm_nosimd_internal.js",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_nosimd_internal.js",
+    "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+    "bytes": 204137
+  },
+  {
+    "file": "wasm/vision_wasm_nosimd_internal.wasm",
+    "source": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_nosimd_internal.wasm",
+    "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
+    "bytes": 9448638
+  },
+  {
+    "file": "face-api/face_recognition_model-weights_manifest.json",
+    "source": "https://raw.githubusercontent.com/justadudewhohacks/face-api.js/8609b25a15f417398a4d2b95dc91985cd1e0c0c3/weights/face_recognition_model-weights_manifest.json",
+    "sha256": "6619f4126f845c1f7857f39cbd79565f375734f46e0dd25d9602f8dc21cda9f5",
+    "bytes": 18303
+  },
+  {
+    "file": "face-api/face_recognition_model-shard1",
+    "source": "https://raw.githubusercontent.com/justadudewhohacks/face-api.js/8609b25a15f417398a4d2b95dc91985cd1e0c0c3/weights/face_recognition_model-shard1",
+    "sha256": "412566a2b8d814d84c60b8055ec5d3b3b2328ef7cd7853384e03ec3db7b053d8",
+    "bytes": 4194304
+  },
+  {
+    "file": "face-api/face_recognition_model-shard2",
+    "source": "https://raw.githubusercontent.com/justadudewhohacks/face-api.js/8609b25a15f417398a4d2b95dc91985cd1e0c0c3/weights/face_recognition_model-shard2",
+    "sha256": "69350fdecd845c532e44dd8f7d0521c773505ef46b87cc34f46640a0cc334ecc",
+    "bytes": 2249728
+  }
+]

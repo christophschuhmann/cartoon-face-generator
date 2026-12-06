@@ -1,7 +1,7 @@
 import {attachSystemGuide} from './system-guide.js';
 import {VerificationControls} from './verification-controls.js?v=ordered-natural-end';
-import {RoboClient} from './client.js?v=buddy-admit-1';
-import {BrowserBuddy} from './buddy-browser.js?v=stunt-stop-confirmation';
+import {RoboClient} from './client.js?v=classic-embed-1';
+import {BrowserBuddy} from './buddy-browser.js?v=active-command-hop-3';
 import {createRobbyRig,controlsFromFace} from './rig.js';
 import {profiles,pose,mix,ActingTimeline} from './emotions.js';
 import {GazeTracker} from './gaze.js';
@@ -10,12 +10,12 @@ import {organisePlayground} from './playground-layout.js?v=buddy-transcript-1';
 import {AvatarActions} from './avatar-actions.js?v=stunt-reduced-preview-1';
 import {attachActionControls,showRequestedTrick} from './avatar-action-controls.js?v=visible-tricks-2';
 import {attachPetting} from './avatar-petting.js';
-import {ASRControls} from './asr-controls.js';
+import {ASRControls} from './asr-controls.js?v=host-default-1';
 import {InputIsolationControls} from './input-isolation-controls.js?v=buddy-admit-1';
-import {LLMControls} from './llm-controls.js';
+import {LLMControls} from './llm-controls.js?v=inkling-1';
 import {LiveOverview} from './live-overview.js';
 import {MemoryControls} from './memory-controls.js';
-import {EnvironmentControls} from './environment-controls.js?v=buddy-admit-1';
+import {EnvironmentControls} from './environment-controls.js?v=embedded-auto-1';
 import {SocialProfiles} from './social-profiles.js';
 const $=id=>document.getElementById(id);
 let socialProfiles=null;
@@ -26,6 +26,7 @@ let asrControls=null;let verificationControls=null;
 let inputIsolationControls=null;
 let llmControls=null;
 let memoryControls=null;
+const embedded=window.parent!==window && !!document.body.dataset.embed;
 let environmentControls=null;
 let buddyBrowser=null;
 const overview=new LiveOverview();
@@ -112,6 +113,7 @@ function showInteraction(m){
   d?.action==='interrupt_user'?`Rule triggered · decision ${d.decision_ms} ms. Microphone remains active.`:'Agreed rules armed · listening continuously.';
 }
 const client=window.robo=new RoboClient({
+ beforeStart:()=>{if(embedded)window.parent.dispatchEvent(new Event('robby-classic-start'));},
  localMic(x){return buddyBrowser?.audio(x)||false;},
  connection(on){const wasConnected=connected;connected=on;if(!on&&$('retry-speech'))$('retry-speech').hidden=true;if(on)verificationControls?.send();if(!on){llmControls?.disconnected();if($('conversation-focus-status'))$('conversation-focus-status').textContent='Waiting for the first conversation partner.';
   // A failed microphone autostart can arrive while a local preview is playing.
@@ -304,7 +306,7 @@ const studyLink=document.createElement('a');studyLink.href='/speaker-study/';stu
 const implementationLink=document.createElement('a');implementationLink.href='/static/report.html';implementationLink.target='_blank';implementationLink.rel='noopener';implementationLink.textContent='Implementation, tests and limitations ↗';studyLink.after(document.createElement('br'),implementationLink);
 const latencyReport=document.createElement('a');latencyReport.href='/static/robby-local-speed-report.html';latencyReport.target='_blank';latencyReport.rel='noopener';latencyReport.textContent='Local LLM, TTS precision and latency measurements ↗';implementationLink.after(document.createElement('br'),latencyReport);
 const identityHelp=document.createElement('p');identityHelp.textContent='Default: streaming diarization, fast 320-ms speaker cues and a longer 3.04-s identity context. This longer context uses speech already heard; it does not extend the one-second pause. Transcript and speaker checks are prepared during that pause and discarded if you continue speaking. Names and voice memory are session-only; uncertain overlaps can require repetition. The 2-s option remains available for comparison.';studyLink.after(identityHelp);
-async function poll(){try{const s=await fetch('/api/state').then(r=>r.json());ready=s.ready;environmentControls?.poll(ready);gate.disabled=!s.identity_available;$('call').disabled=!ready;const long=s.identity_models?.long,long3=s.identity_models?.long3;identityModel.querySelector('[value="v4-long3"]').disabled=!long3;if(long)identityModel.querySelector('[value="v4-long"]').textContent='V4 320 ms + '+long.label;if(long3)identityModel.querySelector('[value="v4-long3"]').textContent='V4 320 ms + '+long3.label;if(!connected){phase(s.ready?'Ready when you are':s.error||s.phase,s.ready?'ready':'');$('identity-status').textContent='Speaker extension: '+s.identity_model+'. Voiceprints stay in RAM for this conversation only.';}if(s.sentence_stream){setSentenceMode(true);identityHelp.textContent='ASR collects all sentences until your selected speech pause. A small CPU neural detector separates speech from background sounds. Output sentences still stream immediately to TTS. Speech after a submitted turn enters the next request; an LLM request already running cannot be edited in place.';}}catch{phase('Reconnecting…');}}
+async function poll(){try{const s=await fetch('/api/state').then(r=>r.json());ready=s.ready;environmentControls?.poll(ready,!embedded);gate.disabled=!s.identity_available;$('call').disabled=!ready;const long=s.identity_models?.long,long3=s.identity_models?.long3;identityModel.querySelector('[value="v4-long3"]').disabled=!long3;if(long)identityModel.querySelector('[value="v4-long"]').textContent='V4 320 ms + '+long.label;if(long3)identityModel.querySelector('[value="v4-long3"]').textContent='V4 320 ms + '+long3.label;if(!connected){phase(s.ready?'Ready when you are':s.error||s.phase,s.ready?'ready':'');$('identity-status').textContent='Speaker extension: '+s.identity_model+'. Voiceprints stay in RAM for this conversation only.';}if(s.sentence_stream){setSentenceMode(true);identityHelp.textContent='ASR collects all sentences until your selected speech pause. A small CPU neural detector separates speech from background sounds. Output sentences still stream immediately to TTS. Speech after a submitted turn enters the next request; an LLM request already running cannot be edited in place.';}}catch{phase('Reconnecting…');}}
 poll();setInterval(poll,10000);
 
 async function startCamera(){
@@ -397,7 +399,17 @@ organisePlayground();
 $('avatar-perform').disabled=false;
 verificationControls=new VerificationControls(client);
 attachSystemGuide();
-environmentControls=new EnvironmentControls(client);window.robotFace.environmentControls=environmentControls;environmentControls.poll(ready);
+function revealLinkedSettings() {
+ const target = document.getElementById(location.hash.slice(1));
+ if (!target) return;
+ for (let node=target; node; node=node.parentElement) {
+  if (node instanceof HTMLDetailsElement) node.open=true;
+ }
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+revealLinkedSettings();
+window.addEventListener('hashchange', revealLinkedSettings);
+environmentControls=new EnvironmentControls(client);window.robotFace.environmentControls=environmentControls;environmentControls.poll(ready,!embedded);
 const wakePanel=document.createElement('section');wakePanel.className='wake-controls';wakePanel.innerHTML='<label><input type="checkbox" id="wake-mode"> Hey Robby mode · only the addressed speaker</label><p id="wake-mode-status" role="status"></p>';
 document.querySelector('.under-avatar').append(wakePanel);const wakeBox=$('wake-mode');wakeBox.checked=desiredWake;
 const buddyBox=$('buddy-mode');
@@ -425,6 +437,8 @@ $('camera-auto').onchange=()=>{try{localStorage.setItem('robby.cameraAuto',Strin
 $('follow-center').onclick=()=>{if(eyeContact?.state.active)eyeContact.finish();rig.center?.();gaze.resetTracking();$('mirror').checked=true;if($('desk-manual'))$('desk-manual').checked=false;if($('desk-tour'))$('desk-tour').checked=false;$('mirror').onchange();$('follow-status').textContent='Eye contact resumed. Waiting for fresh camera landmarks…';};
 $('quick-calibrate').onclick=()=>{const panel=document.querySelector('.gaze-controls');if(panel){panel.open=true;$('gaze-start').click();}};
 window.robotFace.cameraControls={ensure:startCamera,stop:stopCamera,get active(){return !!cameraStream;}};
-if($('camera-auto').checked)void startCamera();else $('camera').textContent='Enable camera';
+if(!embedded && $('camera-auto').checked)void startCamera();else $('camera').textContent='Enable camera';
 
 socialProfiles=new SocialProfiles(client);
+
+if(embedded){document.body.dataset.settingsReady='1';document.dispatchEvent(new Event('robby-settings-ready'));}

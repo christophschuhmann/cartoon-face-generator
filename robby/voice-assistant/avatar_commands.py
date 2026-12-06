@@ -109,7 +109,7 @@ def explicit_actions(text,variant_index=0,history=()):
         elif re.search(r'\b(?:nick(?:e|en)?|nod)\b',t):steps.append({'kind':'nod','duration_s':2.5})
         elif pose_request and not re.search(r'\b(?:gedicht|geschichte|märchen|lied|song|poem|story|fairy\s+tale|film|buch|book)\b',t):
             found=[(m.start(), 'anger' if slug=='sourness' and re.search(r'\bsauer\w*\b',m.group(),re.I) else slug) for slug,pattern in _EMOTIONS.items() for m in [pattern.search(t)] if m and not (slug=='sourness' and re.search(r'\bsauer\w*\b',m.group(),re.I))]
-            for label,slug in [('happy|fröhlich|glücklich|froh','elation'),('lustig|witzig|amüsiert','amusement'),('böse|boese','anger'),('frech','teasing'),('ernst|seriös|serioes|serious|stern','concentration'),('neutral|entspannt|relaxed','contentment')]:
+            for label,slug in [('happy|fröhlich|glücklich|froh','elation'),('lustig|witzig|amüsiert','amusement'),('bös|boes|böse|boese','anger'),('frech','teasing'),('ernst|seriös|serioes|serious|stern','concentration'),('neutral|entspannt|relaxed','contentment')]:
                 match=re.search(r'\b(?:'+label+r')(?:e|en|es|er|em)?\b',t)
                 if match and not found:found=[(match.start(),slug)]
             if found:steps.append({'kind':'emotion','emotion':min(found)[1],'duration_s':3.})

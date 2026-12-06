@@ -6,6 +6,7 @@ Models and front-end revisions are documented in BUDDY_WAKE.md.
 from pathlib import Path
 from collections import deque
 import asyncio
+import os
 import re
 import time
 import numpy as np
@@ -23,7 +24,7 @@ THRESHOLDS={'hey':.02,'go':.02,'stop':.02}
 # German Parakeet can join both words of the English command into “Gaumadi”.
 _BUDDY_NAME=r'(?:buddy|body|bobby|budi|burdy|murdy|maddie|maddy|madi|maggie|bird\s*ie|hobby|wobby)'
 _BREAK=r'[\s,.:;!?-]*'
-_GO_END=re.compile(r'(?<!\w)(?:(?:go[\s,.:;!?-]+'+_BUDDY_NAME+r'|(?:go|gau)(?:madi|mardi|buddy))'+_BREAK+r')+$',re.I)
+_GO_END=re.compile(r'(?<!\w)(?:(?:go[\s,.:;!?-]+(?:'+_BUDDY_NAME+r'|mardi)|do[\s,.:;!?-]+madi|(?:go|gau)(?:madi|mardi|buddy)|komadi)'+_BREAK+r')+$',re.I)
 _STOP_END=re.compile(r'(?<!\w)stop+p?[\s,.:;!?-]+'+_BUDDY_NAME+_BREAK+r'$',re.I)
 _WAKE_START=re.compile(r'^\s*(?:(?:hey|hi)[\s,.:;!?-]+)?(?:buddy|body|bobby|bird\s*ie|burdy|murdy)\b'+_BREAK+
                        r'|^\s*(?:hey|hi)[\s,.:;!?-]+'+_BUDDY_NAME+r'\b'+_BREAK,re.I)
@@ -36,6 +37,24 @@ async def confirm_go_tail(asr,model,audio,full):
     rows=tail.get('timestamps') or []
     words=' '.join(row['word'] for row in rows)
     match=_GO_END.search(words)
+    if not match and model=='parakeet_redux' and os.environ.get('ROBO_COMMAND_WHISPER_DIR'):
+        # The request is usually in German but the command is always English.
+        # A second independent transcript only sees the final 2.4 seconds.
+        from command_verifier import command_words
+        rows=await asyncio.to_thread(command_words,audio[-tail_size:])
+        words=' '.join(row['word'] for row in rows)
+        match=_GO_END.search(words)
+        if not match and not re.search(r'\b(?:stop|bunny)\b',words,re.I):
+            # A quiet gap before Go lets us remove the previous sentence
+            # from the decoder context. Keep the offset in the original take.
+            short=28800  # 1.8 s, including the browser's post-roll
+            edge=len(audio)-short
+            gap=audio[edge-800:edge+800]
+            if len(gap)==1600 and float(np.sqrt(np.mean(gap**2)))<.003:
+                tail_size=short
+            rows=await asyncio.to_thread(command_words,audio[-tail_size:],multilingual=True)
+            words=' '.join(row['word'] for row in rows)
+            match=_GO_END.search(words)
     if not match or len(words.split())!=len(rows):return None
     first=len(words[:match.start()].split())
     onset=rows[first]['start']

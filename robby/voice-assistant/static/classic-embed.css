@@ -1,0 +1,7 @@
+body[data-embed]{background:#fffef9;min-width:0;margin:0}
+body[data-embed]>header,body[data-embed]>footer{display:none}
+body[data-embed=settings]>:not(#settings-slot){display:none!important}
+#settings-slot{font:16px/1.5 system-ui,sans-serif;color:#193e37;padding:.75rem;max-width:100%;overflow-wrap:anywhere}
+#settings-slot>*,#settings-slot select,#settings-slot input{max-width:100%;box-sizing:border-box}
+#settings-slot>details{margin:0}#settings-slot>details>summary{display:none}
+body[data-embed=conversation] main{padding:.75rem}
