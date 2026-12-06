@@ -29,15 +29,18 @@ _STOP_END=re.compile(r'(?<!\w)stop+p?[\s,.:;!?-]+'+_BUDDY_NAME+_BREAK+r'$',re.I)
 _WAKE_START=re.compile(r'^\s*(?:(?:hey|hi)[\s,.:;!?-]+)?(?:buddy|body|bobby|bird\s*ie|burdy|murdy)\b'+_BREAK+
                        r'|^\s*(?:hey|hi)[\s,.:;!?-]+'+_BUDDY_NAME+r'\b'+_BREAK,re.I)
 
-async def confirm_go_tail(asr,model,audio,full):
+_DE_GO_END=re.compile(r'(?<!\w)(?:los[\s,.:;!?-]+bitte'+_BREAK+r')+$',re.I)
+_DE_WAKE_START=re.compile(r'^\s*(?:(?:hey|hej|hi|hallo)[\s,.:;!?-]+)?(?:robby|robb?ie|robb?i)\b'+_BREAK,re.I)
+
+async def confirm_go_tail(asr,model,audio,full,*,german=False):
     """Verify an independently detected Go and recover just the preceding request."""
     tail_size=38400  # 2.4 s at 16 kHz, including the browser's post-roll
     if model not in ('parakeet_ultra','parakeet_redux') or len(audio)<=tail_size:return None
     tail=await asr.transcribe(model,audio[-tail_size:],word_times=True)
     rows=tail.get('timestamps') or []
     words=' '.join(row['word'] for row in rows)
-    match=_GO_END.search(words)
-    if not match and model=='parakeet_redux' and os.environ.get('ROBO_COMMAND_WHISPER_DIR'):
+    match=(_DE_GO_END if german else _GO_END).search(words)
+    if not german and not match and model=='parakeet_redux' and os.environ.get('ROBO_COMMAND_WHISPER_DIR'):
         # The request is usually in German but the command is always English.
         # A second independent transcript only sees the final 2.4 seconds.
         from command_verifier import command_words
@@ -202,7 +205,7 @@ class BuddySession:
             self.capture=[];self.state='waiting';await self.notice('Wake words running locally in browser')
         elif command=='begin':
             self.capture=[];self.state='recording'
-        elif command in ('go','stop') and self.state=='recording':
+        elif command in ('go','go-de','stop') and self.state=='recording':
             self.state='processing'
             audio=np.concatenate(self.capture) if self.capture else np.zeros(0,np.float32)
             job=asyncio.create_task(self.submit(audio,action=command));self.jobs.add(job);job.add_done_callback(self.jobs.discard)
@@ -213,10 +216,12 @@ class BuddySession:
 
     async def submit(self,audio,action='go'):
         ss=self.c.sentence_stream;epoch=ss.admission_epoch
+        german=action=='go-de'
+        if german:action='go'
         try:
             # Wake scores can cross threshold before the command's final
             # syllable. Include the subsequent audio before verifying it.
-            await asyncio.sleep(.5)
+            if not german:await asyncio.sleep(.5)
             if self.capture:audio=np.concatenate(self.capture)
             if epoch!=ss.admission_epoch or not self.enabled:return
             if len(audio)<3200:raise ValueError('No recorded speech')
@@ -232,24 +237,24 @@ class BuddySession:
             # A transcribed terminal Stop discards this take before any submission.
             if self.browser_mode and action=='go' and _STOP_END.search(text):
                 action='stop'
-            suffix=_GO_END if action=='go' else _STOP_END
+            suffix=(_DE_GO_END if german else _GO_END) if action=='go' else _STOP_END
             confirmed_prefix=None
             if self.browser_mode and action=='go' and model!='nemotron' and not suffix.search(text):
-                confirmed_prefix=await confirm_go_tail(ss.asr,model,audio,full)
+                confirmed_prefix=await confirm_go_tail(ss.asr,model,audio,full,german=german)
             if confirmed_prefix is None and not suffix.search(text):
                 self.state='recording';await self.notice('Command was uncertain; still recording',' '.join(text.split()[-3:]))
                 return
             if action=='stop':
                 self.capture=[];self.state='waiting';ss.admission_epoch+=1
                 await self.notice('Stop Buddy confirmed — recording discarded');return
-            text=_WAKE_START.sub('',suffix.sub('',confirmed_prefix if confirmed_prefix is not None else text)).strip().rstrip(' ,.:;!?-')
+            text=(_DE_WAKE_START if german else _WAKE_START).sub('',suffix.sub('',confirmed_prefix if confirmed_prefix is not None else text)).strip().rstrip(' ,.:;!?-')
             if not text:raise ValueError('No spoken request recognized')
             if epoch!=ss.admission_epoch or not self.enabled:return
-            asr={'model':model,'endpoint_reason':'buddy_go','buddy_control':True,'transcribe_ms':round((time.perf_counter()-tick)*1000,2)}
+            asr={'model':model,'endpoint_reason':'los_bitte' if german else 'buddy_go','buddy_control':True,'transcribe_ms':round((time.perf_counter()-tick)*1000,2)}
             at=self.c.input_samples/16000
             ss.queue.put_nowait((text,audio,at,time.perf_counter(),None,asr,None,ss.admission_epoch,None))
-            await self.c.ws.send_json({'type':'asr_sentence','text':text,'queued':self.c.speaking,'reason':'Go Buddy','asr':asr})
-            self.capture=[];self.state='waiting';await self.notice('Request submitted — waiting for Hey Buddy')
+            await self.c.ws.send_json({'type':'asr_sentence','text':text,'queued':self.c.speaking,'reason':'Los bitte' if german else 'Go Buddy','asr':asr})
+            self.capture=[];self.state='waiting';await self.notice('Request submitted — waiting for Hey Robby' if german else 'Request submitted — waiting for Hey Buddy')
         except asyncio.CancelledError:raise
         except Exception as exc:
             # A transient ASR/service failure must not discard the user's request.

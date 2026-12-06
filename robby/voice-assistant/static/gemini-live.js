@@ -2,7 +2,7 @@ import {attachMemory} from './live-memory.js?v=3';
 import {Companion} from './companion.js';
 import {attachPetting} from './avatar-petting.js';
 import {RoboClient} from './client.js?v=inkling-barge-3';
-import {BrowserBuddy} from './buddy-browser.js?v=inkling-barge-1';
+import {BrowserBuddy} from './buddy-browser.js?v=de-v2-1';
 import {createDeskRobotRig} from './desk-robot3d.js';
 import {AvatarActions} from './avatar-actions.js';
 
@@ -20,7 +20,12 @@ engine.value=validEngine(requestedEngine)?requestedEngine:validEngine(savedEngin
 const inkling=()=>engine.value==='inkling';
 const buddyMode=()=>box.checked;
 const box = $('buddy-mode'), call = $('call'), interrupt = $('interrupt');
-try { box.checked = localStorage.getItem('robby.live.buddy') === 'true'; } catch {}
+const language=$('wake-language');
+try {
+  box.checked=localStorage.getItem('robby.live.wakeEnabled.v2')!=='false';
+  language.value=localStorage.getItem('robby.live.wakeLanguage')==='en'?'en':'de';
+} catch {}
+const germanWake=()=>language.value==='de';
 let ready = false, starting = false, lastError = '', line = {}, wakeText = '', wakeState = 'waiting';
 let resetting = false, classicReply = null, activeReply = null;
 let spoken = false, lastFrame = 0, wake, seriousTurn = false;
@@ -46,9 +51,12 @@ function update() {
   if (spoken && ready && state !== 'recording') {state='speaking';text='Robby spricht';}
   $('status').textContent=text; $('lamp').dataset.state=state;
   call.disabled=starting||resetting; box.disabled=call.disabled; engine.disabled=call.disabled;
+  language.disabled=call.disabled;$('wake-language-label').hidden=!buddyMode();
+  $('wake-discard').hidden=!(hasMic&&buddyMode()&&wakeState==='recording');
   call.textContent=hasMic?'Gespräch beenden':active?'Mikrofon einschalten':'Gespräch starten';
   interrupt.disabled=!(spoken || inkling() && activeReply!==null);
   $('guide').textContent=buddyMode()?
+    germanWake()?'„Gespräch starten“ antippen und das Mikrofon erlauben. Sobald „Warte auf Hey Robby“ erscheint, sag „Hey Robby“. Bei rotem Licht sprich deine Frage. „Los bitte“ sendet die Aufnahme. Bis dahin bleibt sie auf deinem Gerät.':
     '„Hey Buddy“ sagen und auf das rote Licht warten. Dann sprechen. „Go Buddy“ sendet die Aufnahme, „Stop Buddy“ verwirft sie. Während Robby spricht, stoppt „Stop Buddy“ die Antwort.'+(inkling()?' Mit „Hey Buddy“ kannst du direkt eine neue Frage aufnehmen.':''):
     (inkling()?'Sag „Stopp“ für Ruhe oder sprich mit einer neuen Frage dazwischen. Robby übermittelt die Frage nach einer kurzen Sprechpause als Text an Inkling.':'Das Mikrofon streamt Sprache und Raumgeräusche an Gemini. Sprich dazwischen, um Robby zu unterbrechen.')+' „Gespräch beenden“ schaltet das Mikrofon aus.';
 
@@ -138,7 +146,7 @@ const client = new RoboClient({
   wakeEcho:()=>inkling(),
   localMic:x=>{if(!ready)return true;companion.mic(x,!spoken && (!buddyMode()||wakeState==='recording'));return buddyMode() && wake.audio(x);},
   canInterrupt:()=>inkling() && activeReply!==null,
-  interruptForWake:()=>{if(inkling() && activeReply!==null)interruptReply();},
+  interruptForWake:()=>{if(spoken || activeReply!==null)interruptReply();},
   playing:flag=>{spoken=flag;update();},
   connection:async on=>{
     if(on){
@@ -158,17 +166,19 @@ const client = new RoboClient({
 });
 wake = new BrowserBuddy(client,(text,state)=>{
   wakeState=state;
-  wakeText=({loading:'Wakewords werden lokal geladen …',waiting:'Warte lokal auf „Hey Buddy“',
-    recording:'Aufnahme läuft · „Go Buddy“ sendet, „Stop Buddy“ verwirft',
+  const german=germanWake();
+  wakeText=({loading:'Wakewords werden lokal geladen …',waiting:german?'Warte auf Hey Robby':'Warte lokal auf „Hey Buddy“',
+    recording:german?'Aufnahme läuft · „Los bitte“ zum Senden':'Aufnahme läuft · „Go Buddy“ sendet, „Stop Buddy“ verwirft',
     processing:'Aufnahme wird übermittelt …'})[state]||text;
-  if (text.includes('say “Go Buddy” again') || text.includes('repeat Go Buddy'))wakeText='Aufnahme bleibt erhalten · bitte „Go Buddy“ noch einmal sagen';
-  if (text.startsWith('Stopped')) wakeText='Verworfen · warte auf „Hey Buddy“';
+  if (text.includes('say “Go Buddy” again') || text.includes('repeat Go Buddy'))wakeText=german?'Aufnahme bleibt erhalten · „Los bitte“ noch einmal sagen':'Aufnahme bleibt erhalten · bitte „Go Buddy“ noch einmal sagen';
+  if (text.startsWith('Stopped')) wakeText=german?'Verworfen · warte auf Hey Robby':'Verworfen · warte auf „Hey Buddy“';
+  if(german && text.startsWith('Recording reached'))wakeText='Aufnahme nach 60 Sekunden verworfen · warte auf Hey Robby';
   update();
 });
 async function start(withMic) {
   window.dispatchEvent(new Event('robby-live-start'));
   starting=true;lastError='';update();
-  if (buddyMode() && withMic && !wake.enabled) wake.setEnabled(true);
+  if (buddyMode() && withMic && !wake.enabled) wake.setEnabled(true,language.value);
   try {await companion.library;await client.start(withMic);}
   catch(e) {lastError=e.message;wake.setEnabled(false);}
   finally {starting=false;update();}
@@ -201,14 +211,15 @@ function interruptReply(){
   client.stopAudio();
 }
 interrupt.onclick=interruptReply;
-box.onchange=engine.onchange=async e=>{
+$('wake-discard').onclick=()=>wake.discard();
+box.onchange=language.onchange=engine.onchange=async e=>{
   const withMic=!!client.stream, active=!!client.ws;
   if (active) {
     const ws=client.ws;
     const closed=new Promise(resolve=>{const timer=setTimeout(resolve,2000);ws.addEventListener('close',()=>{clearTimeout(timer);resolve();},{once:true});});
     starting=true;client.stop();update();await closed;starting=false;
   }
-  try {localStorage.setItem('robby.live.buddy',String(box.checked));if(e.target===engine)localStorage.setItem('robby.web.voiceEngine.v2',engine.value);} catch {}
+  try {localStorage.setItem('robby.live.wakeEnabled.v2',String(box.checked));localStorage.setItem('robby.live.wakeLanguage',language.value);if(e.target===engine)localStorage.setItem('robby.web.voiceEngine.v2',engine.value);} catch {}
   lastError='';update();
   if(e.target===engine) {line={};actions.clear();}
   if(active){$('activity').textContent='Neues Gespräch mit '+engine.selectedOptions[0].textContent+'.';await start(withMic);}

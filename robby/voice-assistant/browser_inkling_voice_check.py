@@ -33,6 +33,7 @@ async def check(url, speech, buddy):
                 setInterval(()=>{peakFlip=Math.max(peakFlip,Math.abs(robotFace.rig.snapshot().bodyFlip||0))},30);
             }""")
             await page.locator('#buddy-mode').set_checked(buddy)
+            if buddy: await page.select_option('#wake-language','en')
             await page.click('#call')
             await page.wait_for_function('messages.some(m=>m.type==="ready")',timeout=45000)
             await page.wait_for_timeout(1200)

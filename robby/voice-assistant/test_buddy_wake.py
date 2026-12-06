@@ -25,6 +25,32 @@ class BuddyTests(unittest.IsolatedAsyncioTestCase):
             await b.submit(np.ones(32000,np.float32))
             self.assertEqual(s.queue.get_nowait()[0],'Wie viele Beine hat eine Katze')
 
+    async def test_german_wake_and_send_are_removed_from_request(self):
+        session,_,stream=self.make('Hey Robbi, wie viel ist zwei plus zwei? Los, bitte!')
+        session.browser_mode=True
+        await session.submit(np.ones(64000,np.float32),action='go-de')
+        item=stream.queue.get_nowait()
+        self.assertEqual(item[0],'wie viel ist zwei plus zwei')
+        self.assertEqual(item[5]['endpoint_reason'],'los_bitte')
+        self.assertEqual(session.state,'waiting')
+
+    async def test_german_confusable_keeps_recording(self):
+        for phrase in ('Bloß bitte!', 'Bitte los!', 'Los danke!'):
+            session,_,stream=self.make('Ein Satz. '+phrase)
+            session.browser_mode=True
+            await session.submit(np.ones(32000,np.float32),action='go-de')
+            self.assertTrue(stream.queue.empty())
+            self.assertEqual(session.state,'recording')
+
+    async def test_german_tail_can_confirm_missing_final_words(self):
+        session,_,stream=self.make('')
+        session.browser_mode=True
+        stream.asr.transcribe.side_effect=[
+            {'text':'Bitte drehen.', 'timestamps':[{'word':'Bitte','start':.5},{'word':'drehen.','start':1.4}]},
+            {'text':'Los bitte.', 'timestamps':[{'word':'Los','start':1.1},{'word':'bitte.','start':1.4}]}]
+        await session.submit(np.ones(64000,np.float32),action='go-de')
+        self.assertEqual(stream.queue.get_nowait()[0],'Bitte drehen')
+
     async def test_go_bunny_is_not_submitted(self):
         b,c,s=self.make('Erzähl mir eine Geschichte. Go bunny.');b.state='processing';b.capture=[np.ones(32000)]
         await b.submit(np.ones(32000,np.float32))

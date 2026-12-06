@@ -49,6 +49,7 @@ async def run(url, cases):
                   robo.on.message=e=>{if(['ready','reply_cancelled','barge','asr_preview','stop_command','endpoint','speaker_focus','turn_done','error','reply','buddy_wake','asr_sentence'].includes(e.type))
                     events.push({t:performance.now(),type:e.type,by:e.source??e.reason,text:e.transcript??e.text??e.command_hint,barged:e.barged,id:e.reply_id});m(e);}}""")
                 await page.locator('#buddy-mode').set_checked(is_buddy)
+                if is_buddy: await page.select_option('#wake-language','en')
                 await page.click('#call')
                 await page.wait_for_function("events.some(e=>e.type==='ready')")
                 if is_buddy:await page.wait_for_function("document.querySelector('#lamp').dataset.state==='waiting'")
