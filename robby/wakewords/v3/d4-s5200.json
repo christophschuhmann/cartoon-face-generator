@@ -1,0 +1,10 @@
+{
+  "step": 5200,
+  "batch": 48,
+  "presentations": 249600,
+  "parameters": 7746029,
+  "depth": 4,
+  "peak_mib": 554.09130859375,
+  "training_seconds": 165.0255376920104,
+  "device": "NVIDIA GeForce RTX 3090"
+}

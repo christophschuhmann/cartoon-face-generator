@@ -1,0 +1,12 @@
+{
+  "step": 8200,
+  "stage_steps": 3000,
+  "mined": true,
+  "batch": 48,
+  "presentations": 393600,
+  "parameters": 7746029,
+  "depth": 4,
+  "peak_mib": 554.09130859375,
+  "training_seconds": 90.36246109101921,
+  "device": "NVIDIA GeForce RTX 3090"
+}

@@ -24,8 +24,8 @@ class Listener:
         self.history = np.zeros(self.c["window_samples"], "f")
         self.pending = np.zeros(0, "f")
         self.samples = 0
-        self.count = {w: 0 for w in self.c["words"]}
-        self.last = {w: -math.inf for w in self.count}
+        self.recent = {w: [] for w in self.c["words"]}
+        self.last = {w: -math.inf for w in self.recent}
 
     def feed(self, samples):
         if np.ndim(samples) != 1:
@@ -46,9 +46,18 @@ class Listener:
             for w, s in zip(self.c["words"], z):
                 cfg = self.c["operating_points"][w]
                 scores[w] = float(s)
-                self.count[w] = self.count[w] + 1 if s >= cfg["threshold"] else 0
+                values = self.recent[w]
+                values.append(float(s))
+                if len(values) > cfg["hits"]:
+                    values.pop(0)
+                evidence = (
+                    sum(values) / len(values)
+                    if cfg.get("aggregation") == "mean"
+                    else min(values)
+                )
                 if (
-                    self.count[w] >= cfg["hits"]
+                    len(values) == cfg["hits"]
+                    and evidence >= cfg["threshold"]
                     and t - self.last[w] >= self.c["cooldown_seconds"]
                 ):
                     self.last[w] = t

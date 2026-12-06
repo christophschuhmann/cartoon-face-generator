@@ -1,0 +1,63 @@
+{
+  "words": [
+    "hey_robby",
+    "los_bitte",
+    "stop_robby",
+    "stop_bitte",
+    "stop_please",
+    "go_please"
+  ],
+  "model": "wakewords.onnx",
+  "window_samples": 32000,
+  "hop_samples": 2560,
+  "sample_rate": 16000,
+  "cooldown_seconds": 2,
+  "checkpoint": "d4-avg2",
+  "operating_points": {
+    "hey_robby": {
+      "hits": 5,
+      "aggregation": "mean",
+      "threshold": 0.7509393095970154,
+      "validation_recall": 0.8266068759342302,
+      "utility": 0.7803587443946187
+    },
+    "los_bitte": {
+      "hits": 3,
+      "aggregation": "min",
+      "threshold": 0.8961485624313354,
+      "validation_recall": 0.7509363295880149,
+      "utility": 0.7052247191011236
+    },
+    "stop_robby": {
+      "hits": 4,
+      "aggregation": "min",
+      "threshold": 0.46248378451168537,
+      "validation_recall": 0.921875,
+      "utility": 0.8992187500000001
+    },
+    "stop_bitte": {
+      "hits": 5,
+      "aggregation": "min",
+      "threshold": 0.542917788028717,
+      "validation_recall": 0.8835978835978836,
+      "utility": 0.8646031746031746
+    },
+    "stop_please": {
+      "hits": 4,
+      "aggregation": "mean",
+      "threshold": 0.69220002720505,
+      "validation_recall": 0.7864583333333334,
+      "utility": 0.7409375
+    },
+    "go_please": {
+      "hits": 4,
+      "aggregation": "min",
+      "threshold": 0.5195428633913398,
+      "validation_recall": 0.9270833333333334,
+      "utility": 0.90890625
+    }
+  },
+  "bytes": 16340016,
+  "sha256": "1a7acea9fdc963238119565fffd32dada35a8ebd73f861a5af970f344e1ca5b6",
+  "export_max_abs_error": 3.874301910400391e-06
+}

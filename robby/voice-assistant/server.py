@@ -1040,13 +1040,14 @@ async def lfm3_analyze(request):
 
 async def german_wake_asset(request):
     name=request.match_info['name']
+    version=request.match_info['version']
     if name not in {'wakewords.js','config.json','wakewords.onnx'}:
         raise web.HTTPNotFound()
     # Repository layout, followed by the standalone training workspace layout.
-    for folder in (ROOT.parent/'wakewords/v2',ROOT.parent/'wakeword-training/v2'):
+    for folder in (ROOT.parent/'wakewords'/version,ROOT.parent/'wakeword-training'/version):
         if (folder/name).is_file():
             return web.FileResponse(folder/name,headers={'Cache-Control':'public, max-age=3600'})
-    raise web.HTTPNotFound(text='Install the German v2 wakeword bundle in robby/wakewords/v2.')
+    raise web.HTTPNotFound(text='Install the selected Robby wakeword bundle.')
 
 
 async def desk_robot(request):
@@ -1161,7 +1162,7 @@ def main():
     from camera_captions import install as install_camera_captions
     install_camera_captions(app)
     app.router.add_get('/',index);app.router.add_get('/robo/',index)
-    app.router.add_get('/desk-robot/wakewords-de/v2/{name}',german_wake_asset)
+    app.router.add_get('/desk-robot/wakewords-de/{version:v[23]}/{name}',german_wake_asset)
     app.router.add_get('/desk-robot/',desk_robot)
     app.router.add_get('/desk-robot',lambda request:web.HTTPFound('/desk-robot/'))
     app.router.add_get('/api/state',state);app.router.add_get('/ws',socket)

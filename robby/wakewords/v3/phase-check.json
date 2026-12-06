@@ -1,0 +1,298 @@
+[
+  {
+    "start_offset_ms": 0,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.56,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.08,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.4,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 20,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.56,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.08,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.4,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 40,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.56,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.08,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.4,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 60,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.56,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.24,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.4,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 80,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.56,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.24,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.4,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 100,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.72,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.24,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.56,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 120,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.72,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.4,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        17.92,
+        "stop_please"
+      ],
+      [
+        22.56,
+        "go_please"
+      ]
+    ]
+  },
+  {
+    "start_offset_ms": 140,
+    "hits": {
+      "hey_robby": true,
+      "los_bitte": true,
+      "stop_robby": true,
+      "stop_bitte": true,
+      "stop_please": true,
+      "go_please": true
+    },
+    "events": [
+      [
+        2.72,
+        "hey_robby"
+      ],
+      [
+        6.24,
+        "los_bitte"
+      ],
+      [
+        10.4,
+        "stop_robby"
+      ],
+      [
+        14.08,
+        "stop_bitte"
+      ],
+      [
+        18.08,
+        "stop_please"
+      ],
+      [
+        22.56,
+        "go_please"
+      ]
+    ]
+  }
+]

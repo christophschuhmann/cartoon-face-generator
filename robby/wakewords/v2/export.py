@@ -11,6 +11,27 @@ from generate import HERE, WORK
 from network import KeywordNet, PCMModel
 
 
+def pack_weights(tmp, dst):
+    proto = onnx.load(tmp)
+    nodes = []
+    for tensor in proto.graph.initializer:
+        x = numpy_helper.to_array(tensor)
+        # Keep the spectral projection and mel bank exactly as trained.
+        if x.dtype != np.float32 or x.size < 512 or tensor.name in ["fft", "bank"]:
+            continue
+        name = tensor.name
+        packed = name + ".half"
+        tensor.CopyFrom(numpy_helper.from_array(x.astype(np.float16), packed))
+        nodes.append(
+            helper.make_node("Cast", [packed], [name], to=onnx.TensorProto.FLOAT)
+        )
+    old = list(proto.graph.node)
+    del proto.graph.node[:]
+    proto.graph.node.extend(nodes + old)
+    onnx.checker.check_model(proto)
+    onnx.save(proto, dst)
+
+
 def main(out_dir):
     conf = json.loads((out_dir / "config.json").read_text())
     key = conf["checkpoint"]
@@ -31,24 +52,7 @@ def main(out_dir):
         input_names=["pcm"],
         output_names=["scores"],
     )
-    proto = onnx.load(tmp)
-    nodes = []
-    for tensor in proto.graph.initializer:
-        x = numpy_helper.to_array(tensor)
-        # Keep the spectral projection and mel bank exactly as trained.
-        if x.dtype != np.float32 or x.size < 512 or tensor.name in ["fft", "bank"]:
-            continue
-        name = tensor.name
-        packed = name + ".half"
-        tensor.CopyFrom(numpy_helper.from_array(x.astype(np.float16), packed))
-        nodes.append(
-            helper.make_node("Cast", [packed], [name], to=onnx.TensorProto.FLOAT)
-        )
-    old = list(proto.graph.node)
-    del proto.graph.node[:]
-    proto.graph.node.extend(nodes + old)
-    onnx.checker.check_model(proto)
-    onnx.save(proto, dst)
+    pack_weights(tmp, dst)
     opt = ort.SessionOptions()
     opt.intra_op_num_threads = 2
     sess = ort.InferenceSession(str(dst), opt, providers=["CPUExecutionProvider"])

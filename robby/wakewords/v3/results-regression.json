@@ -1,0 +1,486 @@
+{
+  "v3": {
+    "hey_robby": {
+      "correct": 591,
+      "targets": 780,
+      "recall": 0.7576923076923077,
+      "views": {
+        "clean": [
+          230,
+          260
+        ],
+        "mixed": [
+          219,
+          260
+        ],
+        "crowded": [
+          142,
+          260
+        ]
+      },
+      "false_hard": [
+        17,
+        780
+      ],
+      "other_command_triggers": {
+        "los_bitte": [
+          1,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        18,
+        3120
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": 386
+    },
+    "los_bitte": {
+      "correct": 623,
+      "targets": 780,
+      "recall": 0.7987179487179488,
+      "views": {
+        "clean": [
+          242,
+          260
+        ],
+        "mixed": [
+          233,
+          260
+        ],
+        "crowded": [
+          148,
+          260
+        ]
+      },
+      "false_hard": [
+        18,
+        780
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        18,
+        3120
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": 228
+    },
+    "stop_robby": {
+      "correct": 0,
+      "targets": 0,
+      "recall": null,
+      "views": {
+        "clean": [
+          0,
+          0
+        ],
+        "mixed": [
+          0,
+          0
+        ],
+        "crowded": [
+          0,
+          0
+        ]
+      },
+      "false_hard": [
+        0,
+        0
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          780
+        ],
+        "los_bitte": [
+          0,
+          780
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        0,
+        3900
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": null
+    },
+    "stop_bitte": {
+      "correct": 0,
+      "targets": 0,
+      "recall": null,
+      "views": {
+        "clean": [
+          0,
+          0
+        ],
+        "mixed": [
+          0,
+          0
+        ],
+        "crowded": [
+          0,
+          0
+        ]
+      },
+      "false_hard": [
+        0,
+        0
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          780
+        ],
+        "los_bitte": [
+          0,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        0,
+        3900
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": null
+    },
+    "stop_please": {
+      "correct": 0,
+      "targets": 0,
+      "recall": null,
+      "views": {
+        "clean": [
+          0,
+          0
+        ],
+        "mixed": [
+          0,
+          0
+        ],
+        "crowded": [
+          0,
+          0
+        ]
+      },
+      "false_hard": [
+        0,
+        0
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          780
+        ],
+        "los_bitte": [
+          0,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        0,
+        3900
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": null
+    },
+    "go_please": {
+      "correct": 0,
+      "targets": 0,
+      "recall": null,
+      "views": {
+        "clean": [
+          0,
+          0
+        ],
+        "mixed": [
+          0,
+          0
+        ],
+        "crowded": [
+          0,
+          0
+        ]
+      },
+      "false_hard": [
+        0,
+        0
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          780
+        ],
+        "los_bitte": [
+          1,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        1,
+        3900
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": null
+    }
+  },
+  "v2": {
+    "hey_robby": {
+      "correct": 624,
+      "targets": 780,
+      "recall": 0.8,
+      "views": {
+        "clean": [
+          243,
+          260
+        ],
+        "mixed": [
+          230,
+          260
+        ],
+        "crowded": [
+          151,
+          260
+        ]
+      },
+      "false_hard": [
+        38,
+        780
+      ],
+      "other_command_triggers": {
+        "los_bitte": [
+          1,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        39,
+        3120
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": 381
+    },
+    "los_bitte": {
+      "correct": 670,
+      "targets": 780,
+      "recall": 0.8589743589743589,
+      "views": {
+        "clean": [
+          243,
+          260
+        ],
+        "mixed": [
+          241,
+          260
+        ],
+        "crowded": [
+          186,
+          260
+        ]
+      },
+      "false_hard": [
+        37,
+        780
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          780
+        ],
+        "stop_robby": [
+          0,
+          0
+        ],
+        "stop_bitte": [
+          0,
+          0
+        ],
+        "stop_please": [
+          0,
+          0
+        ],
+        "go_please": [
+          0,
+          0
+        ]
+      },
+      "all_non_target": [
+        37,
+        3120
+      ],
+      "human_single_word_negatives": [
+        0,
+        0
+      ],
+      "asr_confirmed_positive": [
+        0,
+        0
+      ],
+      "background_alarms": 0,
+      "background_hours": 0,
+      "median_delay_ms": 327
+    }
+  }
+}

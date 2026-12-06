@@ -34,6 +34,26 @@ class BuddyTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(item[5]['endpoint_reason'],'los_bitte')
         self.assertEqual(session.state,'waiting')
 
+    async def test_bilingual_go_please_and_confusable(self):
+        for phrase,should_send in (('Go, please!',True),('Go police.',False),('Please go.',False)):
+            session,_,stream=self.make('Hey Robby, tell me a story. '+phrase)
+            session.browser_mode=True
+            await session.submit(np.ones(32000,np.float32),action='go-de')
+            if should_send:
+                item=stream.queue.get_nowait()
+                self.assertEqual(item[0],'tell me a story')
+                self.assertEqual(item[5]['endpoint_reason'],'go_please')
+            else:
+                self.assertTrue(stream.queue.empty())
+
+    async def test_bilingual_stop_controls_discard_a_false_send(self):
+        for phrase in ('Stop Robby!', 'Stopp, bitte.', 'Stop please.'):
+            session,_,stream=self.make('Eine Frage. '+phrase)
+            session.browser_mode=True
+            await session.submit(np.ones(32000,np.float32),action='go-de')
+            self.assertTrue(stream.queue.empty())
+            self.assertEqual(session.state,'waiting')
+
     async def test_german_confusable_keeps_recording(self):
         for phrase in ('Bloß bitte!', 'Bitte los!', 'Los danke!'):
             session,_,stream=self.make('Ein Satz. '+phrase)

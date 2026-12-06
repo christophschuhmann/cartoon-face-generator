@@ -1,0 +1,486 @@
+{
+  "v3": {
+    "hey_robby": {
+      "correct": 255,
+      "targets": 333,
+      "recall": 0.7657657657657657,
+      "views": {
+        "clean": [
+          102,
+          111
+        ],
+        "mixed": [
+          96,
+          111
+        ],
+        "crowded": [
+          57,
+          111
+        ]
+      },
+      "false_hard": [
+        9,
+        402
+      ],
+      "other_command_triggers": {
+        "los_bitte": [
+          0,
+          330
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_bitte": [
+          0,
+          315
+        ],
+        "stop_please": [
+          0,
+          336
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        9,
+        6237
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        88,
+        111
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 417
+    },
+    "los_bitte": {
+      "correct": 226,
+      "targets": 330,
+      "recall": 0.6848484848484848,
+      "views": {
+        "clean": [
+          99,
+          110
+        ],
+        "mixed": [
+          90,
+          110
+        ],
+        "crowded": [
+          37,
+          110
+        ]
+      },
+      "false_hard": [
+        7,
+        399
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          1,
+          333
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_bitte": [
+          0,
+          315
+        ],
+        "stop_please": [
+          0,
+          336
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        8,
+        6240
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        40,
+        51
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 225
+    },
+    "stop_robby": {
+      "correct": 275,
+      "targets": 327,
+      "recall": 0.8409785932721713,
+      "views": {
+        "clean": [
+          99,
+          109
+        ],
+        "mixed": [
+          99,
+          109
+        ],
+        "crowded": [
+          77,
+          109
+        ]
+      },
+      "false_hard": [
+        31,
+        402
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          333
+        ],
+        "los_bitte": [
+          0,
+          330
+        ],
+        "stop_bitte": [
+          0,
+          315
+        ],
+        "stop_please": [
+          0,
+          336
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        33,
+        6243
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        90,
+        93
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 345
+    },
+    "stop_bitte": {
+      "correct": 258,
+      "targets": 315,
+      "recall": 0.819047619047619,
+      "views": {
+        "clean": [
+          99,
+          105
+        ],
+        "mixed": [
+          92,
+          105
+        ],
+        "crowded": [
+          67,
+          105
+        ]
+      },
+      "false_hard": [
+        15,
+        399
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          333
+        ],
+        "los_bitte": [
+          0,
+          330
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_please": [
+          0,
+          336
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        15,
+        6255
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        91,
+        114
+      ],
+      "background_alarms": 1,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 537
+    },
+    "stop_please": {
+      "correct": 267,
+      "targets": 336,
+      "recall": 0.7946428571428571,
+      "views": {
+        "clean": [
+          108,
+          112
+        ],
+        "mixed": [
+          103,
+          112
+        ],
+        "crowded": [
+          56,
+          112
+        ]
+      },
+      "false_hard": [
+        23,
+        402
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          333
+        ],
+        "los_bitte": [
+          0,
+          330
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_bitte": [
+          0,
+          315
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        24,
+        6234
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        221,
+        270
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 231
+    },
+    "go_please": {
+      "correct": 317,
+      "targets": 336,
+      "recall": 0.9434523809523809,
+      "views": {
+        "clean": [
+          112,
+          112
+        ],
+        "mixed": [
+          110,
+          112
+        ],
+        "crowded": [
+          95,
+          112
+        ]
+      },
+      "false_hard": [
+        22,
+        402
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          333
+        ],
+        "los_bitte": [
+          0,
+          330
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_bitte": [
+          0,
+          315
+        ],
+        "stop_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        26,
+        6234
+      ],
+      "human_single_word_negatives": [
+        2,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        276,
+        291
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 285
+    }
+  },
+  "v2": {
+    "hey_robby": {
+      "correct": 250,
+      "targets": 333,
+      "recall": 0.7507507507507507,
+      "views": {
+        "clean": [
+          101,
+          111
+        ],
+        "mixed": [
+          94,
+          111
+        ],
+        "crowded": [
+          55,
+          111
+        ]
+      },
+      "false_hard": [
+        16,
+        402
+      ],
+      "other_command_triggers": {
+        "los_bitte": [
+          0,
+          330
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_bitte": [
+          0,
+          315
+        ],
+        "stop_please": [
+          0,
+          336
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        19,
+        6237
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        91,
+        111
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 382
+    },
+    "los_bitte": {
+      "correct": 227,
+      "targets": 330,
+      "recall": 0.6878787878787879,
+      "views": {
+        "clean": [
+          85,
+          110
+        ],
+        "mixed": [
+          82,
+          110
+        ],
+        "crowded": [
+          60,
+          110
+        ]
+      },
+      "false_hard": [
+        40,
+        399
+      ],
+      "other_command_triggers": {
+        "hey_robby": [
+          0,
+          333
+        ],
+        "stop_robby": [
+          0,
+          327
+        ],
+        "stop_bitte": [
+          2,
+          315
+        ],
+        "stop_please": [
+          0,
+          336
+        ],
+        "go_please": [
+          0,
+          336
+        ]
+      },
+      "all_non_target": [
+        42,
+        6240
+      ],
+      "human_single_word_negatives": [
+        0,
+        2187
+      ],
+      "asr_confirmed_positive": [
+        46,
+        51
+      ],
+      "background_alarms": 0,
+      "background_hours": 3.2432777777777773,
+      "median_delay_ms": 349
+    }
+  }
+}

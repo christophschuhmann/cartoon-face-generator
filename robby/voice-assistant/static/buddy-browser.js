@@ -2,12 +2,14 @@
 export class BrowserBuddy {
  constructor(client,onStatus){this.client=client;this.onStatus=onStatus;this.enabled=false;this.ready=false;this.state='waiting';this.blocks=[];this.ring=[];this.count=0;this.last=-1e9;this.lastProbe=0;this.pending=false;this.worker=null;this.timer=null;this.history=[];}
  setEnabled(value,language='en'){
-  this.german=language==='de';
+  const changed = this.language !== language;
+  this.language=language;this.german=language==='de' || language==='de-v2';
+  if(changed && this.worker){this.worker.terminate();this.worker=null;this.ready=false;}
   this.enabled=!!value;this.reset();
   if(!this.enabled){this.worker?.terminate();this.worker=null;this.ready=false;return;}
   if(this.worker)return;
   this.onStatus('Loading local wakeword models…','loading');
-  const w=this.worker=new Worker(this.german?'/static/german-wake-worker.js?v=de-v2':'/static/buddy-worker.js?v=buddy-admit-1');
+  const w=this.worker=new Worker(this.german?'/static/german-wake-worker.js?v=six-2':'/static/buddy-worker.js?v=buddy-admit-1');
   w.onmessage=e=>{if(this.worker!==w)return;const m=e.data;
    if(m.type==='ready'){this.ready=true;this.count=0;this.ring=[];this.onStatus('Listening locally: say “Hey Buddy”.','waiting');this.sync();}
    if(m.type==='error'){this.pending=false;this.ready=false;this.onStatus('Wakeword model failed: '+m.message+'. Turn Buddy mode off or reload.','error');}
@@ -15,7 +17,7 @@ export class BrowserBuddy {
    if(m.type==='scores'){this.pending=false;this.scores(m);}
   };
   w.onerror=e=>{if(this.worker!==w)return;this.ready=false;this.onStatus('Wakeword worker failed: '+e.message,'error');};
-  w.postMessage({type:'init'});
+  w.postMessage({type:'init',version:language==='de'?'v3':'v2'});
  }
  sync(){if(this.enabled&&this.ready&&this.client.ws?.readyState===1)this.client.send('buddy:browser:ready');}
  reset(){clearTimeout(this.timer);this.state='waiting';this.blocks=[];this.ring=[];this.count=0;this.last=-1e9;this.lastProbe=0;this.pending=false;this.worker?.postMessage({type:'reset'});}
@@ -76,8 +78,10 @@ export class BrowserBuddy {
   // A Go prediction is provisional during its 800 ms tail; the Stop head
   // sometimes peaks later. A late clear Stop discards the local buffer.
   if(this.german){
-   if(this.state==='waiting'&&m.events.includes('hey_robby'))event='hey';
-   else if(this.state==='recording'&&m.events.includes('los_bitte'))event='go';
+   const askedToStop=m.events.some(word=>['stop_robby','stop_bitte','stop_please'].includes(word));
+   if(askedToStop && (this.state==='recording'||pendingGo||replyActive))event='stop';
+   else if(this.state==='waiting'&&m.events.includes('hey_robby'))event='hey';
+   else if(this.state==='recording'&&(m.events.includes('los_bitte')||m.events.includes('go_please')))event='go';
   }else if((this.state==='recording'||pendingGo||replyActive)&&clearStop)event='stop';
   else if(this.state==='waiting'&&hey>=.18&&hey>Math.max(go,stop)+.07)event='hey';
   else if(this.state==='recording'&&go>=.55&&stop<.30&&go>hey+.18)event='go';
@@ -115,7 +119,7 @@ export class BrowserBuddy {
   if(!this.enabled||m.type!=='buddy_wake')return;
   if(m.state==='recording'&&m.command_hint){this.state='recording';this.onStatus('🔴 Still recording. Heard “'+m.command_hint+'”. Please say “Go Buddy” again.','recording');}
   else if(m.state==='recording'&&m.reason?.startsWith('Could not')){this.state='recording';this.onStatus(m.reason+'; repeat Go Buddy.','recording');}
-  else if(m.state==='waiting'&&m.reason?.startsWith('Stop Buddy confirmed')){this.blocks=[];this.state='waiting';this.onStatus('Stopped. Say “Hey Buddy” to begin again.','waiting');}
+  else if(m.state==='waiting'&&/^Stop (Buddy|command) confirmed/.test(m.reason||'')){this.blocks=[];this.state='waiting';this.onStatus('Stopped. Say “Hey Buddy” to begin again.','waiting');}
   else if(m.state==='waiting'&&m.reason?.startsWith('Request submitted')){this.blocks=[];this.state='waiting';this.onStatus('Request transcribed. Say “Hey Buddy” for another request.','waiting');}
  }
 }

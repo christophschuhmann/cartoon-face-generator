@@ -1,0 +1,16 @@
+test 0 / 7670
+test 1024 / 7670
+test 2048 / 7670
+test 3072 / 7670
+test 4096 / 7670
+test 5120 / 7670
+test 6144 / 7670
+test 7168 / 7670
+v3 hey_robby 255 333 [9, 402] 0
+v3 los_bitte 226 330 [7, 399] 0
+v3 stop_robby 275 327 [31, 402] 0
+v3 stop_bitte 258 315 [15, 399] 1
+v3 stop_please 267 336 [23, 402] 0
+v3 go_please 317 336 [22, 402] 0
+v2 hey_robby 250 333 [16, 402] 0
+v2 los_bitte 227 330 [40, 399] 0
