@@ -20,8 +20,11 @@ slot=asyncio.Semaphore(1)
 def prepare():
  import torch,moondream
  torch.set_num_threads(4)
- torch.cuda.set_per_process_memory_fraction(.22)
+ if torch.cuda.is_available():torch.cuda.set_per_process_memory_fraction(.22)
  for key,s in SPECS.items():
+  if s['device']=='cuda' and not torch.cuda.is_available():
+   STATE[key]={'ready':False,'phase':'gpu_unavailable'}
+   continue
   try:
    root=Path.home()/f'.cache/robby-photon/models/models--moondream--parakeet-{s["name"]}/snapshots'/s['revision']
    model=moondream.photon('moondream/parakeet-'+s['name'],model_path=str(root),device=s['device'],cpu_threads=4,single_pass_batch_capacity=4,decode_path='native')

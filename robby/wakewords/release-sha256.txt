@@ -1,0 +1,6 @@
+eb92329b81f0af8672fba5b6be9a1a5a9e3f2e92c057b53acf62c448e6da6088  robby-wakewords-de-full.zip
+1544ec2eabb43d9cc6b4231992214e460161eda70402c78f6d9b677d31af3bd4  robby-wakewords-de-tiny.zip
+d4939dbeddb45f70ae59a755dda5c34e824c23e61d79e72e2ecf21e5ddede173  robby-wakewords-de-v2-alternate.zip
+e99d2c54315f0368e5cb3c0d60b86003dd2322fe7f1c216dc4c5d8ea05dea202  robby-wakewords-de-v2.zip
+febbe6874cc35f41ac452ded0fdcf16847bfa9a78459d3fcc1b79590a1a1d9bd  robby-wakewords-training-manifests-v2.tar.gz
+4c3ae038d1880453cbcde6d41fe5f4d9c21256c558141967af695c0293a18c65  robby-wakewords-v2-training-checkpoints.tar.gz

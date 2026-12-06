@@ -74,3 +74,5 @@ speaker voiceprints, access tokens, TTS weights or face-model weights are includ
 The full conversational Robby application, 3D desk robot, model configuration,
 test protocols and reproducible checks live in [voice-assistant/](voice-assistant/README.md).
 The small standalone SVG avatar described above remains available independently.
+
+[Android app and memory format](voice-assistant/mobile/MEMORY.md) · [German wakeword models, inference and training](wakewords/README.md)

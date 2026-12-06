@@ -1,0 +1,114 @@
+[
+  {
+    "id": "silero_hokuspokus_0287",
+    "phrase": "Hey, Robbi",
+    "group": "hey",
+    "start": 1.0,
+    "end": 1.97
+  },
+  {
+    "id": "hv_k91_age5_bg0_4_3",
+    "phrase": "Gro\u00dfe Bitte",
+    "group": "los_conf",
+    "start": 4.1575,
+    "end": 4.9775
+  },
+  {
+    "id": "silero_hokuspokus_0021",
+    "phrase": "Du kannst anfangen, los bitte",
+    "group": "los",
+    "start": 7.165,
+    "end": 9.065
+  },
+  {
+    "id": "hv_mediathek_0184_4_2",
+    "phrase": "Hey Rocky",
+    "group": "hey_conf",
+    "start": 11.2525,
+    "end": 12.362499999999999
+  },
+  {
+    "id": "silero_hokuspokus_0178",
+    "phrase": "Los bitte",
+    "group": "los",
+    "start": 14.55,
+    "end": 15.33
+  },
+  {
+    "id": "hv_mediathek_0184_0_4",
+    "phrase": "Hey Robbie",
+    "group": "hey",
+    "start": 17.5175,
+    "end": 18.8175
+  },
+  {
+    "id": "silero_hokuspokus_0289",
+    "phrase": "Das ist eine gute Idee",
+    "group": "other",
+    "start": 21.005,
+    "end": 22.544999999999998
+  },
+  {
+    "id": "hv_mediathek_0184_1_7",
+    "phrase": "Hey Bobby",
+    "group": "hey_conf",
+    "start": 24.7325,
+    "end": 25.782500000000002
+  },
+  {
+    "id": "silero_hokuspokus_0060",
+    "phrase": "Danke dir. Hey Robby",
+    "group": "hey",
+    "start": 27.97,
+    "end": 30.549999999999997
+  },
+  {
+    "id": "hv_mediathek_0184_2_1",
+    "phrase": "Los bitte",
+    "group": "los",
+    "start": 32.7375,
+    "end": 33.3475
+  },
+  {
+    "id": "silero_hokuspokus_0005",
+    "phrase": "Los geht\u2019s",
+    "group": "los_conf",
+    "start": 35.535,
+    "end": 36.324999999999996
+  },
+  {
+    "id": "hv_mediathek_0184_2_9",
+    "phrase": "Hey Robbie",
+    "group": "hey",
+    "start": 38.5125,
+    "end": 39.502500000000005
+  },
+  {
+    "id": "silero_hokuspokus_0158",
+    "phrase": "Los, bitte",
+    "group": "los",
+    "start": 41.69,
+    "end": 42.61
+  },
+  {
+    "id": "hv_mediathek_0184_4_2",
+    "phrase": "Hey Rocky",
+    "group": "hey_conf",
+    "start": 44.7975,
+    "end": 45.9075
+  },
+  {
+    "id": "silero_hokuspokus_0111",
+    "phrase": "Wir sind bereit, los bitte",
+    "group": "los",
+    "start": 48.095,
+    "end": 49.754999999999995
+  },
+  {
+    "id": "hv_k91_age5_bg0_6_9",
+    "phrase": "Hey Robbie",
+    "group": "hey",
+    "start": 51.9425,
+    "end": 52.8825
+  }
+]

@@ -1,0 +1,5 @@
+# Local Haru backend for Robby
+
+The optional voice backend imports the paired decoder in `duet.py`. From this directory clone [Haru](https://github.com/higurashi-ai/Haru) into `upstream/`, check out `69442f20726c72d72c43e8ed09328dfe2aec1772` and run `python patch_bridge.py`. Export `PYTHONPATH="$PWD/upstream/haru:$PWD/upstream/haru_llama"` and `HARU_LLAMA_HOME="$PWD/runtime"`, then run `python -m haru_llama.build --home "$HARU_LLAMA_HOME" --cuda-architectures 86 --jobs 12` on an RTX 3090 host. Configure `HARU_FIRST_SHARD_DIR` on a volume with at least 40 GB available before running `python fetch.py`. The loader also needs space for the remaining model assets. The two-GPU reference build used CUDA 12.3, GCC 12 and Python 3.12.
+
+The Robby server launch script locates this directory relative to the voice assistant. Configure its reference and checkpoint paths for your machine. The microphone, readout options and known limits are documented in the [live room guide](../voice-assistant/GEMINI_LIVE.md).

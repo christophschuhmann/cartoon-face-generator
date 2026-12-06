@@ -1,0 +1,8 @@
+__pycache__/
+assets/
+corpus/
+features/
+features-pcm/
+*.log
+*.zip
+*.pt

@@ -1,0 +1,620 @@
+{"id": "v2_test_silero_r420_0000", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment hej rabbit", "confirmed": false}
+{"id": "v2_test_silero_r420_0006", "group": "los", "expected": "Alles gut, Los bitte", "asr": "Alles gut, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r420_0011", "group": "los", "expected": "Los, bitte", "asr": "Laws, bitter.", "confirmed": false}
+{"id": "v2_test_silero_r420_0019", "group": "hey", "expected": "Moment, Hej Robbi", "asr": "Moment hejar vi.", "confirmed": false}
+{"id": "v2_test_silero_r420_0025", "group": "hey", "expected": "Hey Robby", "asr": "Hey ah, Pitt.", "confirmed": false}
+{"id": "v2_test_silero_r420_0030", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir. Hey, Robby.", "confirmed": true}
+{"id": "v2_test_silero_r420_0036", "group": "los", "expected": "Los ... bitte", "asr": "Louis. bitter.", "confirmed": false}
+{"id": "v2_test_silero_r420_0041", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r420_0049", "group": "hey", "expected": "Hey Robbi", "asr": "Hej rappid!", "confirmed": false}
+{"id": "v2_test_silero_r421_0005", "group": "hey", "expected": "Hej, Robbie", "asr": "Hey, Roger!", "confirmed": false}
+{"id": "v2_test_silero_r421_0010", "group": "hey", "expected": "Hej Robbi", "asr": "Hej Rombi", "confirmed": false}
+{"id": "v2_test_silero_r421_0016", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "so weit fertig los gette", "confirmed": false}
+{"id": "v2_test_silero_r421_0021", "group": "los", "expected": "Dann los bitte", "asr": "Dann los Bette.", "confirmed": false}
+{"id": "v2_test_silero_r421_0029", "group": "hey", "expected": "Na schön, Heh Robbi", "asr": "En er schön herogi", "confirmed": false}
+{"id": "v2_test_silero_r421_0035", "group": "hey", "expected": "Heh Robbie", "asr": "Il rugby", "confirmed": false}
+{"id": "v2_test_silero_r421_0040", "group": "hey", "expected": "Hey Robbie", "asr": "Hey, Yogi!", "confirmed": false}
+{"id": "v2_test_silero_r421_0046", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0001", "group": "los", "expected": "Prima, los bitte", "asr": "Brümer, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0009", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Rau Piet!", "confirmed": false}
+{"id": "v2_test_silero_r422_0015", "group": "hey", "expected": "Hey Robby", "asr": "How you all peep", "confirmed": false}
+{"id": "v2_test_silero_r422_0020", "group": "hey", "expected": "He, Robbi", "asr": "He's rapid.", "confirmed": false}
+{"id": "v2_test_silero_r422_0026", "group": "los", "expected": "Na schön, Los bitte", "asr": "Na schön, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0031", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0039", "group": "hey", "expected": "He, Robby", "asr": "Hel Robby", "confirmed": false}
+{"id": "v2_test_silero_r422_0045", "group": "hey", "expected": "Hey Robbi", "asr": "Hai Robby", "confirmed": false}
+{"id": "v2_test_silero_r423_0000", "group": "hey", "expected": "Moment, Hey, Robbie", "asr": "Moment Hai Robbie", "confirmed": false}
+{"id": "v2_test_silero_r423_0006", "group": "los", "expected": "Na schön, Los, bitte", "asr": "Na schön, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r423_0011", "group": "los", "expected": "Los, bitte", "asr": "Law's bitter", "confirmed": false}
+{"id": "v2_test_silero_r423_0019", "group": "hey", "expected": "Alles gut, Hör zu, hey Robby", "asr": "Alles gut, hört zu, Heirobi.", "confirmed": false}
+{"id": "v2_test_silero_r423_0025", "group": "hey", "expected": "Hej, Robbi", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r423_0030", "group": "hey", "expected": "Hej Robbi", "asr": "Hej Robby!", "confirmed": true}
+{"id": "v2_test_silero_r423_0036", "group": "los", "expected": "Los bitte", "asr": "Law's bitter", "confirmed": false}
+{"id": "v2_test_silero_r423_0041", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt, bloß bitte!", "confirmed": false}
+{"id": "v2_test_silero_r423_0049", "group": "hey", "expected": "Hej, Robbie", "asr": "He robbed!", "confirmed": false}
+{"id": "v2_test_silero_r424_0005", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r424_0010", "group": "hey", "expected": "Hej Robby", "asr": "Hey, Hardy!", "confirmed": false}
+{"id": "v2_test_silero_r424_0016", "group": "los", "expected": "Los ... bitte", "asr": "Los invitar!", "confirmed": false}
+{"id": "v2_test_silero_r424_0021", "group": "los", "expected": "Dann los bitte", "asr": "Gunlow's bitter", "confirmed": false}
+{"id": "v2_test_silero_r424_0029", "group": "hey", "expected": "Moment, Heh, Robbie", "asr": "Moment, he ropi", "confirmed": false}
+{"id": "v2_test_silero_r424_0035", "group": "hey", "expected": "Alles gut, Hej Robby", "asr": "Alles gut, hey Robby!", "confirmed": true}
+{"id": "v2_test_silero_r424_0040", "group": "hey", "expected": "Hey, Robbi", "asr": "Hey, Rossby!", "confirmed": false}
+{"id": "v2_test_silero_r424_0046", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r425_0001", "group": "los", "expected": "Alles gut, Los bitte", "asr": "Alles gut, bloß Better", "confirmed": false}
+{"id": "v2_test_silero_r425_0009", "group": "hey", "expected": "Hey Robby", "asr": "Hey Arby!", "confirmed": false}
+{"id": "v2_test_silero_r425_0015", "group": "hey", "expected": "He, Robbi", "asr": "Hey, Robby", "confirmed": true}
+{"id": "v2_test_silero_r425_0020", "group": "hey", "expected": "Alles gut, Heh Robbie", "asr": "Alles gut, herodig!", "confirmed": false}
+{"id": "v2_test_silero_r425_0026", "group": "los", "expected": "Los bitte", "asr": "Los kit", "confirmed": false}
+{"id": "v2_test_silero_r425_0031", "group": "los", "expected": "Moment, Los, bitte", "asr": "Momentlos beta", "confirmed": false}
+{"id": "v2_test_silero_r425_0039", "group": "hey", "expected": "Heh Robby", "asr": "J'ai rapu", "confirmed": false}
+{"id": "v2_test_silero_r425_0045", "group": "hey", "expected": "He, Robby", "asr": "Che robi!", "confirmed": false}
+{"id": "v2_test_silero_r426_0000", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Rabbi!", "confirmed": false}
+{"id": "v2_test_silero_r426_0006", "group": "los", "expected": "Alles gut, Prima, los bitte", "asr": "Alles gut, prima los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r426_0011", "group": "los", "expected": "Los bitte", "asr": "Loss bitter", "confirmed": false}
+{"id": "v2_test_silero_r426_0019", "group": "hey", "expected": "He Robbie", "asr": "Her rock ble.", "confirmed": false}
+{"id": "v2_test_silero_r426_0025", "group": "hey", "expected": "He, Robbie", "asr": "Hej rockby", "confirmed": false}
+{"id": "v2_test_silero_r426_0030", "group": "hey", "expected": "He Robbi", "asr": "It ought to be", "confirmed": false}
+{"id": "v2_test_silero_r426_0036", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertiglos, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r426_0041", "group": "los", "expected": "Los, bitte", "asr": "Lost bitter", "confirmed": false}
+{"id": "v2_test_silero_r426_0049", "group": "hey", "expected": "He Robbi", "asr": "", "confirmed": false}
+{"id": "v2_test_silero_r427_0005", "group": "hey", "expected": "Hey Robbie", "asr": "Hay rompu", "confirmed": false}
+{"id": "v2_test_silero_r427_0010", "group": "hey", "expected": "Hej Robbi", "asr": "Hej!", "confirmed": false}
+{"id": "v2_test_silero_r427_0016", "group": "los", "expected": "Na schön, Los bitte", "asr": "Na schön, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r427_0021", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r427_0029", "group": "hey", "expected": "Alles gut, Heh Robby", "asr": "Alles gut, Herobi.", "confirmed": false}
+{"id": "v2_test_silero_r427_0035", "group": "hey", "expected": "He, Robby", "asr": "Det er prøve by!", "confirmed": false}
+{"id": "v2_test_silero_r427_0040", "group": "hey", "expected": "Hey Robby", "asr": "Hai Robin", "confirmed": false}
+{"id": "v2_test_silero_r427_0046", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig. Los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r428_0001", "group": "los", "expected": "Na schön, Wir sind bereit, los bitte", "asr": "Na schön, wir sind bereit, bloß bitte.", "confirmed": false}
+{"id": "v2_test_silero_r428_0009", "group": "hey", "expected": "Na schön, Hej, Robbie", "asr": "Na schön, heavy Rogby", "confirmed": false}
+{"id": "v2_test_silero_r428_0015", "group": "hey", "expected": "Hey Robbie", "asr": "Ah, i rockby", "confirmed": false}
+{"id": "v2_test_silero_r428_0020", "group": "hey", "expected": "Hej Robbi", "asr": "They rockby", "confirmed": false}
+{"id": "v2_test_silero_r428_0026", "group": "los", "expected": "Alles gut, Dann los bitte", "asr": "Alles gut? Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r428_0031", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r428_0039", "group": "hey", "expected": "Hej Robbi", "asr": "", "confirmed": false}
+{"id": "v2_test_silero_r428_0045", "group": "hey", "expected": "Hej Robbie", "asr": "", "confirmed": false}
+{"id": "v2_test_silero_r429_0000", "group": "hey", "expected": "Moment, Hey, Robbie", "asr": "Moment hai robi", "confirmed": false}
+{"id": "v2_test_silero_r429_0006", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereitlos, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r429_0011", "group": "los", "expected": "Los bitte", "asr": "Los bitte!", "confirmed": true}
+{"id": "v2_test_silero_r429_0019", "group": "hey", "expected": "He, Robbie", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r429_0025", "group": "hey", "expected": "Heh Robbi", "asr": "Hierop!", "confirmed": false}
+{"id": "v2_test_silero_r429_0030", "group": "hey", "expected": "Hej Robbi", "asr": "Hierop!", "confirmed": false}
+{"id": "v2_test_silero_r429_0036", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangenlos bitte.", "confirmed": false}
+{"id": "v2_test_silero_r429_0041", "group": "los", "expected": "Los bitte", "asr": "L'hospite", "confirmed": false}
+{"id": "v2_test_silero_r429_0049", "group": "hey", "expected": "Na schön, Hej Robbi", "asr": "Na schön, herop ved!", "confirmed": false}
+{"id": "v2_test_silero_r430_0005", "group": "hey", "expected": "Hey Robby", "asr": "Hey Robby!", "confirmed": true}
+{"id": "v2_test_silero_r430_0010", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r430_0016", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r430_0021", "group": "los", "expected": "Los, bitte", "asr": "Lois bitter", "confirmed": false}
+{"id": "v2_test_silero_r430_0029", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, what'd", "confirmed": false}
+{"id": "v2_test_silero_r430_0035", "group": "hey", "expected": "Hey, Robbi", "asr": "Hey, Sloppy!", "confirmed": false}
+{"id": "v2_test_silero_r430_0040", "group": "hey", "expected": "Alles gut, Hej Robbi", "asr": "Alles gut herob!", "confirmed": false}
+{"id": "v2_test_silero_r430_0046", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r431_0001", "group": "los", "expected": "Los, bitte", "asr": "Los bitter!", "confirmed": false}
+{"id": "v2_test_silero_r431_0009", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu Heirobin!", "confirmed": false}
+{"id": "v2_test_silero_r431_0015", "group": "hey", "expected": "Alles gut, Danke dir. Hey Robby", "asr": "Alles gut, danke dir. Hi Robin.", "confirmed": false}
+{"id": "v2_test_silero_r431_0020", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir. Hi, Robin!", "confirmed": false}
+{"id": "v2_test_silero_r431_0026", "group": "los", "expected": "Los bitte", "asr": "Los better", "confirmed": false}
+{"id": "v2_test_silero_r431_0031", "group": "los", "expected": "Prima, los bitte", "asr": "Réma, los better!", "confirmed": false}
+{"id": "v2_test_silero_r431_0039", "group": "hey", "expected": "Hey, Robbie", "asr": "Hej, Rober!", "confirmed": false}
+{"id": "v2_test_silero_r431_0045", "group": "hey", "expected": "Moment, Hej Robbi", "asr": "Moment hai robi!", "confirmed": false}
+{"id": "v2_test_silero_r432_0000", "group": "hey", "expected": "Na schön, Hey Robby", "asr": "Na schön, har I Robby", "confirmed": false}
+{"id": "v2_test_silero_r432_0006", "group": "los", "expected": "Los, bitte", "asr": "Lorest Bitte", "confirmed": false}
+{"id": "v2_test_silero_r432_0011", "group": "los", "expected": "Los bitte", "asr": "L'hospital", "confirmed": false}
+{"id": "v2_test_silero_r432_0019", "group": "hey", "expected": "Hej Robbi", "asr": "Hey Robbie", "confirmed": true}
+{"id": "v2_test_silero_r432_0025", "group": "hey", "expected": "Alles gut, He Robbie", "asr": "Alles gut, Herr Roppy.", "confirmed": false}
+{"id": "v2_test_silero_r432_0030", "group": "hey", "expected": "Heh Robbi", "asr": "Hiropi", "confirmed": false}
+{"id": "v2_test_silero_r432_0036", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r432_0041", "group": "los", "expected": "Na schön, Los, bitte", "asr": "Na schön, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r432_0049", "group": "hey", "expected": "He Robby", "asr": "Her order bil", "confirmed": false}
+{"id": "v2_test_silero_r433_0005", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment high Robin", "confirmed": false}
+{"id": "v2_test_silero_r433_0010", "group": "hey", "expected": "Hey Robby", "asr": "Hej, rampi!", "confirmed": false}
+{"id": "v2_test_silero_r433_0016", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r433_0021", "group": "los", "expected": "Prima, los bitte", "asr": "Trimmer, los Bitte", "confirmed": true}
+{"id": "v2_test_silero_r433_0029", "group": "hey", "expected": "Heh, Robbi", "asr": "Hei, Rappi!", "confirmed": false}
+{"id": "v2_test_silero_r433_0035", "group": "hey", "expected": "Heh Robbie", "asr": "Hier upp!", "confirmed": false}
+{"id": "v2_test_silero_r433_0040", "group": "hey", "expected": "Heh Robby", "asr": "Hier uppby", "confirmed": false}
+{"id": "v2_test_silero_r433_0046", "group": "los", "expected": "Alles gut, Dann los bitte", "asr": "Alles gut, dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r434_0001", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r434_0009", "group": "hey", "expected": "Heh, Robbi", "asr": "I rådby!", "confirmed": false}
+{"id": "v2_test_silero_r434_0015", "group": "hey", "expected": "Hej, Robbi", "asr": "Hey, want to be", "confirmed": false}
+{"id": "v2_test_silero_r434_0020", "group": "hey", "expected": "Hej Robbi", "asr": "Hí Horbi", "confirmed": false}
+{"id": "v2_test_silero_r434_0026", "group": "los", "expected": "Alles gut, Du kannst anfangen, los bitte", "asr": "Alles gut, du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r434_0031", "group": "los", "expected": "Los, bitte", "asr": "Law is better.", "confirmed": false}
+{"id": "v2_test_silero_r434_0039", "group": "hey", "expected": "Hey, Robbi", "asr": "I wanted", "confirmed": false}
+{"id": "v2_test_silero_r434_0045", "group": "hey", "expected": "Heh, Robby", "asr": "He rolled", "confirmed": false}
+{"id": "v2_test_silero_r435_0000", "group": "hey", "expected": "Hey Robby", "asr": "Hey Robby!", "confirmed": true}
+{"id": "v2_test_silero_r435_0006", "group": "los", "expected": "Alles gut, Dann los bitte", "asr": "Alles gut, denn los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r435_0011", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte", "confirmed": true}
+{"id": "v2_test_silero_r435_0019", "group": "hey", "expected": "Moment, Hej, Robbie", "asr": "moment he hobby", "confirmed": false}
+{"id": "v2_test_silero_r435_0025", "group": "hey", "expected": "Heh, Robby", "asr": "He hopy", "confirmed": false}
+{"id": "v2_test_silero_r435_0030", "group": "hey", "expected": "Na schön, He, Robby", "asr": "En er søn helt rubby.", "confirmed": false}
+{"id": "v2_test_silero_r435_0036", "group": "los", "expected": "Na schön, Soweit fertig, los bitte", "asr": "Wenn er schön so weit fertig losbiete", "confirmed": false}
+{"id": "v2_test_silero_r435_0041", "group": "los", "expected": "Los ... bitte", "asr": "Los bite!", "confirmed": false}
+{"id": "v2_test_silero_r435_0049", "group": "hey", "expected": "Perfekt, hey Robby", "asr": "Perfekt, hej Robbie", "confirmed": true}
+{"id": "v2_test_piper_dii_0005", "group": "hey", "expected": "Hey Robby", "asr": "Hi Robby", "confirmed": true}
+{"id": "v2_test_piper_dii_0010", "group": "hey", "expected": "Hej Robbie", "asr": "Kivo B.", "confirmed": false}
+{"id": "v2_test_piper_dii_0016", "group": "los", "expected": "Prima, los bitte", "asr": "Klima Los Bitel", "confirmed": false}
+{"id": "v2_test_piper_dii_0021", "group": "los", "expected": "Dann los bitte", "asr": "Dan låst betwe", "confirmed": false}
+{"id": "v2_test_piper_dii_0029", "group": "hey", "expected": "Hey Robby", "asr": "Hi hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0035", "group": "hey", "expected": "Hej Robbi", "asr": "Ki je Robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0040", "group": "hey", "expected": "He, Robbie", "asr": "Gee, copy", "confirmed": false}
+{"id": "v2_test_piper_dii_0046", "group": "los", "expected": "Los ... bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0051", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, l'hospital", "confirmed": false}
+{"id": "v2_test_piper_dii_0059", "group": "hey", "expected": "Moment, Hej Robbi", "asr": "Moment, ki robbi", "confirmed": false}
+{"id": "v2_test_piper_dii_0065", "group": "hey", "expected": "Heh Robbie", "asr": "Tier hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0070", "group": "hey", "expected": "Hey Robby", "asr": "Hi Robbie", "confirmed": true}
+{"id": "v2_test_piper_dii_0076", "group": "los", "expected": "Na schön, Soweit fertig, los bitte", "asr": "Na schön, soweit fertig, bloß bitte.", "confirmed": false}
+{"id": "v2_test_piper_dii_0081", "group": "los", "expected": "Moment, Soweit fertig, los bitte", "asr": "Moment, so weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0089", "group": "hey", "expected": "He Robbie", "asr": "Ki hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0095", "group": "hey", "expected": "He, Robby", "asr": "De hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0100", "group": "hey", "expected": "He, Robby", "asr": "Tí hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0106", "group": "los", "expected": "Los bitte", "asr": "Los Bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0111", "group": "los", "expected": "Dann los bitte", "asr": "Dan låst Bitte", "confirmed": false}
+{"id": "v2_test_piper_dii_0119", "group": "hey", "expected": "He, Robbi", "asr": "Či hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0125", "group": "hey", "expected": "Hey Robby", "asr": "High hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0130", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment, high hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0136", "group": "los", "expected": "Los ... bitte", "asr": "L'hospital", "confirmed": false}
+{"id": "v2_test_piper_dii_0141", "group": "los", "expected": "Los, bitte", "asr": "Los pite", "confirmed": false}
+{"id": "v2_test_piper_dii_0149", "group": "hey", "expected": "Alles gut, Hej, Robbie", "asr": "Alles gut, die, Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0155", "group": "hey", "expected": "He, Robbi", "asr": "Key, Popi", "confirmed": false}
+{"id": "v2_test_piper_dii_0160", "group": "hey", "expected": "Hey, Robby", "asr": "Tai Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0166", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0171", "group": "los", "expected": "Prima, los bitte", "asr": "Krima, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0179", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Früher zu Hei Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0185", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir, hi Hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0190", "group": "hey", "expected": "Hey Robby", "asr": "High hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0196", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "Soweit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0201", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0209", "group": "hey", "expected": "Moment, Danke dir. Hey Robby", "asr": "Moment, danke dir, hi Robby", "confirmed": true}
+{"id": "v2_test_piper_dii_0215", "group": "hey", "expected": "Hey Robby", "asr": "Hai a hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0220", "group": "hey", "expected": "Hej Robbi", "asr": "Qui je robis?", "confirmed": false}
+{"id": "v2_test_piper_dii_0226", "group": "los", "expected": "Los bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0231", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, bloß bitte.", "confirmed": false}
+{"id": "v2_test_piper_dii_0239", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Putzu, hi Robby.", "confirmed": true}
+{"id": "v2_test_piper_dii_0245", "group": "hey", "expected": "He, Robbie", "asr": "He copy", "confirmed": false}
+{"id": "v2_test_piper_dii_0250", "group": "hey", "expected": "Na schön, He, Robby", "asr": "Nar schön, die Robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0256", "group": "los", "expected": "Los bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0261", "group": "los", "expected": "Los bitte", "asr": "Los pite", "confirmed": false}
+{"id": "v2_test_piper_dii_0269", "group": "hey", "expected": "Moment, Hej, Robbi", "asr": "Moment, G. H.", "confirmed": false}
+{"id": "v2_test_piper_dii_0275", "group": "hey", "expected": "Na schön, Sekunde mal, hey Robby", "asr": "Na schön, Sekunde mal, hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0280", "group": "hey", "expected": "Na schön, He Robby", "asr": "Na schön, dir Hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0286", "group": "los", "expected": "Prima, los bitte", "asr": "Krima, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0291", "group": "los", "expected": "Los, bitte", "asr": "Los pite", "confirmed": false}
+{"id": "v2_test_piper_dii_0299", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0305", "group": "hey", "expected": "Hey, Robbie", "asr": "Hi, Pobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0310", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir. Hi Robby", "confirmed": true}
+{"id": "v2_test_piper_dii_0316", "group": "los", "expected": "Prima, los bitte", "asr": "Prima loosbite", "confirmed": false}
+{"id": "v2_test_piper_dii_0321", "group": "los", "expected": "Prima, los bitte", "asr": "Klima Lospitel", "confirmed": false}
+{"id": "v2_test_piper_dii_0329", "group": "hey", "expected": "Hej Robbi", "asr": "Ki Robby", "confirmed": false}
+{"id": "v2_test_piper_dii_0335", "group": "hey", "expected": "Perfekt, hey Robby", "asr": "Perfekt, high hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0340", "group": "hey", "expected": "Hej, Robbie", "asr": "Key, copy", "confirmed": false}
+{"id": "v2_test_piper_dii_0346", "group": "los", "expected": "Los bitte", "asr": "Los bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0351", "group": "los", "expected": "Prima, los bitte", "asr": "Klima, Losbitte", "confirmed": false}
+{"id": "v2_test_piper_dii_0359", "group": "hey", "expected": "Heh, Robbi", "asr": "Key hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0365", "group": "hey", "expected": "Sekunde mal, hey Robby", "asr": "Se konde mal, hai hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0370", "group": "hey", "expected": "Hej Robbi", "asr": "Qui robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0376", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, bloß bitte.", "confirmed": false}
+{"id": "v2_test_piper_dii_0381", "group": "los", "expected": "Dann los bitte", "asr": "Dan råsbitte", "confirmed": false}
+{"id": "v2_test_piper_dii_0389", "group": "hey", "expected": "Hey Robby", "asr": "Hi hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0395", "group": "hey", "expected": "Hej, Robbi", "asr": "Gee, poppy", "confirmed": false}
+{"id": "v2_test_piper_dii_0400", "group": "hey", "expected": "Hey Robby", "asr": "Hi, Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0406", "group": "los", "expected": "Prima, los bitte", "asr": "Prima los bete", "confirmed": false}
+{"id": "v2_test_piper_dii_0411", "group": "los", "expected": "Moment, Du kannst anfangen, los bitte", "asr": "Moment, du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0419", "group": "hey", "expected": "Heh, Robby", "asr": "Key COVID", "confirmed": false}
+{"id": "v2_test_piper_dii_0425", "group": "hey", "expected": "Hey Robby", "asr": "Hi Robbie", "confirmed": true}
+{"id": "v2_test_piper_dii_0430", "group": "hey", "expected": "Hej, Robby", "asr": "Key Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0436", "group": "los", "expected": "Alles gut, Du kannst anfangen, los bitte", "asr": "Alles gut, du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r420_0001", "group": "los", "expected": "Moment, Los, bitte", "asr": "Moment los, bitter.", "confirmed": false}
+{"id": "v2_test_silero_r420_0009", "group": "hey", "expected": "Heh, Robby", "asr": "Hé, hoppi!", "confirmed": false}
+{"id": "v2_test_silero_r420_0015", "group": "hey", "expected": "Hej Robbi", "asr": "E RABI!", "confirmed": false}
+{"id": "v2_test_silero_r420_0020", "group": "hey", "expected": "Moment, Hey, Robbie", "asr": "moment, hey, obviously.", "confirmed": false}
+{"id": "v2_test_silero_r420_0026", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r420_0031", "group": "los", "expected": "Los bitte", "asr": "Lord speaker", "confirmed": false}
+{"id": "v2_test_silero_r420_0039", "group": "hey", "expected": "Hej Robbi", "asr": "Che rappri!", "confirmed": false}
+{"id": "v2_test_silero_r420_0045", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r421_0000", "group": "hey", "expected": "Moment, He Robby", "asr": "Moment Herobi", "confirmed": false}
+{"id": "v2_test_silero_r421_0006", "group": "los", "expected": "Alles gut, Los bitte", "asr": "Alles gut los hätte.", "confirmed": false}
+{"id": "v2_test_silero_r421_0011", "group": "los", "expected": "Moment, Los ... bitte", "asr": "Moment los Hätte.", "confirmed": false}
+{"id": "v2_test_silero_r421_0019", "group": "hey", "expected": "Heh, Robby", "asr": "He rody!", "confirmed": false}
+{"id": "v2_test_silero_r421_0025", "group": "hey", "expected": "Hey, Robby", "asr": "Hey, ogy!", "confirmed": false}
+{"id": "v2_test_silero_r421_0030", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment A i Rot B.", "confirmed": false}
+{"id": "v2_test_silero_r421_0036", "group": "los", "expected": "Los, bitte", "asr": "No, stitter", "confirmed": false}
+{"id": "v2_test_silero_r421_0041", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r421_0049", "group": "hey", "expected": "Hey Robby", "asr": "Hej ho i", "confirmed": false}
+{"id": "v2_test_silero_r422_0005", "group": "hey", "expected": "Sekunde mal, hey Robby", "asr": "Sekunde mal Hairobi", "confirmed": false}
+{"id": "v2_test_silero_r422_0010", "group": "hey", "expected": "Alles gut, Hej, Robby", "asr": "Alles gut, hey, Robby", "confirmed": true}
+{"id": "v2_test_silero_r422_0016", "group": "los", "expected": "Los bitte", "asr": "Los bitte", "confirmed": true}
+{"id": "v2_test_silero_r422_0021", "group": "los", "expected": "Los ... bitte", "asr": "Lauris, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r422_0029", "group": "hey", "expected": "Hej, Robby", "asr": "Hey, Robbit!", "confirmed": false}
+{"id": "v2_test_silero_r422_0035", "group": "hey", "expected": "He, Robby", "asr": "Helt rovigt!", "confirmed": false}
+{"id": "v2_test_silero_r422_0040", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir. Hi, Robi.", "confirmed": true}
+{"id": "v2_test_silero_r422_0046", "group": "los", "expected": "Prima, los bitte", "asr": "Brümer, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r423_0001", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r423_0009", "group": "hey", "expected": "Hey Robbi", "asr": "Hei, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r423_0015", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir. Hey, Robby.", "confirmed": true}
+{"id": "v2_test_silero_r423_0020", "group": "hey", "expected": "Hey Robby", "asr": "Hej, Robbi!", "confirmed": true}
+{"id": "v2_test_silero_r423_0026", "group": "los", "expected": "Los ... bitte", "asr": "Los die, bitte!", "confirmed": false}
+{"id": "v2_test_silero_r423_0031", "group": "los", "expected": "Dann los bitte", "asr": "Dunlo's bitter", "confirmed": false}
+{"id": "v2_test_silero_r423_0039", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu, hei Robby!", "confirmed": true}
+{"id": "v2_test_silero_r423_0045", "group": "hey", "expected": "Alles gut, Hey Robby", "asr": "Alles gut, Heirombi.", "confirmed": false}
+{"id": "v2_test_silero_r424_0000", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir, hai Robby!", "confirmed": false}
+{"id": "v2_test_silero_r424_0006", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r424_0011", "group": "los", "expected": "Alles gut, Los ... bitte", "asr": "Alles gut, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r424_0019", "group": "hey", "expected": "He, Robbi", "asr": "Hey, harpy!", "confirmed": false}
+{"id": "v2_test_silero_r424_0025", "group": "hey", "expected": "Hey, Robby", "asr": "Hi, Hospee", "confirmed": false}
+{"id": "v2_test_silero_r424_0030", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Rapin!", "confirmed": false}
+{"id": "v2_test_silero_r424_0036", "group": "los", "expected": "Prima, los bitte", "asr": "Freema, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r424_0041", "group": "los", "expected": "Prima, los bitte", "asr": "Fröhma, los, bitte!", "confirmed": true}
+{"id": "v2_test_silero_r424_0049", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir, hi Robi.", "confirmed": true}
+{"id": "v2_test_silero_r425_0005", "group": "hey", "expected": "Heh, Robby", "asr": "Hej, hvorby", "confirmed": false}
+{"id": "v2_test_silero_r425_0010", "group": "hey", "expected": "Hej Robbi", "asr": "Hey Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r425_0016", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte!", "confirmed": true}
+{"id": "v2_test_silero_r425_0021", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte!", "confirmed": true}
+{"id": "v2_test_silero_r425_0029", "group": "hey", "expected": "Alles gut, Hey Robbi", "asr": "Alles gut, Heirobi", "confirmed": false}
+{"id": "v2_test_silero_r425_0035", "group": "hey", "expected": "Moment, Hej Robbie", "asr": "Romente robi", "confirmed": false}
+{"id": "v2_test_silero_r425_0040", "group": "hey", "expected": "He Robby", "asr": "", "confirmed": false}
+{"id": "v2_test_silero_r425_0046", "group": "los", "expected": "Los, bitte", "asr": "L'OSPETA", "confirmed": false}
+{"id": "v2_test_silero_r426_0001", "group": "los", "expected": "Dann los bitte", "asr": "Done lose bitter", "confirmed": false}
+{"id": "v2_test_silero_r426_0009", "group": "hey", "expected": "Moment, Heh Robbie", "asr": "Må man tager", "confirmed": false}
+{"id": "v2_test_silero_r426_0015", "group": "hey", "expected": "Hey, Robbie", "asr": "Hej, jeg dropp det.", "confirmed": false}
+{"id": "v2_test_silero_r426_0020", "group": "hey", "expected": "Moment, Hej Robbie", "asr": "Må man tager", "confirmed": false}
+{"id": "v2_test_silero_r426_0026", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt bloß bitter", "confirmed": false}
+{"id": "v2_test_silero_r426_0031", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r426_0039", "group": "hey", "expected": "Hej Robbie", "asr": "Hey, Rob!", "confirmed": false}
+{"id": "v2_test_silero_r426_0045", "group": "hey", "expected": "Na schön, Sekunde mal, hey Robby", "asr": "Nach schön Sekunde mal Hey Rockby", "confirmed": false}
+{"id": "v2_test_silero_r427_0000", "group": "hey", "expected": "Moment, Heh Robbie", "asr": "Μ'αν πι", "confirmed": false}
+{"id": "v2_test_silero_r427_0006", "group": "los", "expected": "Na schön, Prima, los bitte", "asr": "Na schön, prima, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r427_0011", "group": "los", "expected": "Na schön, Los, bitte", "asr": "Na schön, los, bitter.", "confirmed": false}
+{"id": "v2_test_silero_r427_0019", "group": "hey", "expected": "Hej, Robby", "asr": "Ei, Robi!", "confirmed": false}
+{"id": "v2_test_silero_r427_0025", "group": "hey", "expected": "Heh, Robbie", "asr": "Hier hoppű!", "confirmed": false}
+{"id": "v2_test_silero_r427_0030", "group": "hey", "expected": "Hey Robbi", "asr": "Hai Robby!", "confirmed": false}
+{"id": "v2_test_silero_r427_0036", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, l'ospite!", "confirmed": false}
+{"id": "v2_test_silero_r427_0041", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r427_0049", "group": "hey", "expected": "Heh Robbie", "asr": "Hiro!", "confirmed": false}
+{"id": "v2_test_silero_r428_0005", "group": "hey", "expected": "Heh, Robby", "asr": "I grumpy", "confirmed": false}
+{"id": "v2_test_silero_r428_0010", "group": "hey", "expected": "Hej, Robbi", "asr": "", "confirmed": false}
+{"id": "v2_test_silero_r428_0016", "group": "los", "expected": "Los, bitte", "asr": "Noch es ist bitter.", "confirmed": false}
+{"id": "v2_test_silero_r428_0021", "group": "los", "expected": "Los, bitte", "asr": "Loch better", "confirmed": false}
+{"id": "v2_test_silero_r428_0029", "group": "hey", "expected": "Hej Robby", "asr": "Il rempli.", "confirmed": false}
+{"id": "v2_test_silero_r428_0035", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment High E Rogby", "confirmed": false}
+{"id": "v2_test_silero_r428_0040", "group": "hey", "expected": "Alles gut, He, Robbi", "asr": "Alles gut, Herr Robby.", "confirmed": false}
+{"id": "v2_test_silero_r428_0046", "group": "los", "expected": "Na schön, Los bitte", "asr": "Na schön, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r429_0001", "group": "los", "expected": "Alles gut, Los ... bitte", "asr": "Alles gut los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r429_0009", "group": "hey", "expected": "Hey Robby", "asr": "Hej, hoppi!", "confirmed": false}
+{"id": "v2_test_silero_r429_0015", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment hai robi", "confirmed": false}
+{"id": "v2_test_silero_r429_0020", "group": "hey", "expected": "Hey Robbi", "asr": "Hi, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r429_0026", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, los, bitte!", "confirmed": true}
+{"id": "v2_test_silero_r429_0031", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r429_0039", "group": "hey", "expected": "Heh Robby", "asr": "Heroppe", "confirmed": false}
+{"id": "v2_test_silero_r429_0045", "group": "hey", "expected": "Hej Robby", "asr": "He hobbit!", "confirmed": false}
+{"id": "v2_test_silero_r430_0000", "group": "hey", "expected": "Heh, Robbi", "asr": "Her!", "confirmed": false}
+{"id": "v2_test_silero_r430_0006", "group": "los", "expected": "Los bitte", "asr": "Loris, bitte!", "confirmed": false}
+{"id": "v2_test_silero_r430_0011", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r430_0019", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Rogby!", "confirmed": false}
+{"id": "v2_test_silero_r430_0025", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu, hej Robby!", "confirmed": true}
+{"id": "v2_test_silero_r430_0030", "group": "hey", "expected": "Heh, Robbie", "asr": "Hier oké!", "confirmed": false}
+{"id": "v2_test_silero_r430_0036", "group": "los", "expected": "Moment, Los, bitte", "asr": "Momentlos bitter", "confirmed": false}
+{"id": "v2_test_silero_r430_0041", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r430_0049", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Rappy!", "confirmed": false}
+{"id": "v2_test_silero_r431_0005", "group": "hey", "expected": "Hej, Robby", "asr": "Hey, you all be", "confirmed": false}
+{"id": "v2_test_silero_r431_0010", "group": "hey", "expected": "He, Robby", "asr": "Have been", "confirmed": false}
+{"id": "v2_test_silero_r431_0016", "group": "los", "expected": "Los, bitte", "asr": "L'OSPITA!", "confirmed": false}
+{"id": "v2_test_silero_r431_0021", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt bloß better!", "confirmed": false}
+{"id": "v2_test_silero_r431_0029", "group": "hey", "expected": "Moment, He Robbie", "asr": "Moment harobi", "confirmed": false}
+{"id": "v2_test_silero_r431_0035", "group": "hey", "expected": "He Robbie", "asr": "Europa!", "confirmed": false}
+{"id": "v2_test_silero_r431_0040", "group": "hey", "expected": "Heh Robbie", "asr": "Herop", "confirmed": false}
+{"id": "v2_test_silero_r431_0046", "group": "los", "expected": "Dann los bitte", "asr": "Dann loos better!", "confirmed": false}
+{"id": "v2_test_silero_r432_0001", "group": "los", "expected": "Prima, los bitte", "asr": "Prima los pete", "confirmed": false}
+{"id": "v2_test_silero_r432_0009", "group": "hey", "expected": "He, Robbie", "asr": "Hei, roppi!", "confirmed": false}
+{"id": "v2_test_silero_r432_0015", "group": "hey", "expected": "Heh Robby", "asr": "Hiropi", "confirmed": false}
+{"id": "v2_test_silero_r432_0020", "group": "hey", "expected": "Hey, Robbi", "asr": "Hey, Hoppy!", "confirmed": false}
+{"id": "v2_test_silero_r432_0026", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weitfertig, bloß bitte.", "confirmed": false}
+{"id": "v2_test_silero_r432_0031", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r432_0039", "group": "hey", "expected": "He Robbi", "asr": "Her roppy!", "confirmed": false}
+{"id": "v2_test_silero_r432_0045", "group": "hey", "expected": "Hey Robby", "asr": "Hai Robbie!", "confirmed": false}
+{"id": "v2_test_silero_r433_0000", "group": "hey", "expected": "Alles gut, Heh Robby", "asr": "Alles gut, Heron!", "confirmed": false}
+{"id": "v2_test_silero_r433_0006", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r433_0011", "group": "los", "expected": "Moment, Dann los bitte", "asr": "Moment, dann los bitter.", "confirmed": false}
+{"id": "v2_test_silero_r433_0019", "group": "hey", "expected": "Sekunde mal, hey Robby", "asr": "Sekunde mal Hai Rock B", "confirmed": false}
+{"id": "v2_test_silero_r433_0025", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment hai robi", "confirmed": false}
+{"id": "v2_test_silero_r433_0030", "group": "hey", "expected": "He Robbi", "asr": "Hello!", "confirmed": false}
+{"id": "v2_test_silero_r433_0036", "group": "los", "expected": "Los, bitte", "asr": "law is bitter", "confirmed": false}
+{"id": "v2_test_silero_r433_0041", "group": "los", "expected": "Los bitte", "asr": "Law's bitter", "confirmed": false}
+{"id": "v2_test_silero_r433_0049", "group": "hey", "expected": "Hey Robby", "asr": "Hi, Robbie", "confirmed": true}
+{"id": "v2_test_silero_r434_0005", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r434_0010", "group": "hey", "expected": "Hey Robbie", "asr": "Hi, Robin!", "confirmed": false}
+{"id": "v2_test_silero_r434_0016", "group": "los", "expected": "Na schön, Prima, los bitte", "asr": "Na schön, prima, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r434_0021", "group": "los", "expected": "Alles gut, Wir sind bereit, los bitte", "asr": "Alles gut, wir sind bereitlos, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r434_0029", "group": "hey", "expected": "He Robby", "asr": "And all the", "confirmed": false}
+{"id": "v2_test_silero_r434_0035", "group": "hey", "expected": "Alles gut, Hej Robbie", "asr": "Alles gut, hey Robi.", "confirmed": true}
+{"id": "v2_test_silero_r434_0040", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Arby!", "confirmed": false}
+{"id": "v2_test_silero_r434_0046", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r435_0001", "group": "los", "expected": "Na schön, Dann los bitte", "asr": "Nerschön, dann los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r435_0009", "group": "hey", "expected": "Moment, Heh, Robbie", "asr": "Moment he obi", "confirmed": false}
+{"id": "v2_test_silero_r435_0015", "group": "hey", "expected": "Heh Robby", "asr": "He robi", "confirmed": true}
+{"id": "v2_test_silero_r435_0020", "group": "hey", "expected": "Na schön, Hey Robby", "asr": "Une schön Hairobi", "confirmed": false}
+{"id": "v2_test_silero_r435_0026", "group": "los", "expected": "Moment, Jetzt los bitte", "asr": "Moment jetzt los bitte!", "confirmed": true}
+{"id": "v2_test_silero_r435_0031", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst Anfang gehen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r435_0039", "group": "hey", "expected": "He, Robby", "asr": "You will be", "confirmed": false}
+{"id": "v2_test_silero_r435_0045", "group": "hey", "expected": "Hey Robbie", "asr": "Hey, Ruby!", "confirmed": false}
+{"id": "v2_test_piper_dii_0000", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0006", "group": "los", "expected": "Los ... bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0011", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0019", "group": "hey", "expected": "Alles gut, He Robbi", "asr": "Alles gut, vier Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0025", "group": "hey", "expected": "Hej, Robbi", "asr": "Key Hobbby", "confirmed": false}
+{"id": "v2_test_piper_dii_0030", "group": "hey", "expected": "Hey Robby", "asr": "Hi Robbie", "confirmed": true}
+{"id": "v2_test_piper_dii_0036", "group": "los", "expected": "Alles gut, Los bitte", "asr": "Alles gut, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0041", "group": "los", "expected": "Los, bitte", "asr": "Los bite", "confirmed": false}
+{"id": "v2_test_piper_dii_0049", "group": "hey", "expected": "Hej Robby", "asr": "Ki ji robí", "confirmed": false}
+{"id": "v2_test_piper_dii_0055", "group": "hey", "expected": "Hej Robbi", "asr": "Dear Robby", "confirmed": false}
+{"id": "v2_test_piper_dii_0060", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu, high hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0066", "group": "los", "expected": "Los bitte", "asr": "L'OSPITHE", "confirmed": false}
+{"id": "v2_test_piper_dii_0071", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, bloß bitte.", "confirmed": false}
+{"id": "v2_test_piper_dii_0079", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu, high hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0085", "group": "hey", "expected": "Moment, Hej Robbie", "asr": "Moment, ki robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0090", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir. Hi Robby.", "confirmed": true}
+{"id": "v2_test_piper_dii_0096", "group": "los", "expected": "Na schön, Los, bitte", "asr": "Na schön, los, bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0101", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0109", "group": "hey", "expected": "Alles gut, Hey Robby", "asr": "Alles gut, hi Robby.", "confirmed": true}
+{"id": "v2_test_piper_dii_0115", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0120", "group": "hey", "expected": "Hey Robby", "asr": "High hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0126", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0131", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0139", "group": "hey", "expected": "Alles gut, He Robbi", "asr": "Alles gut, Tier Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0145", "group": "hey", "expected": "He, Robbie", "asr": "T. Copy", "confirmed": false}
+{"id": "v2_test_piper_dii_0150", "group": "hey", "expected": "Moment, Hej Robbi", "asr": "Moment, ki hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0156", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0161", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0169", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0175", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobbby", "confirmed": false}
+{"id": "v2_test_piper_dii_0180", "group": "hey", "expected": "Hej Robbi", "asr": "Gij, Robby", "confirmed": false}
+{"id": "v2_test_piper_dii_0186", "group": "los", "expected": "Prima, los bitte", "asr": "Klima, L'hospitel", "confirmed": false}
+{"id": "v2_test_piper_dii_0191", "group": "los", "expected": "Dann los bitte", "asr": "Dann los, bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0199", "group": "hey", "expected": "Hej Robbi", "asr": "Ti je robi?", "confirmed": false}
+{"id": "v2_test_piper_dii_0205", "group": "hey", "expected": "Alles gut, Hej Robbi", "asr": "Alles gut, Kierobi.", "confirmed": false}
+{"id": "v2_test_piper_dii_0210", "group": "hey", "expected": "Heh Robbi", "asr": "Ki robí?", "confirmed": false}
+{"id": "v2_test_piper_dii_0216", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "Soweit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0221", "group": "los", "expected": "Prima, los bitte", "asr": "Krima, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0229", "group": "hey", "expected": "He, Robbi", "asr": "Key Hobbby", "confirmed": false}
+{"id": "v2_test_piper_dii_0235", "group": "hey", "expected": "Hey Robby", "asr": "High hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0240", "group": "hey", "expected": "Hej Robbi", "asr": "Gij robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0246", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0251", "group": "los", "expected": "Moment, Soweit fertig, los bitte", "asr": "Moment, so weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0259", "group": "hey", "expected": "Hej Robbi", "asr": "Ki robí", "confirmed": false}
+{"id": "v2_test_piper_dii_0265", "group": "hey", "expected": "Na schön, Heh Robby", "asr": "Na schön, dear Hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0270", "group": "hey", "expected": "He Robby", "asr": "Či je hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0276", "group": "los", "expected": "Dann los bitte", "asr": "Dan lospited", "confirmed": false}
+{"id": "v2_test_piper_dii_0281", "group": "los", "expected": "Los, bitte", "asr": "Los bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0289", "group": "hey", "expected": "Heh Robbi", "asr": "Ti hobbí", "confirmed": false}
+{"id": "v2_test_piper_dii_0295", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0300", "group": "hey", "expected": "Heh, Robbi", "asr": "Gee, copy", "confirmed": false}
+{"id": "v2_test_piper_dii_0306", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0311", "group": "los", "expected": "Los, bitte", "asr": "Los bit", "confirmed": false}
+{"id": "v2_test_piper_dii_0319", "group": "hey", "expected": "Hey Robby", "asr": "Hi Robbie", "confirmed": true}
+{"id": "v2_test_piper_dii_0325", "group": "hey", "expected": "He, Robbie", "asr": "Probi", "confirmed": false}
+{"id": "v2_test_piper_dii_0330", "group": "hey", "expected": "He Robbi", "asr": "Či je hobby?", "confirmed": false}
+{"id": "v2_test_piper_dii_0336", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0341", "group": "los", "expected": "Los bitte", "asr": "L'Osbite", "confirmed": false}
+{"id": "v2_test_piper_dii_0349", "group": "hey", "expected": "Hej, Robbie", "asr": "Gij, copy", "confirmed": false}
+{"id": "v2_test_piper_dii_0355", "group": "hey", "expected": "Hey Robbie", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0360", "group": "hey", "expected": "Hej Robbi", "asr": "Ki robí", "confirmed": false}
+{"id": "v2_test_piper_dii_0366", "group": "los", "expected": "Dann los bitte", "asr": "Dann los, bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0371", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, l'hospitel", "confirmed": false}
+{"id": "v2_test_piper_dii_0379", "group": "hey", "expected": "Hey Robby", "asr": "Kaya robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0385", "group": "hey", "expected": "Hej Robbi", "asr": "Ki robí", "confirmed": false}
+{"id": "v2_test_piper_dii_0390", "group": "hey", "expected": "Na schön, Hej Robbi", "asr": "Naschen, die Robby", "confirmed": false}
+{"id": "v2_test_piper_dii_0396", "group": "los", "expected": "Alles gut, Du kannst anfangen, los bitte", "asr": "Alles gut, du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0401", "group": "los", "expected": "Moment, Dann los bitte", "asr": "Moment, dann los bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0409", "group": "hey", "expected": "He, Robbie", "asr": "De Pobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0415", "group": "hey", "expected": "Perfekt, hey Robby", "asr": "Perfekt, high hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0420", "group": "hey", "expected": "Moment, Hej Robby", "asr": "Moment, Kiyo Robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0426", "group": "los", "expected": "Los ... bitte", "asr": "Los bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0431", "group": "los", "expected": "Los, bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0439", "group": "hey", "expected": "Hey, Robbie", "asr": "Hi, Pobby", "confirmed": false}
+{"id": "v2_test_silero_r420_0005", "group": "hey", "expected": "Heh Robbi", "asr": "Si rabi!", "confirmed": false}
+{"id": "v2_test_silero_r420_0010", "group": "hey", "expected": "He, Robbie", "asr": "Hey, hoppia!", "confirmed": false}
+{"id": "v2_test_silero_r420_0016", "group": "los", "expected": "Los bitte", "asr": "Loss bitter", "confirmed": false}
+{"id": "v2_test_silero_r420_0021", "group": "los", "expected": "Alles gut, Soweit fertig, los bitte", "asr": "Alles gut, so weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r420_0029", "group": "hey", "expected": "Moment, Hej Robbi", "asr": "Mament, hey, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r420_0035", "group": "hey", "expected": "Na schön, Hey Robby", "asr": "Na schön, hey Robbie.", "confirmed": true}
+{"id": "v2_test_silero_r420_0040", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu, hey Robby!", "confirmed": true}
+{"id": "v2_test_silero_r420_0046", "group": "los", "expected": "Los bitte", "asr": "Loas bitter", "confirmed": false}
+{"id": "v2_test_silero_r421_0001", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r421_0009", "group": "hey", "expected": "Na schön, Hej Robbi", "asr": "en er søn heroppe i", "confirmed": false}
+{"id": "v2_test_silero_r421_0015", "group": "hey", "expected": "Heh, Robbi", "asr": "I ropi!", "confirmed": false}
+{"id": "v2_test_silero_r421_0020", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment have i", "confirmed": false}
+{"id": "v2_test_silero_r421_0026", "group": "los", "expected": "Los ... bitte", "asr": "Loas, get", "confirmed": false}
+{"id": "v2_test_silero_r421_0031", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r421_0039", "group": "hey", "expected": "He, Robbi", "asr": "Ih, robi!", "confirmed": false}
+{"id": "v2_test_silero_r421_0045", "group": "hey", "expected": "Hej Robbie", "asr": "Il repit.", "confirmed": false}
+{"id": "v2_test_silero_r422_0000", "group": "hey", "expected": "Hej Robbi", "asr": "Hey Raupit!", "confirmed": false}
+{"id": "v2_test_silero_r422_0006", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0011", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0019", "group": "hey", "expected": "Hey Robby", "asr": "Ai, ropi!", "confirmed": false}
+{"id": "v2_test_silero_r422_0025", "group": "hey", "expected": "Heh, Robby", "asr": "Hej Roger!", "confirmed": false}
+{"id": "v2_test_silero_r422_0030", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hör zu Hairobi", "confirmed": false}
+{"id": "v2_test_silero_r422_0036", "group": "los", "expected": "Los ... bitte", "asr": "Loris, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r422_0041", "group": "los", "expected": "Alles gut, Soweit fertig, los bitte", "asr": "Alles gut, soweit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r422_0049", "group": "hey", "expected": "Na schön, He Robbi", "asr": "Na schön, Herr Robbie.", "confirmed": false}
+{"id": "v2_test_silero_r423_0005", "group": "hey", "expected": "Moment, Hör zu, hey Robby", "asr": "Moment hört zu Hairobi", "confirmed": false}
+{"id": "v2_test_silero_r423_0010", "group": "hey", "expected": "Moment, Hey Robbie", "asr": "Moment, hai roppi", "confirmed": false}
+{"id": "v2_test_silero_r423_0016", "group": "los", "expected": "Los, bitte", "asr": "Lords, bitter", "confirmed": false}
+{"id": "v2_test_silero_r423_0021", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt bloß bitte.", "confirmed": false}
+{"id": "v2_test_silero_r423_0029", "group": "hey", "expected": "Heh Robbie", "asr": "Hier roppby", "confirmed": false}
+{"id": "v2_test_silero_r423_0035", "group": "hey", "expected": "Alles gut, Hej Robbi", "asr": "Alles gut, hey, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r423_0040", "group": "hey", "expected": "Moment, Hej, Robby", "asr": "Må man Trophy", "confirmed": false}
+{"id": "v2_test_silero_r423_0046", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r424_0001", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r424_0009", "group": "hey", "expected": "Hey Robby", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r424_0015", "group": "hey", "expected": "Hej, Robbi", "asr": "Hey, gospel!", "confirmed": false}
+{"id": "v2_test_silero_r424_0020", "group": "hey", "expected": "He Robbie", "asr": "Her hoppet!", "confirmed": false}
+{"id": "v2_test_silero_r424_0026", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r424_0031", "group": "los", "expected": "Moment, Los bitte", "asr": "Moment, los bitter", "confirmed": false}
+{"id": "v2_test_silero_r424_0039", "group": "hey", "expected": "Perfekt, hey Robby", "asr": "Perfect, hi Robbie", "confirmed": true}
+{"id": "v2_test_silero_r424_0045", "group": "hey", "expected": "He Robbi", "asr": "Her ropi", "confirmed": false}
+{"id": "v2_test_silero_r425_0000", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r425_0006", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte!", "confirmed": true}
+{"id": "v2_test_silero_r425_0011", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r425_0019", "group": "hey", "expected": "Heh Robbie", "asr": "Heroggy", "confirmed": false}
+{"id": "v2_test_silero_r425_0025", "group": "hey", "expected": "Alles gut, Heh Robbi", "asr": "Alles gut, Herr Robby!", "confirmed": false}
+{"id": "v2_test_silero_r425_0030", "group": "hey", "expected": "Heh, Robbi", "asr": "Hey, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r425_0036", "group": "los", "expected": "Los ... bitte", "asr": "Los šitter", "confirmed": false}
+{"id": "v2_test_silero_r425_0041", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen. Los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r425_0049", "group": "hey", "expected": "Heh, Robbi", "asr": "Hey, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r426_0005", "group": "hey", "expected": "Heh Robbi", "asr": "Her bliver!", "confirmed": false}
+{"id": "v2_test_silero_r426_0010", "group": "hey", "expected": "Hey, Robbi", "asr": "Hi, Rot to be.", "confirmed": false}
+{"id": "v2_test_silero_r426_0016", "group": "los", "expected": "Prima, los bitte", "asr": "Prima los bitte", "confirmed": true}
+{"id": "v2_test_silero_r426_0021", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangenlos, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r426_0029", "group": "hey", "expected": "Moment, He Robbi", "asr": "Moment herobi", "confirmed": false}
+{"id": "v2_test_silero_r426_0035", "group": "hey", "expected": "Hey, Robby", "asr": "I'd rather be", "confirmed": false}
+{"id": "v2_test_silero_r426_0040", "group": "hey", "expected": "Alles gut, Hej Robbi", "asr": "Alles gut, hey Rogby!", "confirmed": false}
+{"id": "v2_test_silero_r426_0046", "group": "los", "expected": "Los bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_silero_r427_0001", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, bloß bitte.", "confirmed": false}
+{"id": "v2_test_silero_r427_0009", "group": "hey", "expected": "Hey, Robbie", "asr": "Ai, hoppi!", "confirmed": false}
+{"id": "v2_test_silero_r427_0015", "group": "hey", "expected": "Hej Robbie", "asr": "", "confirmed": false}
+{"id": "v2_test_silero_r427_0020", "group": "hey", "expected": "Alles gut, Perfekt, hey Robby", "asr": "Alles gut, perfekt, hei, Robin.", "confirmed": false}
+{"id": "v2_test_silero_r427_0026", "group": "los", "expected": "Los, bitte", "asr": "Los bitter", "confirmed": false}
+{"id": "v2_test_silero_r427_0031", "group": "los", "expected": "Moment, Dann los bitte", "asr": "Moment, dann los bitter", "confirmed": false}
+{"id": "v2_test_silero_r427_0039", "group": "hey", "expected": "Hey Robbie", "asr": "Hej, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r427_0045", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Robin!", "confirmed": false}
+{"id": "v2_test_silero_r428_0000", "group": "hey", "expected": "Hey Robby", "asr": "Der Heroby", "confirmed": false}
+{"id": "v2_test_silero_r428_0006", "group": "los", "expected": "Los bitte", "asr": "Loss bitter", "confirmed": false}
+{"id": "v2_test_silero_r428_0011", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r428_0019", "group": "hey", "expected": "Hej Robby", "asr": "Here we rock.", "confirmed": false}
+{"id": "v2_test_silero_r428_0025", "group": "hey", "expected": "Hey Robby", "asr": "I rapi", "confirmed": false}
+{"id": "v2_test_silero_r428_0030", "group": "hey", "expected": "Hej Robbie", "asr": "Die Ruckby", "confirmed": false}
+{"id": "v2_test_silero_r428_0036", "group": "los", "expected": "Moment, Jetzt los bitte", "asr": "Moment. Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r428_0041", "group": "los", "expected": "Dann los bitte", "asr": "Dann los Bitte", "confirmed": true}
+{"id": "v2_test_silero_r428_0049", "group": "hey", "expected": "Hey, Robbie", "asr": "Parci, Robby.", "confirmed": false}
+{"id": "v2_test_silero_r429_0005", "group": "hey", "expected": "He, Robbie", "asr": "Hey Robby!", "confirmed": true}
+{"id": "v2_test_silero_r429_0010", "group": "hey", "expected": "Hey Robby", "asr": "Hey Hoppy!", "confirmed": false}
+{"id": "v2_test_silero_r429_0016", "group": "los", "expected": "Los, bitte", "asr": "Lors bitte!", "confirmed": false}
+{"id": "v2_test_silero_r429_0021", "group": "los", "expected": "Na schön, Wir sind bereit, los bitte", "asr": "Na schön, wir sind bereitlos, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r429_0029", "group": "hey", "expected": "Heh, Robby", "asr": "Hey Robby", "confirmed": true}
+{"id": "v2_test_silero_r429_0035", "group": "hey", "expected": "Sekunde mal, hey Robby", "asr": "Sekunde mal, Heiro", "confirmed": false}
+{"id": "v2_test_silero_r429_0040", "group": "hey", "expected": "He, Robbi", "asr": "Γη", "confirmed": false}
+{"id": "v2_test_silero_r429_0046", "group": "los", "expected": "Moment, Prima, los bitte", "asr": "Moment prima, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r430_0001", "group": "los", "expected": "Los, bitte", "asr": "Loris, bitte!", "confirmed": false}
+{"id": "v2_test_silero_r430_0009", "group": "hey", "expected": "Hey, Robbi", "asr": "Hey, Hoppy!", "confirmed": false}
+{"id": "v2_test_silero_r430_0015", "group": "hey", "expected": "Moment, Hej, Robbie", "asr": "Moment Heliorby", "confirmed": false}
+{"id": "v2_test_silero_r430_0020", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment, hai robi", "confirmed": false}
+{"id": "v2_test_silero_r430_0026", "group": "los", "expected": "Alles gut, Jetzt los bitte", "asr": "Alles gut, jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r430_0031", "group": "los", "expected": "Los ... bitte", "asr": "Louis Ditter", "confirmed": false}
+{"id": "v2_test_silero_r430_0039", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r430_0045", "group": "hey", "expected": "Alles gut, Hej, Robbie", "asr": "Alles gut, hey, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r431_0000", "group": "hey", "expected": "Alles gut, Heh, Robby", "asr": "Alles gut, he, Robin!", "confirmed": false}
+{"id": "v2_test_silero_r431_0006", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r431_0011", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r431_0019", "group": "hey", "expected": "Hey Robby", "asr": "Ai, óbi!", "confirmed": false}
+{"id": "v2_test_silero_r431_0025", "group": "hey", "expected": "Heh, Robby", "asr": "Hey, a lot of", "confirmed": false}
+{"id": "v2_test_silero_r431_0030", "group": "hey", "expected": "Hey Robby", "asr": "Hej hoppin!", "confirmed": false}
+{"id": "v2_test_silero_r431_0036", "group": "los", "expected": "Los bitte", "asr": "Los better", "confirmed": false}
+{"id": "v2_test_silero_r431_0041", "group": "los", "expected": "Los ... bitte", "asr": "Los bitter", "confirmed": false}
+{"id": "v2_test_silero_r431_0049", "group": "hey", "expected": "Hey Robbi", "asr": "Hej hoppim!", "confirmed": false}
+{"id": "v2_test_silero_r432_0005", "group": "hey", "expected": "Hej Robbi", "asr": "He roppy", "confirmed": false}
+{"id": "v2_test_silero_r432_0010", "group": "hey", "expected": "Alles gut, Hey, Robbi", "asr": "Alles gut, hei, Robby.", "confirmed": true}
+{"id": "v2_test_silero_r432_0016", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r432_0021", "group": "los", "expected": "Dann los bitte", "asr": "Dann los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r432_0029", "group": "hey", "expected": "Hey Robby", "asr": "Hej op i", "confirmed": false}
+{"id": "v2_test_silero_r432_0035", "group": "hey", "expected": "Hej, Robby", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r432_0040", "group": "hey", "expected": "Hey, Robbie", "asr": "Hej, hoppi!", "confirmed": false}
+{"id": "v2_test_silero_r432_0046", "group": "los", "expected": "Los, bitte", "asr": "Los pitter", "confirmed": false}
+{"id": "v2_test_silero_r433_0001", "group": "los", "expected": "Alles gut, Los, bitte", "asr": "Alles gut, los bitter.", "confirmed": false}
+{"id": "v2_test_silero_r433_0009", "group": "hey", "expected": "Hej, Robby", "asr": "I won't be", "confirmed": false}
+{"id": "v2_test_silero_r433_0015", "group": "hey", "expected": "Moment, Hej, Robbi", "asr": "Moment hey, Robi", "confirmed": true}
+{"id": "v2_test_silero_r433_0020", "group": "hey", "expected": "Hey, Robbi", "asr": "I rabbit", "confirmed": false}
+{"id": "v2_test_silero_r433_0026", "group": "los", "expected": "Alles gut, Soweit fertig, los bitte", "asr": "Alles gut, so weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r433_0031", "group": "los", "expected": "Alles gut, Du kannst anfangen, los bitte", "asr": "Alles gut, du kannst anfangen. Los bitte.", "confirmed": true}
+{"id": "v2_test_silero_r433_0039", "group": "hey", "expected": "He, Robbi", "asr": "Robbie!", "confirmed": false}
+{"id": "v2_test_silero_r433_0045", "group": "hey", "expected": "Heh, Robbi", "asr": "Hier, Robin!", "confirmed": false}
+{"id": "v2_test_silero_r434_0000", "group": "hey", "expected": "Heh, Robby", "asr": "I rågbi", "confirmed": false}
+{"id": "v2_test_silero_r434_0006", "group": "los", "expected": "Na schön, Wir sind bereit, los bitte", "asr": "Na schön, wir sind bereitlos, bitte.", "confirmed": false}
+{"id": "v2_test_silero_r434_0011", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitter", "confirmed": false}
+{"id": "v2_test_silero_r434_0019", "group": "hey", "expected": "Moment, He, Robbi", "asr": "Moment Helbi", "confirmed": false}
+{"id": "v2_test_silero_r434_0025", "group": "hey", "expected": "Moment, Perfekt, hey Robby", "asr": "Moment perfect, high Rodby", "confirmed": false}
+{"id": "v2_test_silero_r434_0030", "group": "hey", "expected": "Moment, Hey Robby", "asr": "Moment high roll", "confirmed": false}
+{"id": "v2_test_silero_r434_0036", "group": "los", "expected": "Na schön, Dann los bitte", "asr": "Na schön, dann los, bitte.", "confirmed": true}
+{"id": "v2_test_silero_r434_0041", "group": "los", "expected": "Los, bitte", "asr": "Law's bitter", "confirmed": false}
+{"id": "v2_test_silero_r434_0049", "group": "hey", "expected": "He Robbi", "asr": "Er rollo.", "confirmed": false}
+{"id": "v2_test_silero_r435_0005", "group": "hey", "expected": "Alles gut, Hey Robby", "asr": "Alles gut, hey Robby!", "confirmed": true}
+{"id": "v2_test_silero_r435_0010", "group": "hey", "expected": "Hej Robbi", "asr": "Hey, Robbie!", "confirmed": true}
+{"id": "v2_test_silero_r435_0016", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bietet", "confirmed": false}
+{"id": "v2_test_silero_r435_0021", "group": "los", "expected": "Los bitte", "asr": "Lo spite", "confirmed": false}
+{"id": "v2_test_silero_r435_0029", "group": "hey", "expected": "Na schön, He Robbie", "asr": "Une schune héropie", "confirmed": false}
+{"id": "v2_test_silero_r435_0035", "group": "hey", "expected": "Heh, Robbie", "asr": "Ih, Rupi", "confirmed": false}
+{"id": "v2_test_silero_r435_0040", "group": "hey", "expected": "Hey Robbi", "asr": "Hey, Robby!", "confirmed": true}
+{"id": "v2_test_silero_r435_0046", "group": "los", "expected": "Los ... bitte", "asr": "Los witte", "confirmed": false}
+{"id": "v2_test_piper_dii_0001", "group": "los", "expected": "Los bitte", "asr": "Lost bitter", "confirmed": false}
+{"id": "v2_test_piper_dii_0009", "group": "hey", "expected": "Hej, Robbie", "asr": "Gij, Popi", "confirmed": false}
+{"id": "v2_test_piper_dii_0015", "group": "hey", "expected": "He, Robby", "asr": "Gee, Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0020", "group": "hey", "expected": "Na schön, Hey Robbie", "asr": "Na schön, hai Robby!", "confirmed": false}
+{"id": "v2_test_piper_dii_0026", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0031", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, bloß bitte.", "confirmed": false}
+{"id": "v2_test_piper_dii_0039", "group": "hey", "expected": "Hey Robby", "asr": "High hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0045", "group": "hey", "expected": "Alles gut, Hör zu, hey Robby", "asr": "Alles gut, führt zu, hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0050", "group": "hey", "expected": "Perfekt, hey Robby", "asr": "Perfect, high hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0056", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0061", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, los piteln", "confirmed": false}
+{"id": "v2_test_piper_dii_0069", "group": "hey", "expected": "He Robby", "asr": "Ki robí", "confirmed": false}
+{"id": "v2_test_piper_dii_0075", "group": "hey", "expected": "Na schön, Hey Robby", "asr": "Na schön, high hobby.", "confirmed": false}
+{"id": "v2_test_piper_dii_0080", "group": "hey", "expected": "Hej Robbi", "asr": "Kia hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0086", "group": "los", "expected": "Los, bitte", "asr": "Los bitet", "confirmed": false}
+{"id": "v2_test_piper_dii_0091", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0099", "group": "hey", "expected": "Hey, Robbie", "asr": "Hi, Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0105", "group": "hey", "expected": "Hej Robbi", "asr": "Dí robí.", "confirmed": false}
+{"id": "v2_test_piper_dii_0110", "group": "hey", "expected": "Na schön, Hej Robbi", "asr": "Na schön, die hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0116", "group": "los", "expected": "Los bitte", "asr": "L'OSPITE", "confirmed": false}
+{"id": "v2_test_piper_dii_0121", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0129", "group": "hey", "expected": "Heh Robbie", "asr": "Gie hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0135", "group": "hey", "expected": "Moment, Hey Robbi", "asr": "Moment, high hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0140", "group": "hey", "expected": "He, Robbi", "asr": "De Pobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0146", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0151", "group": "los", "expected": "Los, bitte", "asr": "Los bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0159", "group": "hey", "expected": "Hör zu, hey Robby", "asr": "Hrüer zu, high hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0165", "group": "hey", "expected": "Alles gut, Hey Robby", "asr": "Alles gut, hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0170", "group": "hey", "expected": "He, Robbie", "asr": "De får bi", "confirmed": false}
+{"id": "v2_test_piper_dii_0176", "group": "los", "expected": "Los ... bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0181", "group": "los", "expected": "Moment, Wir sind bereit, los bitte", "asr": "Moment, wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0189", "group": "hey", "expected": "Alles gut, He Robbi", "asr": "Ej, ist gut, dear Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0195", "group": "hey", "expected": "Moment, Hej Robbi", "asr": "Moment, kill you Robby", "confirmed": false}
+{"id": "v2_test_piper_dii_0200", "group": "hey", "expected": "He Robby", "asr": "Tie hobí", "confirmed": false}
+{"id": "v2_test_piper_dii_0206", "group": "los", "expected": "Alles gut, Prima, los bitte", "asr": "Alles gut, prima, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0211", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitten", "confirmed": false}
+{"id": "v2_test_piper_dii_0219", "group": "hey", "expected": "Hej Robbi", "asr": "Ki robí", "confirmed": false}
+{"id": "v2_test_piper_dii_0225", "group": "hey", "expected": "Moment, Danke dir. Hey Robby", "asr": "Moment, danke dir. Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0230", "group": "hey", "expected": "He Robbie", "asr": "Hier hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0236", "group": "los", "expected": "Alles gut, Jetzt los bitte", "asr": "Alles gut, jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0241", "group": "los", "expected": "Jetzt los bitte", "asr": "Jetzt los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0249", "group": "hey", "expected": "Hey Robby", "asr": "Hi Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0255", "group": "hey", "expected": "Hej Robbi", "asr": "Ki je robí?", "confirmed": false}
+{"id": "v2_test_piper_dii_0260", "group": "hey", "expected": "Hey Robby", "asr": "Hi hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0266", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, l'hospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0271", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0279", "group": "hey", "expected": "Moment, Perfekt, hey Robby", "asr": "Moment, perfekt, hi Robby.", "confirmed": true}
+{"id": "v2_test_piper_dii_0285", "group": "hey", "expected": "Hey Robbi", "asr": "Tai hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0290", "group": "hey", "expected": "Danke dir. Hey Robby", "asr": "Danke dir, hi Robby.", "confirmed": true}
+{"id": "v2_test_piper_dii_0296", "group": "los", "expected": "Du kannst anfangen, los bitte", "asr": "Du kannst anfangen, bloß bitte.", "confirmed": false}
+{"id": "v2_test_piper_dii_0301", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, los bitte", "confirmed": true}
+{"id": "v2_test_piper_dii_0309", "group": "hey", "expected": "Hej Robbi", "asr": "Ki je robí?", "confirmed": false}
+{"id": "v2_test_piper_dii_0315", "group": "hey", "expected": "Hey, Robbie", "asr": "Hi, Pobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0320", "group": "hey", "expected": "Hey Robby", "asr": "Kaya Hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0326", "group": "los", "expected": "Prima, los bitte", "asr": "Prima, l'hospital", "confirmed": false}
+{"id": "v2_test_piper_dii_0331", "group": "los", "expected": "Jetzt los bitte", "asr": "Yeah, it's low spithead.", "confirmed": false}
+{"id": "v2_test_piper_dii_0339", "group": "hey", "expected": "Hej Robbie", "asr": "Tie hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0345", "group": "hey", "expected": "Hej Robbi", "asr": "Ki je robí?", "confirmed": false}
+{"id": "v2_test_piper_dii_0350", "group": "hey", "expected": "Hey, Robby", "asr": "Hi, Pobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0356", "group": "los", "expected": "Los, bitte", "asr": "Los Pitel", "confirmed": false}
+{"id": "v2_test_piper_dii_0361", "group": "los", "expected": "Los, bitte", "asr": "L'ospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0369", "group": "hey", "expected": "Hey Robbie", "asr": "High hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0375", "group": "hey", "expected": "Hey Robby", "asr": "High a hobby", "confirmed": false}
+{"id": "v2_test_piper_dii_0380", "group": "hey", "expected": "Hej Robby", "asr": "Či robi", "confirmed": false}
+{"id": "v2_test_piper_dii_0386", "group": "los", "expected": "Los bitte", "asr": "L'hospite", "confirmed": false}
+{"id": "v2_test_piper_dii_0391", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0399", "group": "hey", "expected": "He, Robbie", "asr": "Gi copii", "confirmed": false}
+{"id": "v2_test_piper_dii_0405", "group": "hey", "expected": "Hey Robbi", "asr": "Hi Robbie", "confirmed": true}
+{"id": "v2_test_piper_dii_0410", "group": "hey", "expected": "He, Robbi", "asr": "Key Hobbby", "confirmed": false}
+{"id": "v2_test_piper_dii_0416", "group": "los", "expected": "Wir sind bereit, los bitte", "asr": "Wir sind bereit, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0421", "group": "los", "expected": "Soweit fertig, los bitte", "asr": "So weit fertig, los bitte.", "confirmed": true}
+{"id": "v2_test_piper_dii_0429", "group": "hey", "expected": "Na schön, He, Robbie", "asr": "Na schön, die Robby", "confirmed": false}
+{"id": "v2_test_piper_dii_0435", "group": "hey", "expected": "Na schön, Hey Robby", "asr": "Na schun, high hobby", "confirmed": false}

@@ -1,0 +1,18 @@
+depth4-step4400 val {'borderline_hops': 50, 'checked_hops': 250, 'decision_disagreements': 1, 'max_abs_error': 0.00046944618225097656}
+depth4-step4400 new {'borderline_hops': 82, 'checked_hops': 282, 'decision_disagreements': 1, 'max_abs_error': 0.0007431507110595703}
+Traceback (most recent call last):
+  File "${WAKE_ROOT}/v2/check_scores.py", line 60, in <module>
+    main()
+  File "${WAKE_ROOT}/v2/check_scores.py", line 22, in main
+    rows = manifest(WORK / (panel + "-meta.jsonl"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WAKE_ROOT}/features.py", line 12, in manifest
+    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+                                   ^^^^^^^^^^^^^^^^
+  File "${HOME}/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '${WAKE_V2_WORK}/legacy-meta.jsonl'

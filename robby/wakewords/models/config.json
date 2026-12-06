@@ -1,0 +1,96 @@
+{
+  "sample_rate": 16000,
+  "window_samples": 32000,
+  "hop_samples": 2560,
+  "cooldown_seconds": 2,
+  "frontend_sha256": {
+    "melspectrogram.onnx": "ba2b0e0f8b7b875369a2c89cb13360ff53bac436f2895cced9f479fa65eb176f",
+    "embedding_model.onnx": "70d164290c1d095d1d4ee149bc5e00543250a7316b59f31d056cff7bd3075c1f"
+  },
+  "profiles": {
+    "strict": {
+      "hey_robby": {
+        "type": "livekit_embeddings",
+        "pcm_scale": 1,
+        "hits": 4,
+        "threshold": 0.9509980082511902,
+        "file": "hey_robby_strict.onnx",
+        "sha256": "6862811b82432b8739ab2152bfb8a4f8cec0405ec005020f1106d717fe5b4366",
+        "bytes": 150778,
+        "parameter_count": 26290,
+        "onnx_max_test_error": 2.384185791015625e-07
+      },
+      "los_bitte": {
+        "type": "livekit_embeddings",
+        "pcm_scale": 1,
+        "hits": 3,
+        "threshold": 0.9634940028190613,
+        "file": "los_bitte.onnx",
+        "sha256": "87dba7e55d77f9d7807e551291df807f582439d2477b8967276e6c2538b11922",
+        "bytes": 150778,
+        "parameter_count": 26290,
+        "onnx_max_test_error": 8.940696716308594e-08
+      }
+    },
+    "tiny": {
+      "hey_robby": {
+        "type": "livekit_embeddings",
+        "pcm_scale": 1,
+        "hits": 4,
+        "threshold": 0.6883107423782349,
+        "file": "hey_robby.onnx",
+        "sha256": "4f65ba4096fd68186d9f940b41052756e7b8858d2930aadc12f0e413c4e57446",
+        "bytes": 210999,
+        "parameter_count": 33859,
+        "onnx_max_test_error": 1.7881393432617188e-07,
+        "acoustic_weight": 0.0
+      },
+      "los_bitte": {
+        "type": "livekit_embeddings",
+        "pcm_scale": 1,
+        "hits": 4,
+        "threshold": 0.8298,
+        "file": "los_bitte.onnx",
+        "sha256": "87dba7e55d77f9d7807e551291df807f582439d2477b8967276e6c2538b11922",
+        "bytes": 150778,
+        "parameter_count": 26290,
+        "onnx_max_test_error": 8.940696716308594e-08,
+        "acoustic_weight": 0.0
+      }
+    },
+    "default": {
+      "hey_robby": {
+        "type": "livekit_embeddings",
+        "pcm_scale": 1,
+        "hits": 4,
+        "threshold": 0.6296259164810181,
+        "file": "hey_robby_full.onnx",
+        "sha256": "4f65ba4096fd68186d9f940b41052756e7b8858d2930aadc12f0e413c4e57446",
+        "bytes": 210999,
+        "parameter_count": 33859,
+        "onnx_max_test_error": 5.960464477539063e-08,
+        "acoustic_weight": 0.25
+      },
+      "los_bitte": {
+        "type": "livekit_embeddings",
+        "pcm_scale": 1,
+        "hits": 4,
+        "threshold": 0.5272,
+        "file": "los_bitte.onnx",
+        "sha256": "87dba7e55d77f9d7807e551291df807f582439d2477b8967276e6c2538b11922",
+        "bytes": 150778,
+        "parameter_count": 26290,
+        "onnx_max_test_error": 8.940696716308594e-08,
+        "acoustic_weight": 0.5
+      }
+    }
+  },
+  "acoustic_file": "acoustic_de_int8.onnx",
+  "acoustic_sha256": "3678acf413c7cbfea1cf4e689243a5e008eca09a1683c857e73145055af79448",
+  "acoustic_bytes": 6943036,
+  "acoustic_order": [
+    "hey_robby",
+    "los_bitte"
+  ],
+  "acoustic_parity_check_max_error": 0.03106621652841568
+}

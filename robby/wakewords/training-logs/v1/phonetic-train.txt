@@ -1,0 +1,16 @@
+hey 16 2 thr 0.9327 rec 0.501 hard 0.01 alarms 0
+hey 16 5 thr 0.9836 rec 0.555 hard 0.01 alarms 0
+hey 16 8 thr 0.9878 rec 0.522 hard 0.01 alarms 0
+hey 16 11 thr 0.992 rec 0.459 hard 0.01 alarms 0
+hey 32 2 thr 0.9727 rec 0.516 hard 0.01 alarms 0
+hey 32 5 thr 0.9868 rec 0.5 hard 0.01 alarms 0
+hey 32 8 thr 0.997 rec 0.408 hard 0.01 alarms 0
+hey 32 11 thr 0.997 rec 0.43 hard 0.01 alarms 0
+los 16 2 thr 0.9718 rec 0.466 hard 0.01 alarms 0
+los 16 5 thr 0.9893 rec 0.533 hard 0.01 alarms 0
+los 16 8 thr 0.9931 rec 0.489 hard 0.01 alarms 0
+los 16 11 thr 0.9943 rec 0.486 hard 0.01 alarms 0
+los 32 2 thr 0.9825 rec 0.42 hard 0.01 alarms 0
+los 32 5 thr 0.993 rec 0.5 hard 0.01 alarms 0
+los 32 8 thr 0.9942 rec 0.431 hard 0.01 alarms 0
+los 32 11 thr 0.9964 rec 0.41 hard 0.01 alarms 0

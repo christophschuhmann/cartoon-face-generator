@@ -37,7 +37,7 @@ diff --git a/app/plugins/ears/tyger/plugin.py b/app/plugins/ears/tyger/plugin.py
 index fd0d8d5..03b2c9b 100644
 --- a/app/plugins/ears/tyger/plugin.py
 +++ b/app/plugins/ears/tyger/plugin.py
-@@ -52,6 +52,6 @@ class Tyger(EarsPlugin):
+@@ -52,7 +52,7 @@ class Tyger(EarsPlugin):
          self.slots = int(ctx.cfg["server"].get("max_sessions", 4))
          log.info("loading EARS (tyger: %s) for %d sessions, ep_thr=%s ep_deb=%s", o.model, self.slots,
                   self.defaults["ep_thr"], self.defaults["ep_deb"])
@@ -45,6 +45,7 @@ index fd0d8d5..03b2c9b 100644
 +        engine = EarsEngine(fetch(o.model, o.revision), slots=self.slots, device="cpu", cuda_graph=False)
          self.service = EarsService(engine, gather_s=o.gather_ms / 1e3, expect_s=o.expect_ms / 1e3,
                                     stats_every_s=o.stats_s)
+ 
 diff --git a/app/plugins/ears/tyger/rnnt.py b/app/plugins/ears/tyger/rnnt.py
 index 1f84704..53b40e3 100644
 --- a/app/plugins/ears/tyger/rnnt.py

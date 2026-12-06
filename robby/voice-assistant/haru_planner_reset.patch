@@ -1,0 +1,13 @@
+--- a/haru_llama/haru_llama/csrc/bridge.cpp
++++ b/haru_llama/haru_llama/csrc/bridge.cpp
+@@ -149,6 +149,10 @@
+     }
+ }
+ 
++// Drop only the independent text planner, including its recurrent state.
++bool haru_llama_clear_planner(void * handle) {
++    return llama_memory_seq_rm(llama_get_memory(static_cast<Engine *>(handle)->ctx), 1, -1, -1);
++}
+ // Single-sequence compatibility with the unmodified upstream Python engine.
+ int haru_llama_forward(void * handle, const float * x, int n, int start, float * out) {
+     std::vector<int32_t> pos(n), seq(n, 0);

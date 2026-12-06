@@ -1,0 +1,19 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "scipy": "1.17.1",
+    "numpy": "1.26.4",
+    "onnx": "1.22.0",
+    "onnxruntime-gpu": "1.22.0",
+    "safetensors": "0.8.0",
+    "soundfile": "0.14.0"
+  },
+  "espeak_ng": "eSpeak NG text-to-speech: 1.50  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090, 550.54.15",
+    "NVIDIA GeForce RTX 3090, 550.54.15"
+  ],
+  "ort_web": "1.20.1"
+}

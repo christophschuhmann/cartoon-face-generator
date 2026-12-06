@@ -1,0 +1,25 @@
+{
+  "old_takes": 19425,
+  "new_takes": 17680,
+  "new_by_split": {
+    "train": 17680,
+    "val": 500,
+    "test": 1240
+  },
+  "unique_admitted": {
+    "prior": 19366,
+    "new": 17673
+  },
+  "removed": {
+    "prior": 59,
+    "new": 7
+  },
+  "train_groups": {
+    "hey": 10769,
+    "los": 7042,
+    "hey_conf": 8324,
+    "los_conf": 6972,
+    "other": 3932
+  },
+  "all_unique_training_files": 37039
+}

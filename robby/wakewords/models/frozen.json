@@ -1,0 +1,46 @@
+{
+  "hey": {
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9509980082511902,
+    "validation": {
+      "recall": 0.826710816777042,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 749,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  "los": {
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9634940028190613,
+    "validation": {
+      "recall": 0.6532066508313539,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0059382422802850355,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 550,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  }
+}

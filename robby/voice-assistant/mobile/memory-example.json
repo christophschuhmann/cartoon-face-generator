@@ -1,0 +1,61 @@
+{
+  "state.json": {
+    "epoch": 0,
+    "history": [
+      {
+        "role": "user",
+        "content": "Ich bin Nela. Meine Schwester heißt Vega. Vega spielt Klavier."
+      },
+      {
+        "role": "assistant",
+        "content": "Welches Stück spielt Vega gerade?"
+      }
+    ]
+  },
+  "313ce7d71787960e3bb5f825.json": {
+    "id": "313ce7d71787960e3bb5f825",
+    "title": "Vega",
+    "kind": "person",
+    "summary": "interests: Klavier",
+    "detail": "interests: Klavier",
+    "facts": {
+      "interests": {
+        "value": "Klavier",
+        "evidence": "Vega spielt Klavier",
+        "related": null,
+        "recorded_at": 1700000000.0
+      }
+    },
+    "triggers": [
+      "Vega",
+      "Klavier"
+    ],
+    "links": [],
+    "updated_at": 1700000000.0,
+    "versions": []
+  },
+  "b249e0785113b61990493e30.json": {
+    "id": "b249e0785113b61990493e30",
+    "title": "Nela",
+    "kind": "person",
+    "summary": "sister: Vega",
+    "detail": "sister: Vega",
+    "facts": {
+      "sister": {
+        "value": "Vega",
+        "evidence": "Meine Schwester heißt Vega",
+        "related": "Vega",
+        "recorded_at": 1700000000.0
+      }
+    },
+    "triggers": [
+      "Nela",
+      "Schwester"
+    ],
+    "links": [
+      "313ce7d71787960e3bb5f825"
+    ],
+    "updated_at": 1700000000.0,
+    "versions": []
+  }
+}

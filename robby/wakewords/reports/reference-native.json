@@ -1,0 +1,44 @@
+{
+  "events": [
+    {
+      "seconds": 2.56,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 9.6,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 15.68,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 18.88,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 31.04,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 33.92,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 40.0,
+      "word": "hey_robby"
+    },
+    {
+      "seconds": 43.04,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 50.24,
+      "word": "los_bitte"
+    },
+    {
+      "seconds": 53.28,
+      "word": "hey_robby"
+    }
+  ]
+}

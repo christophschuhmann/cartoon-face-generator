@@ -1,0 +1,239 @@
+{
+  "default": {
+    "hey_robby": {
+      "n": 192,
+      "hits": 133,
+      "recall": 0.6927083333333334,
+      "unique_positive_takes": 96,
+      "hard_trials": 192,
+      "hard_false": 2,
+      "other_trials": 384,
+      "other_false": 0,
+      "background_hours": 0.0,
+      "background_alarms": 0,
+      "median_delay_ms": 487.6,
+      "p90_delay_ms": 689.7,
+      "confirmed": {
+        "n": 6,
+        "hits": 5,
+        "recall": 0.8333333333333334
+      },
+      "conditions": {
+        "clean": {
+          "n": 96,
+          "hits": 73,
+          "recall": 0.7604166666666666
+        },
+        "mixed": {
+          "n": 96,
+          "hits": 60,
+          "recall": 0.625
+        }
+      },
+      "engines": {
+        "silero-reserved": {
+          "n": 192,
+          "hits": 133,
+          "recall": 0.6927083333333334
+        }
+      },
+      "examples": {
+        "Hey Body": {
+          "n": 32,
+          "false": 0
+        },
+        "Hey Modi": {
+          "n": 32,
+          "false": 0
+        },
+        "Hey Dodi": {
+          "n": 32,
+          "false": 0
+        },
+        "Hey Buddy": {
+          "n": 16,
+          "false": 0
+        },
+        "Hey Bobby": {
+          "n": 16,
+          "false": 2
+        }
+      }
+    },
+    "los_bitte": {
+      "n": 192,
+      "hits": 169,
+      "recall": 0.8802083333333334,
+      "unique_positive_takes": 96,
+      "hard_trials": 192,
+      "hard_false": 22,
+      "other_trials": 384,
+      "other_false": 0,
+      "background_hours": 0.0,
+      "background_alarms": 0,
+      "median_delay_ms": 448.3,
+      "p90_delay_ms": 549.5,
+      "confirmed": {
+        "n": 10,
+        "hits": 10,
+        "recall": 1.0
+      },
+      "conditions": {
+        "clean": {
+          "n": 96,
+          "hits": 85,
+          "recall": 0.8854166666666666
+        },
+        "mixed": {
+          "n": 96,
+          "hits": 84,
+          "recall": 0.875
+        }
+      },
+      "engines": {
+        "silero-reserved": {
+          "n": 192,
+          "hits": 169,
+          "recall": 0.8802083333333334
+        }
+      },
+      "examples": {
+        "Los danke": {
+          "n": 32,
+          "false": 0
+        },
+        "Bitte los": {
+          "n": 32,
+          "false": 1
+        },
+        "Los jetzt": {
+          "n": 32,
+          "false": 3
+        },
+        "Bloß bitte": {
+          "n": 16,
+          "false": 14
+        }
+      }
+    }
+  },
+  "tiny": {
+    "hey_robby": {
+      "n": 192,
+      "hits": 120,
+      "recall": 0.625,
+      "unique_positive_takes": 96,
+      "hard_trials": 192,
+      "hard_false": 3,
+      "other_trials": 384,
+      "other_false": 0,
+      "background_hours": 0.0,
+      "background_alarms": 0,
+      "median_delay_ms": 469.2,
+      "p90_delay_ms": 661.8,
+      "confirmed": {
+        "n": 6,
+        "hits": 5,
+        "recall": 0.8333333333333334
+      },
+      "conditions": {
+        "clean": {
+          "n": 96,
+          "hits": 65,
+          "recall": 0.6770833333333334
+        },
+        "mixed": {
+          "n": 96,
+          "hits": 55,
+          "recall": 0.5729166666666666
+        }
+      },
+      "engines": {
+        "silero-reserved": {
+          "n": 192,
+          "hits": 120,
+          "recall": 0.625
+        }
+      },
+      "examples": {
+        "Hey Body": {
+          "n": 32,
+          "false": 0
+        },
+        "Hey Modi": {
+          "n": 32,
+          "false": 2
+        },
+        "Hey Dodi": {
+          "n": 32,
+          "false": 0
+        },
+        "Hey Buddy": {
+          "n": 16,
+          "false": 0
+        },
+        "Hey Bobby": {
+          "n": 16,
+          "false": 1
+        }
+      }
+    },
+    "los_bitte": {
+      "n": 192,
+      "hits": 141,
+      "recall": 0.734375,
+      "unique_positive_takes": 96,
+      "hard_trials": 192,
+      "hard_false": 12,
+      "other_trials": 384,
+      "other_false": 0,
+      "background_hours": 0.0,
+      "background_alarms": 0,
+      "median_delay_ms": 450.8,
+      "p90_delay_ms": 542.2,
+      "confirmed": {
+        "n": 10,
+        "hits": 10,
+        "recall": 1.0
+      },
+      "conditions": {
+        "clean": {
+          "n": 96,
+          "hits": 69,
+          "recall": 0.71875
+        },
+        "mixed": {
+          "n": 96,
+          "hits": 72,
+          "recall": 0.75
+        }
+      },
+      "engines": {
+        "silero-reserved": {
+          "n": 192,
+          "hits": 141,
+          "recall": 0.734375
+        }
+      },
+      "examples": {
+        "Los danke": {
+          "n": 32,
+          "false": 0
+        },
+        "Bitte los": {
+          "n": 32,
+          "false": 1
+        },
+        "Los jetzt": {
+          "n": 32,
+          "false": 0
+        },
+        "Bloß bitte": {
+          "n": 16,
+          "false": 8
+        }
+      }
+    }
+  },
+  "auxiliary_fraction": 0.19189453125
+}

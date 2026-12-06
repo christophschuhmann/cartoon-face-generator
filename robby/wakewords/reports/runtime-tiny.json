@@ -1,0 +1,15 @@
+{
+  "hops": 235,
+  "hop_ms": 160,
+  "cpu_compute_p50_ms": 4.139295488130301,
+  "cpu_compute_p95_ms": 4.2332337237894535,
+  "first_hop_ms": 19.55582096707076,
+  "hardware": "x86_64",
+  "events": [
+    {
+      "seconds": 34.88,
+      "word": "los_bitte"
+    }
+  ],
+  "identical_emissions_for_379_sample_blocks": true
+}

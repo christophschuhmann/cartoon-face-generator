@@ -15,14 +15,21 @@ class Engine:
         if self.model is not None:return
         import torch
         from transformers import AutoModel
-        torch.set_num_threads(4);torch.cuda.set_device(self.device)
-        free,_=torch.cuda.mem_get_info(self.device)
-        if free<6*1024**3:raise RuntimeError('At least 6 GiB free VRAM is required; other workloads are preserved.')
+        torch.set_num_threads(4)
+        if self.device != 'cpu':
+            torch.cuda.set_device(self.device)
+            free,_=torch.cuda.mem_get_info(self.device)
+            if free<6*1024**3:raise RuntimeError('At least 6 GiB free VRAM is required; other workloads are preserved.')
         start=time.perf_counter();path=(ASSETS/'model-path.txt').read_text().strip()
         self.model=AutoModel.from_pretrained(path,trust_remote_code=True,dtype=torch.bfloat16,local_files_only=True).to(self.device).eval()
         # Initializes official fused projections once, not on every request.
         self.model.engine.token_budget=4096
-        torch.cuda.synchronize(self.device);self.load_ms=(time.perf_counter()-start)*1000
+        self.synchronize();self.load_ms=(time.perf_counter()-start)*1000
+    def synchronize(self):
+        if self.device != "cpu":
+            import torch
+            torch.cuda.synchronize(self.device)
+
     def unload(self):
         if self.model is None:return
         import torch
@@ -76,7 +83,7 @@ class Engine:
                     tick=time.perf_counter()
                     try:
                         out=self.model.system_one(state,questions,media=media,set_size=group_size)
-                        torch.cuda.synchronize(self.device);tokens+=out['usage']['input_tokens']
+                        self.synchronize();tokens+=out['usage']['input_tokens']
                         values=out['answers'] if method=='binary' else out['answers']['events']['probabilities']
                         for c in group:
                             value=values[c['id']]['noul'] if method=='binary' else values[c['id']]
@@ -92,4 +99,4 @@ class Engine:
         finally:
             runner._prefix=original_prefix;body.get_audio_features=original_audio;prefix_cache.clear();audio_cache.clear()
         return {'scores':scores,'failures':failures,'inference_ms':(time.perf_counter()-start)*1000,'groups':groups,'input_tokens':tokens,'reuse':stats,
-            'allocated_mb':torch.cuda.memory_allocated(self.device)/1024**2,'reserved_mb':torch.cuda.memory_reserved(self.device)/1024**2}
+            'allocated_mb':(torch.cuda.memory_allocated(self.device)/1024**2 if self.device != "cpu" else 0),'reserved_mb':(torch.cuda.memory_reserved(self.device)/1024**2 if self.device != "cpu" else 0)}

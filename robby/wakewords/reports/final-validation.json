@@ -1,0 +1,2174 @@
+[
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9767736792564392,
+    "validation": {
+      "recall": 0.609271523178808,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.03421633554083885,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 552,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.971072256565094,
+    "validation": {
+      "recall": 0.6534216335540839,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.002207505518763797,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 592,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9636910557746887,
+    "validation": {
+      "recall": 0.6721854304635762,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 609,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9883522987365723,
+    "validation": {
+      "recall": 0.7141280353200883,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.05187637969094923,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 647,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.97907954454422,
+    "validation": {
+      "recall": 0.7869757174392936,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.009933774834437087,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 713,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9729138612747192,
+    "validation": {
+      "recall": 0.7913907284768212,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0011037527593818985,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 717,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9769868850708008,
+    "validation": {
+      "recall": 0.6401766004415012,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.04194260485651214,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 580,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9720855951309204,
+    "validation": {
+      "recall": 0.6865342163355408,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.002207505518763797,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 622,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9659677147865295,
+    "validation": {
+      "recall": 0.6810154525386314,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 617,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9527719616889954,
+    "validation": {
+      "recall": 0.6600441501103753,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.01545253863134658,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 598,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.942991316318512,
+    "validation": {
+      "recall": 0.6799116997792495,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 616,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9197131395339966,
+    "validation": {
+      "recall": 0.7251655629139073,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.00038402457757296467,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 657,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9890448451042175,
+    "validation": {
+      "recall": 0.6534216335540839,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.02097130242825607,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 592,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9847777485847473,
+    "validation": {
+      "recall": 0.7141280353200883,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.002207505518763797,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 647,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9777684211730957,
+    "validation": {
+      "recall": 0.7339955849889624,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 665,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.97,
+    "validation": {
+      "recall": 0.6898454746136865,
+      "hard_fpr": 0.007525083612040134,
+      "other_fpr": 0.0,
+      "early_rate": 0.06070640176600441,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 625,
+      "confusables": 1196,
+      "false_confusables": 9
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.958172082901001,
+    "validation": {
+      "recall": 0.7626931567328918,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.00772626931567329,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 691,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9492142796516418,
+    "validation": {
+      "recall": 0.7792494481236203,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 706,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9657320380210876,
+    "validation": {
+      "recall": 0.6269315673289183,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.052980132450331126,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 568,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9555265307426453,
+    "validation": {
+      "recall": 0.6909492273730684,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0033112582781456954,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 626,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.949192225933075,
+    "validation": {
+      "recall": 0.6854304635761589,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 621,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9430758953094482,
+    "validation": {
+      "recall": 0.7130242825607064,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.03090507726269316,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 646,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9328487515449524,
+    "validation": {
+      "recall": 0.7384105960264901,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0011037527593818985,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 669,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9176436066627502,
+    "validation": {
+      "recall": 0.7560706401766004,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 685,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9525172710418701,
+    "validation": {
+      "recall": 0.7483443708609272,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.05518763796909492,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 678,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9486647248268127,
+    "validation": {
+      "recall": 0.7836644591611479,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0033112582781456954,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 710,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pilot",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9373029470443726,
+    "validation": {
+      "recall": 0.7858719646799117,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.00038402457757296467,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 712,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9767623543739319,
+    "validation": {
+      "recall": 0.6611479028697572,
+      "hard_fpr": 0.006688963210702341,
+      "other_fpr": 0.0,
+      "early_rate": 0.05077262693156733,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 599,
+      "confusables": 1196,
+      "false_confusables": 8
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9554588198661804,
+    "validation": {
+      "recall": 0.7516556291390728,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.016556291390728478,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 681,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9513449668884277,
+    "validation": {
+      "recall": 0.7472406181015453,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 677,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9532267451286316,
+    "validation": {
+      "recall": 0.7527593818984547,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.02759381898454746,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 682,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9484742283821106,
+    "validation": {
+      "recall": 0.7649006622516556,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0011037527593818985,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 693,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9308531284332275,
+    "validation": {
+      "recall": 0.7759381898454746,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 703,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9680166840553284,
+    "validation": {
+      "recall": 0.7880794701986755,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.05077262693156733,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 714,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.965594470500946,
+    "validation": {
+      "recall": 0.8145695364238411,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.004415011037527594,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 738,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9509980082511902,
+    "validation": {
+      "recall": 0.826710816777042,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 749,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9482813477516174,
+    "validation": {
+      "recall": 0.6920529801324503,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.02869757174392936,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 627,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9402796626091003,
+    "validation": {
+      "recall": 0.7273730684326711,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0011037527593818985,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 659,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9273958802223206,
+    "validation": {
+      "recall": 0.7218543046357616,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 654,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.966601550579071,
+    "validation": {
+      "recall": 0.7152317880794702,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.04746136865342163,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 648,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9540913105010986,
+    "validation": {
+      "recall": 0.7814569536423841,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0033112582781456954,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 708,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9423196911811829,
+    "validation": {
+      "recall": 0.782560706401766,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 709,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream-early",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9549341201782227,
+    "validation": {
+      "recall": 0.7461368653421634,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.00038402457757296467,
+      "early_rate": 0.025386313465783666,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 676,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream-early",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.947171151638031,
+    "validation": {
+      "recall": 0.7682119205298014,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0011037527593818985,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 696,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-stream-early",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.931800365447998,
+    "validation": {
+      "recall": 0.7704194260485652,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.00038402457757296467,
+      "early_rate": 0.0,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 698,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9839518070220947,
+    "validation": {
+      "recall": 0.4857482185273159,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.12826603325415678,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 409,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.983738124370575,
+    "validation": {
+      "recall": 0.49406175771971494,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.014251781472684086,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 416,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9824012517929077,
+    "validation": {
+      "recall": 0.498812351543943,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 420,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9699780344963074,
+    "validation": {
+      "recall": 0.5095011876484561,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.04631828978622328,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 429,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9654315114021301,
+    "validation": {
+      "recall": 0.5997624703087886,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.010688836104513063,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 505,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9624572992324829,
+    "validation": {
+      "recall": 0.6104513064133017,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 514,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.996010959148407,
+    "validation": {
+      "recall": 0.5130641330166271,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.06769596199524941,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 432,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9953584671020508,
+    "validation": {
+      "recall": 0.5985748218527316,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.007125890736342043,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 504,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.994612991809845,
+    "validation": {
+      "recall": 0.5736342042755345,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 483,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9811569452285767,
+    "validation": {
+      "recall": 0.5676959619952494,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.021377672209026127,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 478,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9754590392112732,
+    "validation": {
+      "recall": 0.5961995249406176,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 502,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9704185724258423,
+    "validation": {
+      "recall": 0.5760095011876485,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0023752969121140144,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 485,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9408394694328308,
+    "validation": {
+      "recall": 0.5783847980997625,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.013064133016627079,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 487,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9382185935974121,
+    "validation": {
+      "recall": 0.5641330166270784,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 475,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9298440217971802,
+    "validation": {
+      "recall": 0.5973871733966746,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 503,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9757139682769775,
+    "validation": {
+      "recall": 0.5403800475059383,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.08194774346793349,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 455,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9730755686759949,
+    "validation": {
+      "recall": 0.5950118764845606,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.011876484560570071,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 501,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-full"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9722498059272766,
+    "validation": {
+      "recall": 0.5653206650831354,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 476,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9898061156272888,
+    "validation": {
+      "recall": 0.4584323040380047,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.07482185273159145,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 386,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9892202615737915,
+    "validation": {
+      "recall": 0.505938242280285,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.009501187648456057,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 426,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9882284998893738,
+    "validation": {
+      "recall": 0.5356294536817102,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 451,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9820424318313599,
+    "validation": {
+      "recall": 0.48693586698337293,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.027315914489311165,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 410,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9771015048027039,
+    "validation": {
+      "recall": 0.6068883610451307,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0059382422802850355,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 511,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9765958189964294,
+    "validation": {
+      "recall": 0.5427553444180523,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 457,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9593084454536438,
+    "validation": {
+      "recall": 0.5855106888361045,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.026128266033254157,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 493,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.958372175693512,
+    "validation": {
+      "recall": 0.6009501187648456,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.00831353919239905,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 506,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pilot",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9557687640190125,
+    "validation": {
+      "recall": 0.5748218527315915,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0059382422802850355,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 484,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9813129305839539,
+    "validation": {
+      "recall": 0.5439429928741093,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.05344418052256532,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 458,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9798619151115417,
+    "validation": {
+      "recall": 0.5843230403800475,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.007125890736342043,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 492,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-balanced"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9774894118309021,
+    "validation": {
+      "recall": 0.6235154394299287,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0023752969121140144,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 525,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9702549576759338,
+    "validation": {
+      "recall": 0.5724465558194775,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.039192399049881234,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 482,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.967927873134613,
+    "validation": {
+      "recall": 0.6140142517814727,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 517,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9658421874046326,
+    "validation": {
+      "recall": 0.5807600950118765,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0023752969121140144,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 489,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9519448280334473,
+    "validation": {
+      "recall": 0.5938242280285035,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.023752969121140142,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 500,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9502906203269958,
+    "validation": {
+      "recall": 0.6223277909738717,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0059382422802850355,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 524,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-full",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9462860226631165,
+    "validation": {
+      "recall": 0.6080760095011877,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 512,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9888920187950134,
+    "validation": {
+      "recall": 0.5285035629453682,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.017814726840855107,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 445,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9847280979156494,
+    "validation": {
+      "recall": 0.6080760095011877,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 512,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced",
+      "models-stream-early"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9813233613967896,
+    "validation": {
+      "recall": 0.5890736342042755,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 496,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.9656593203544617,
+    "validation": {
+      "recall": 0.6543942992874109,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.021377672209026127,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 551,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9634940028190613,
+    "validation": {
+      "recall": 0.6532066508313539,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0059382422802850355,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 550,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-balanced",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9596745371818542,
+    "validation": {
+      "recall": 0.6472684085510689,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 545,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream-early",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 2,
+    "threshold": 0.959828794002533,
+    "validation": {
+      "recall": 0.5665083135391924,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.014251781472684086,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 477,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream-early",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 3,
+    "threshold": 0.9539825320243835,
+    "validation": {
+      "recall": 0.5973871733966746,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 503,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-stream-early",
+      "models-stream"
+    ],
+    "pcm_scale": 1,
+    "hits": 4,
+    "threshold": 0.9460865259170532,
+    "validation": {
+      "recall": 0.6282660332541568,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.004750593824228029,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 529,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pcm"
+    ],
+    "pcm_scale": 32768,
+    "hits": 2,
+    "threshold": 0.9886069297790527,
+    "validation": {
+      "recall": 0.5320088300220751,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.04746136865342163,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 482,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pcm"
+    ],
+    "pcm_scale": 32768,
+    "hits": 3,
+    "threshold": 0.9784771203994751,
+    "validation": {
+      "recall": 0.6280353200883002,
+      "hard_fpr": 0.008361204013377926,
+      "other_fpr": 0.0,
+      "early_rate": 0.018763796909492272,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 569,
+      "confusables": 1196,
+      "false_confusables": 10
+    }
+  },
+  {
+    "word": "hey",
+    "components": [
+      "models-pcm"
+    ],
+    "pcm_scale": 32768,
+    "hits": 4,
+    "threshold": 0.9684045314788818,
+    "validation": {
+      "recall": 0.6633554083885209,
+      "hard_fpr": 0.00919732441471572,
+      "other_fpr": 0.0,
+      "early_rate": 0.0011037527593818985,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 906,
+      "hits": 601,
+      "confusables": 1196,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pcm"
+    ],
+    "pcm_scale": 32768,
+    "hits": 2,
+    "threshold": 0.9744640588760376,
+    "validation": {
+      "recall": 0.5961995249406176,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.032066508313539195,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 502,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pcm"
+    ],
+    "pcm_scale": 32768,
+    "hits": 3,
+    "threshold": 0.9739903211593628,
+    "validation": {
+      "recall": 0.6306413301662708,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.007125890736342043,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 531,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  },
+  {
+    "word": "los",
+    "components": [
+      "models-pcm"
+    ],
+    "pcm_scale": 32768,
+    "hits": 4,
+    "threshold": 0.9731013774871826,
+    "validation": {
+      "recall": 0.6282660332541568,
+      "hard_fpr": 0.00980392156862745,
+      "other_fpr": 0.0,
+      "early_rate": 0.0035629453681710215,
+      "bg_alarms": 0,
+      "bg_hours": 0.8820611111111112,
+      "fpph": 0.0,
+      "positives": 842,
+      "hits": 529,
+      "confusables": 1122,
+      "false_confusables": 11
+    }
+  }
+]

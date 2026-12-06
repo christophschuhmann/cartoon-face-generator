@@ -1,0 +1,13 @@
+{
+  "events": [
+    {
+      "seconds": 34.88,
+      "word": "los_bitte"
+    }
+  ],
+  "hops": 235,
+  "p50_ms": 12.399999976158142,
+  "p95_ms": 13.600000023841858,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+  "max_cpu_wasm_delta_ms": 0
+}
