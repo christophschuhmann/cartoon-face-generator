@@ -5,14 +5,14 @@
 <link rel="stylesheet" href="/static/gemini-live.css?v=inkling-barge-1"><link rel="stylesheet" href="/static/companion.css"></head>
 <body><header><strong>◉ robby</strong><nav><a href="/camera-captions/">Kameralabor</a><a href="#memory-settings" id="memory-link">Gedächtnis</a></nav></header>
 <main><h1>Sprich mit Robby.</h1><p class="intro">Wähle, wie du mit Robby sprechen möchtest.</p>
-<div class="engine"><label for="live-model">Sprachmodell</label><select id="live-model" autocomplete="off" disabled><option value="inkling" selected>Inkling 2 Mini · Humaneness Voice</option><option value="gemini">Gemini 4 Live</option></select><small id="engine-detail"></small></div>
+<div class="engine"><label for="live-model">Sprachmodell</label><select id="live-model" autocomplete="off" disabled><option value="inkling" selected>Inkling 2 Mini · Humaneness Voice</option><option value="gemini">Gemini 4 Live</option><option value="roboteur">Roboteur Voice Lab · Qwen4 + Humaneness Voice</option></select><small id="engine-detail"></small><label id="lab-voice-label" hidden>Stimme für die nächste Antwort <select id="lab-voice" disabled></select></label></div>
 <div class="layout">
 <section class="stage" aria-label="Robby und Mikrofon">
 <div id="avatar" aria-label="Animierter Roboter"></div>
 <div class="console"><div class="statusline"><span class="lamp" id="lamp"></span><strong id="status" role="status">Mikrofon aus</strong></div>
 <label class="switch"><input type="checkbox" id="buddy-mode" checked> Mit Weckwort sprechen</label>
 <label id="wake-language-label" for="wake-language">Sprachbefehle <select id="wake-language"><option value="de">Hey Robby · Senden &amp; Stoppen (DE/EN)</option><option value="de-v2">Hey Robby · Los bitte (v2)</option><option value="en">Hey Buddy · Go Buddy · Stop Buddy</option></select></label>
-<p id="guide"></p>
+<p id="guide"></p><small id="lab-limit" hidden>Bis zu 18 Sekunden pro Wakeword-Aufnahme.</small>
 <div class="buttons"><button id="call" disabled>Gespräch starten</button><button type="button" class="secondary" id="wake-discard" hidden>Aufnahme verwerfen</button><button id="interrupt" class="secondary" disabled>Antwort stoppen</button><button type="button" class="secondary" id="speech-retry" hidden>Sprachausgabe erneut versuchen</button></div></div>
 </section>
 <section class="chat"><h2>Gespräch</h2><p id="empty">Probiere „Mach einen Salto“ oder „Was gibt es heute in den Nachrichten?“.</p>
@@ -59,4 +59,4 @@
 <select id="settings-category"><option value="model-settings">Spracherkennung und schnelle Antworten</option><option value="tts-model-controls">Stimme und Sprachsynthese</option><option value="conversation-options">Sprechpausen und Unterbrechen</option><option value="recognition-settings">Sprechererkennung und Stimmfilter</option><option value=".people-panel">Personen und Referenzbilder</option><option value="social-profiles">Gespeicherte Sprecherprofile</option><option value="environment-settings">Umgebung und proaktives Zuhören</option><option value="avatar-action-controls">Gesten, Grimassen und Persönlichkeit</option><option value="verification-controls">Prüfung der Sprachausgabe</option><option value="camera-settings">Kamera und Blickkontakt</option><option value=".gaze-controls">Blickkontakt kalibrieren</option><option value="advanced-settings">Animation und Diagnose</option></select>
 <div id="settings-host"></div><a href="/speaker-training/">Sprechertraining öffnen</a></details>
 <section id="classic-workspace" hidden><div class="workspace-title"><h3>Klassisches Gespräch</h3><button class="secondary" id="classic-close">Zur Live-Stimme wechseln</button></div><div id="classic-host"></div></section>
-</section></main><script type="module" src="/static/gemini-live.js?v=six-2"></script><script type="module" src="/static/live-labs.js?v=inline-2"></script><script type="module" src="/static/room-scan-draft.js"></script></body></html>
+</section></main><script type="module" src="/static/gemini-live.js?v=voice-lab-1"></script><script type="module" src="/static/live-labs.js?v=inline-2"></script><script type="module" src="/static/room-scan-draft.js"></script></body></html>

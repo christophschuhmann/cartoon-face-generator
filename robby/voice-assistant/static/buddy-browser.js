@@ -27,7 +27,8 @@ export class BrowserBuddy {
   while(this.ring.length&&this.ring[0].start+this.ring[0].x.length<this.count-48000)this.ring.shift();
   if(this.state==='recording'||(!this.german&&this.state==='processing')){
    this.blocks.push(copy);
-   if(this.blocks.reduce((n,a)=>n+a.length,0)>60*16000){this.state='waiting';this.blocks=[];this.client.send('buddy:browser:cancel');this.onStatus('Recording reached 60 seconds; say Hey Buddy again.','waiting');}
+   const limit=this.client.on?.wakeLimitSeconds?.() || 60;
+   if(this.blocks.reduce((n,a)=>n+a.length,0)>limit*16000){this.state='waiting';this.blocks=[];this.client.send('buddy:browser:cancel');this.onStatus('Recording reached '+limit+' seconds; say Hey Buddy again.','waiting');}
   }
   if(this.german){
    const hop=2560, newest=Math.floor(this.count/hop)*hop;

@@ -2,6 +2,8 @@
 
 Open `/desk-robot/`. A fresh browser selects **Inkling 2 Mini**. Use the selector above the avatar for **Gemini 4 Live**. The browser remembers an explicit choice. Direct links with `?engine=inkling` or `?engine=gemini` select that engine for the visit. Switching during a call opens a fresh session and reconnects the microphone. The classic interface remains at `?engine=classic`.
 
+For the external Qwen4 speech pipeline, select [Roboteur Voice Lab](#roboteur-voice-lab) in the same room.
+
 ### German wakewords in the web room
 
 Choose **Hey Robby · Senden & Stoppen (DE/EN)**, open the conversation and allow microphone access. Say **Hey Robby** and wait for the red recording indicator. **Los bitte** or **Go please** sends your request. **Stop Robby**, **Stop bitte** or **Stop please** discards the local recording or interrupts an audible reply. While waiting for the wake phrase, microphone samples stay on the device. Inkling additionally checks the send phrase against the transcript and removes the controls before submitting the request. Gemini receives a bounded audio turn. The earlier two-command v2 model and English Buddy mode remain available in the selector. [Training, measurements and model download](../wakewords/v3/README.md)
@@ -530,3 +532,15 @@ cut. The action was scheduled, the stop stayed silent, and the waveform after
 the arithmetic question transcribed with the answer four. A later request
 started another audible turn. In the simulated loudspeaker loopback run, one
 greeting was followed by 30 seconds without another response.
+
+### Roboteur Voice Lab
+
+Select **Roboteur Voice Lab · Qwen4 + Humaneness Voice** in the live room, or open `/desk-robot/?engine=roboteur`. Start the conversation and grant microphone access. In open mode you can speak naturally or interrupt a reply. In wakeword mode the browser keeps a recording locally until the send phrase, then submits it as a push-to-talk turn. A take can contain up to 18 seconds, including the control phrases. You can also type a message. The voice selector lists the endpoint’s available voices and applies to the next answer.
+
+The browser connects to the same-origin `/desk-robot/roboteur/ws` route. The Robby server checks the configured Voice Lab’s health and opens one upstream WebSocket per conversation. In open mode it passes 16 kHz microphone PCM plus a synchronized playback reference in packets of 512 samples per channel. In wakeword mode it sends mono PCM between the upstream push-to-talk controls. The endpoint performs ASR, turn detection, language generation and speech synthesis. The browser plays the returned audio at the advertised sample rate, shows streaming text and ignores cancelled turns. The existing avatar command interpreter handles explicit movement requests from the recognized or typed text. On this endpoint Robby starts a fresh session and requests its closure on disconnect. The relay sends no saved Robby memory, camera images, API keys or speaker profiles.
+
+The default upstream is the provided Voice Lab tunnel. Set `ROBBY_ROBOTEUR_BASE_URL` to the new HTTPS origin and restart the Robby web process if that tunnel moves. The other engines keep their own routes. [Upstream implementation and wire protocol](https://github.com/roboteur-research/robby-voice-assistant/tree/b3d34c906e5da600abb3d73c42b174e7841c7c0a)
+
+To exercise the full route, run `python browser_roboteur_check.py https://YOUR-ROBBY-HOST/desk-robot/` from this directory. The test needs Chromium, Playwright, eSpeak NG, FFmpeg and the released v3 wakeword fixtures. It injects a German arithmetic question, requires a correct text answer and non-silent 48 kHz reply audio in both modes, checks the local wakeword upload gate, changes voices and tests a typed somersault command and interruption. It opens real remote sessions.
+
+Public replay on 7 December 2026 used an injected Chromium microphone. The open-mode test received nine audible PCM packets from Small, and the wakeword test received eight from Large. Both answered the spoken German arithmetic question correctly. The wakeword test observed no microphone upload before the send phrase. The open-mode run also executed the requested somersault and stopped its spoken reply.

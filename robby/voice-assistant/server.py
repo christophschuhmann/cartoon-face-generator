@@ -1170,6 +1170,8 @@ def main():
     app.router.add_post('/desk-robot/api/memory',live_memory_controls)
     from gemini_live import socket as gemini_socket
     app.router.add_get('/desk-robot/gemini/ws',gemini_socket)
+    from roboteur_live import socket as roboteur_socket
+    app.router.add_get('/desk-robot/roboteur/ws',roboteur_socket)
     app.router.add_get('/desk-robot/inkling/ws',socket)
     app.router.add_get('/desk-robot/mobile/ws',gemini_socket)
     async def mobile_page(request):
