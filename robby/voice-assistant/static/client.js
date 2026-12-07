@@ -69,18 +69,19 @@ export class RoboClient {
   const url=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));
   try{await this.ctx.audioWorklet.addModule(url);}finally{URL.revokeObjectURL(url);}
   if(connectionEpoch!==this.connectionEpoch){stream.getTracks().forEach(t=>t.stop());throw new Error('Microphone start cancelled.');}
-  this.micSource=this.ctx.createMediaStreamSource(this.stream);const wakeReference=this.on.wakeEcho?.();
-  this.worklet=new AudioWorkletNode(this.ctx,'robo-mic',{numberOfInputs:wakeReference?2:1});
-  if(wakeReference){this.wakeEcho=new WakeEcho();this.output.connect(this.worklet,0,1);}
+  this.micSource=this.ctx.createMediaStreamSource(this.stream);const wakeReference=this.on.wakeEcho?.(), paired=this.on.pairedCapture?.();
+  this.worklet=new AudioWorkletNode(this.ctx,'robo-mic',{numberOfInputs:(wakeReference||paired)?2:1});
+  if(wakeReference)this.wakeEcho=new WakeEcho();
+  if(wakeReference||paired)this.output.connect(this.worklet,0,1);
   const silent=this.ctx.createGain();silent.gain.value=0;this.micSource.connect(this.worklet);this.worklet.connect(silent);silent.connect(this.ctx.destination);
   this.captureStarted=performance.now();this.lastCapture=0;this.captureBlocks=0;
   this.stream.getAudioTracks()[0].onended=()=>{if(connectionEpoch===this.connectionEpoch){this.on.input?.({state:'ended'});this.stop();}};
   this.worklet.port.onmessage=e=>{if(connectionEpoch!==this.connectionEpoch)return;
-   const x=e.data.ref?this.wakeEcho.clean(e.data.x,e.data.ref):e.data.x;this.captureBlocks++;this.lastCapture=performance.now();
+   const x=wakeReference&&e.data.ref?this.wakeEcho.clean(e.data.x,e.data.ref):e.data.x;this.captureBlocks++;this.lastCapture=performance.now();
    if(!this.lastInputNotice||this.lastCapture-this.lastInputNotice>250){
     this.lastInputNotice=this.lastCapture;let square=0;for(const v of x)square+=v*v;
     this.on.input?.({state:this.ctx.state,rms:Math.sqrt(square/x.length),captured:this.captureBlocks,sent:this.metrics.mic_blocks});
-   }this.mic(e.data.t,x);};this.on.microphone?.(true);
+   }if(paired){this.on.pairedMic(x,e.data.ref);return;}this.mic(e.data.t,x);};this.on.microphone?.(true);
  }
  mic(t,x){
   // When Buddy mode is active the browser owns the wakeword gate. No
@@ -104,7 +105,7 @@ export class RoboClient {
  play(raw){
   const id=new DataView(raw).getInt32(0,true);
   if(id&&this.cancelledReplies.has(id))return; // In-flight chunks cannot restart a stopped reply.
-  const pcm=new Int16Array(raw,4),b=this.ctx.createBuffer(1,pcm.length,24000),ch=b.getChannelData(0);
+  const pcm=new Int16Array(raw,4),b=this.ctx.createBuffer(1,pcm.length,this.on.outputRate?.() || 24000),ch=b.getChannelData(0);
   if(id&&this.sources.some(s=>s.roboId===0)){
    for(const s of this.sources.filter(s=>s.roboId===0)){s.onended=null;try{s.stop();}catch{}}
    this.sources=this.sources.filter(s=>s.roboId!==0);if(!this.sources.length)this.next=0;
@@ -122,7 +123,8 @@ export class RoboClient {
   if(firstReply){this.metrics.startup_buffer_ms=reserve*1000;this.startupReserve=.18+(this.startupReserve-.18)*.5;}
   const start=playbackStart(this.ctx,this.next,firstReply,reserve),end=start+b.duration;
   const first=this.queued[id]||0;this.queued[id]=first+pcm.length;
-  if(id)this.clock.add(id,start,pcm.length,first);
+  // The avatar clock uses 24 kHz offsets. Keep native samples for playback acknowledgements.
+  if(id)this.clock.add(id,start,b.duration*24000,first*24000/b.sampleRate);
   const epoch=this.epoch;this.next=end;source.start(start);this.sources.push(source);this.metrics.chunks++;if(id)this.metrics.reply_chunks++;
   this.on.audio?.({reply_id:id,first:firstReply,playback_lead_ms:Math.max(0,start-this.ctx.currentTime)*1000});
   this.on.playing?.(true);
