@@ -12,7 +12,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage"/{classes,dex,assets/static/mobile}
 static="$here/../static"
-for file in local-gaze.js gaze.js companion.js companion.css wake-echo.js avatar-petting.js client.js clock.js desk-robot3d.js emotions.js avatar-actions.js emotion-catalog.json rig.js software-surface.js; do cp "$static/$file" "$stage/assets/static/"; done
+for file in local-gaze.js gaze.js companion.js companion.css wake-echo.js roboteur-capture.js avatar-petting.js client.js clock.js desk-robot3d.js emotions.js avatar-actions.js emotion-catalog.json rig.js software-surface.js; do cp "$static/$file" "$stage/assets/static/"; done
 # The APK must also work without fetching identity models or executable JS over the network.
 mkdir -p "$stage/assets/static/speaker-models" "$stage/assets/static/vendor/onnxruntime"
 python3 "$here/../prepare_browser_buddy.py" --runtime-only

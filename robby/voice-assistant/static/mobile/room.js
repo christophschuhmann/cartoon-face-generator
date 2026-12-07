@@ -3,12 +3,16 @@ import {createDeskRobotRig} from '../desk-robot3d.js';
 import {AvatarActions} from '../avatar-actions.js';
 import {Companion} from '../companion.js';
 import {attachPetting} from '../avatar-petting.js';
+import {VoiceLabCapture} from '../roboteur-capture.js';
 import {MobilePlay} from './play.js';
 
 const $ = id => document.getElementById(id);
 const sheet = $('sheet'), talk = $('speak'), native = window.RobbyVault;
-const defaults = {mode:'hold', route:'live', enabled:true, knowledge_budget:25000, compress_at:5000, hops:1};
+const defaults = {mode:'hold', route:'live', labVoice:'', enabled:true, knowledge_budget:25000, compress_at:5000, hops:1};
 let prefs = {...defaults, ...JSON.parse(localStorage.getItem('robby.mobile.settings') || '{}')};
+const isLab = () => prefs.route==='roboteur';
+const labCapture = new VoiceLabCapture();
+let labSampleRate=48000;
 let cap = localStorage.getItem('robby.mobile.cap');
 if (!cap) {
   cap = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,'0')).join('');
@@ -25,9 +29,9 @@ let lastFrame=0, ready=false, active=false, playing=false, busy=false, error='',
 let capture=null, pending=null, readyTimer, pressed=null, liveBacklog=[];
 let userWords='',robbyWords='',holdFrame=null;
 const companion=new Companion($('comp-settings'),{changed:()=>shutdown(),send:m=>client.send(m),
-  canSendVideo:()=>active && ready && prefs.mode==='live'});
+  canSendVideo:()=>!isLab() && active && ready && prefs.mode==='live'});
 const pet=attachPetting({element:$('avatar'),rig,actions,allowed:()=>!sheet.open,
-  onPet:()=>{if(ready){client.send('pet-stroke');return true;}return false;}});
+  onPet:()=>{if(ready && !isLab()){client.send('pet-stroke');return true;}return false;}});
 function needsPermission(){
   if(!native || native.hasMicrophone())return false;
   native.requestMicrophone(prefs.mode==='live');
@@ -63,7 +67,7 @@ function render(now) {
   }
   requestAnimationFrame(render);
 }
-function sendActions(){ client.send('avatar-events:'+JSON.stringify(play.snapshot())); }
+function sendActions(){ if(!isLab())client.send('avatar-events:'+JSON.stringify(play.snapshot())); }
 function packets(blocks) {
   // At most 0.5 s per wire packet; retain the final partial group.
   for(let i=0;i<blocks.length;i+=25){
@@ -82,7 +86,14 @@ function submit() {
 }
 const client = new RoboClient({
   playbackReserve:.035,
-  socketPath:()=>'/desk-robot/mobile/ws?mode='+(prefs.mode==='live'?'open':'buddy'),
+  socketPath:()=>`/desk-robot/${isLab()?'roboteur':'mobile'}/ws?mode=${prefs.mode==='live'?'open':'buddy'}`,
+  outputRate:()=>isLab()?labSampleRate:24000,
+  pairedCapture:()=>isLab() && prefs.mode==='live',
+  pairedMic:(mic,ref)=>{
+    if(!ready || client.ws?.readyState!==WebSocket.OPEN)return;
+    labCapture.feed(client.ws,mic,ref);
+    client.sentMicSamples+=mic.length;
+  },
   input:reading=>{if(active && !playing && reading.rms>.012) actions.touch();},
   localMic:x=>{
     if(!active)return true;
@@ -93,10 +104,13 @@ const client = new RoboClient({
   connection:async up=>{
     if(up) {
       play.resetTurn(); seriousTurn=false;
-      const ws=client.ws;const extra=await companion.handshake(prefs.mode==='live'||prefs.route==='live');
-      if(client.ws!==ws)return;
-      client.send(JSON.stringify({...extra,knowledge_budget:prefs.knowledge_budget,type:'memory_init',avatar_events:play.snapshot(),capability:cap,enabled:prefs.enabled,compress_at:prefs.compress_at,
-        hops:prefs.hops,route:prefs.mode==='live'?'live':prefs.route,google_key:$('googleKey').value.trim(),router_key:$('routerKey').value.trim()}));
+      if(isLab())labCapture.reset();
+      else {
+        const ws=client.ws;const extra=await companion.handshake(prefs.mode==='live'||prefs.route==='live');
+        if(client.ws!==ws)return;
+        client.send(JSON.stringify({...extra,knowledge_budget:prefs.knowledge_budget,type:'memory_init',avatar_events:play.snapshot(),capability:cap,enabled:prefs.enabled,compress_at:prefs.compress_at,
+          hops:prefs.hops,route:prefs.mode==='live'?'live':prefs.route,google_key:$('googleKey').value.trim(),router_key:$('routerKey').value.trim()}));
+      }
       clearTimeout(readyTimer);
       readyTimer=setTimeout(()=>{if(!ready){shutdown();error='Keine Verbindung. Bitte erneut versuchen.';draw();}},18000);
     } else {
@@ -107,20 +121,30 @@ const client = new RoboClient({
   },
   playing:on=>{playing=on;draw();},
   message:m=>{
+    if(isLab() && m.type==='live_ready'){
+      labSampleRate=m.sample_rate;
+      if(prefs.labVoice && prefs.labVoice!==m.voice){
+        if(m.voices?.some(v=>v.id===prefs.labVoice && v.status==='ready'))client.send('roboteur:voice:'+prefs.labVoice);
+        else {shutdown();error='Diese Roboteur-Stimme ist nicht verfügbar. Bitte eine andere wählen.';draw();return;}
+      }
+    }
+    if(isLab() && m.type==='roboteur_voice' && m.unavailable){shutdown();error='Stimme derzeit nicht verfügbar.';draw();return;}
+    if(isLab() && m.type==='roboteur_turn')busy=true;
     if(m.type==='live_ready'){clearTimeout(readyTimer);ready=true;sendActions();if(active&&liveBacklog.length)packets(liveBacklog);liveBacklog=[];submit();}
     if(m.type==='profile_offer')companion.suggest(m.name);
-    if(m.type==='transcript'){if(m.role==='user'){userWords+=m.text;companion.heard(userWords);}else robbyWords+=m.text;}
-    if(m.type==='turn_done'){companion.turn(userWords,robbyWords);userWords=robbyWords='';}
+    if(!isLab() && m.type==='transcript'){if(m.role==='user'){userWords+=m.text;companion.heard(userWords);}else robbyWords+=m.text;}
+    if(!isLab() && m.type==='turn_done'){companion.turn(userWords,robbyWords);userWords=robbyWords='';}
     if(m.type==='barge'){userWords=robbyWords='';companion.clearIntroduction();}
     if(m.type==='turn_done'||m.type==='barge')busy=false;
-    if(m.type==='error'){error=m.text;busy=false;}
+    if(m.type==='error'){error=m.error || m.text || 'Die Sprachanfrage ist fehlgeschlagen.';busy=false;}
+    if(m.type==='notice')error=m.text;
     if(m.type==='memory_status'&&m.state==='error')$('feedback').textContent='Der letzte Gedächtnisabgleich ist fehlgeschlagen.';
-    if(m.type==='transcript' && m.role==='user'){actions.touch();seriousTurn=false;}
+    if(m.type==='user_turn' || m.type==='transcript' && m.role==='user'){actions.touch();seriousTurn=false;}
     if(m.type==='action'){
       if(m.steps.some(s=>s.kind==='emotion' && quietExpressions.has(s.emotion))) seriousTurn=true;
       if(actions.queue[0]?.source==='monologue')actions.clear();
       actions.touch();const scheduled=actions.play(m.steps,'requested');
-      client.send('action-result:'+JSON.stringify({id:m.id,scheduled}));
+      if(!isLab())client.send('action-result:'+JSON.stringify({id:m.id,scheduled}));
     }
     draw();
   }
@@ -140,7 +164,9 @@ function shutdown() {
 }
 async function startHold() {
   if(capture || sheet.open || needsPermission())return;
-  if(busy||playing||pending)shutdown();
+  if(isLab() && ready && (busy||playing)){
+    client.stopAudio();client.send('interrupt');busy=false;
+  }else if(busy||playing||pending)shutdown();
   const id=version, c={blocks:[]};capture=c;error='';draw();
   try {
     // Unlock playback and request the microphone from this same user gesture.
@@ -151,14 +177,20 @@ async function startHold() {
     c.ctx.resume().catch(()=>{});
     const stream=await micPromise;
     if(capture!==c){stream.getTracks().forEach(t=>t.stop());return;}
-    c.stream=stream;draw();void companion.startCamera(false,prefs.route==='live');
+    c.stream=stream;draw();if(!isLab())void companion.startCamera(false,prefs.route==='live');
     const url=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));
     try{await c.ctx.audioWorklet.addModule(url);}finally{URL.revokeObjectURL(url);}
     if(capture!==c)return;
     c.source=c.ctx.createMediaStreamSource(stream);c.worklet=new AudioWorkletNode(c.ctx,'robo-mic');
     c.gain=c.ctx.createGain();c.gain.gain.value=0;c.source.connect(c.worklet).connect(c.gain).connect(c.ctx.destination);
-    c.worklet.port.onmessage=e=>{if(capture===c&&c.blocks.length<3000){c.blocks.push(e.data.x);companion.mic(e.data.x,!playing);}};
-    c.limit=setTimeout(finishHold,60000);
+    const limit=isLab()?18:60;
+    c.worklet.port.onmessage=e=>{
+      if(capture!==c)return;
+      c.blocks.push(e.data.x);
+      if(!isLab())companion.mic(e.data.x,!playing);
+      if(c.blocks.length>=limit*50)finishHold();
+    };
+    c.limit=setTimeout(finishHold,limit*1000);
   }catch(e){if(capture===c){shutdown();error=e.name==='NotAllowedError'?'Bitte Mikrofonzugriff erlauben.':'Mikrofon konnte nicht geöffnet werden.';draw();}}
 }
 function finishHold() {
@@ -172,29 +204,36 @@ async function toggleLive(){
   if(active){shutdown();return;}
   if(needsPermission())return;
   active=true;error='';draw();const id=version;
-  try{await client.start(true);if(id===version && active)void companion.startCamera();}catch(e){if(id===version){shutdown();error=e.name==='NotAllowedError'?'Bitte Mikrofonzugriff erlauben.':e.message;draw();}}
+  try{await client.start(true);if(id===version && active && !isLab())void companion.startCamera();}catch(e){if(id===version){shutdown();error=e.name==='NotAllowedError'?'Bitte Mikrofonzugriff erlauben.':e.message;draw();}}
 }
+let lastPointerRelease=-Infinity;
 talk.onpointerdown=e=>{
   if(prefs.mode!=='hold'||e.button!==0||pressed!==null)return;
   e.preventDefault();talk.setPointerCapture(e.pointerId);void startHold();pressed=e.pointerId;
 };
-talk.onpointerup=e=>{if(pressed===e.pointerId)finishHold();};
+talk.onpointerup=e=>{lastPointerRelease=performance.now();if(pressed===e.pointerId)finishHold();};
 talk.onpointercancel=talk.onlostpointercapture=e=>{if(pressed===e.pointerId)shutdown();};
 talk.oncontextmenu=e=>e.preventDefault();
-talk.onclick=e=>{if(prefs.mode==='live')void toggleLive();else if(e.detail===0 && !keyboardUsed){if(capture)finishHold();else void startHold();}};
+talk.onclick=e=>{if(prefs.mode==='live')void toggleLive();else if(e.detail===0 && !keyboardUsed && performance.now()-lastPointerRelease>500){if(capture)finishHold();else void startHold();}};
 let keyboardUsed=false;
 talk.onkeydown=e=>{if(prefs.mode==='hold'&&[' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat){keyboardUsed=true;void startHold();}}};
 talk.onkeyup=e=>{if(keyboardUsed){e.preventDefault();finishHold();setTimeout(()=>keyboardUsed=false,0);}};
 function preferencesForm(){
   document.querySelector('input[value="'+prefs.mode+'"]').checked=true;
-  $('knowledge').value=prefs.knowledge_budget;$('route').value=prefs.route;$('memory').checked=prefs.enabled;$('threshold').value=prefs.compress_at;$('hops').value=prefs.hops;modeHelp();
+  $('labVoice').value=prefs.labVoice;$('knowledge').value=prefs.knowledge_budget;$('route').value=prefs.route;$('memory').checked=prefs.enabled;$('threshold').value=prefs.compress_at;$('hops').value=prefs.hops;modeHelp();
 }
 function modeHelp(){
   const live=document.querySelector('[name=mode]:checked').value==='live';
-  $('route').disabled=live;
-  if(live)$('route').value='live';
-  $('modeHelp').textContent=live?'Gemini 4 Live hört vom Start bis zum Beenden durchgehend zu.':'Nur die Aufnahme zwischen Drücken und Loslassen wird gesendet.';
-  $('routeHelp').textContent=$('route').value==='router'?'¹ OpenRouter erzeugt den Text. Google erzeugt die Stimme.':$('route').value==='google'?'Hydrogen schreibt, Flash Lite spricht Satz für Satz.':'Robby hört und spricht direkt mit Gemini Live.';
+  const route=$('route');
+  for(const name of ['google','router'])route.querySelector(`option[value="${name}"]`).disabled=live;
+  if(live && ['google','router'].includes(route.value))route.value='live';
+  const lab=route.value==='roboteur';
+  $('labOptions').hidden=!lab;
+  $('personalOptions').hidden=lab;
+  $('modeHelp').textContent=live?'Das Mikrofon bleibt vom Start bis zum Beenden geöffnet. Du kannst Robby beim Sprechen unterbrechen.':
+    lab?'Sprich bis zu 18 Sekunden. Loslassen sendet die Aufnahme, nach 18 Sekunden wird sie automatisch gesendet.':'Nur die Aufnahme zwischen Drücken und Loslassen wird gesendet.';
+  $('routeHelp').textContent=lab?'Roboteur verarbeitet deine Sprache und spricht die Antwort. Kein API-Schlüssel nötig. Der Verlauf gilt für das aktuelle Gespräch. Kamera, Personenprofile und Robbys persönliches Gedächtnis sind hier aus.':
+    route.value==='router'?'¹ OpenRouter erzeugt den Text. Google erzeugt die Stimme.':route.value==='google'?'Hydrogen schreibt, Flash Lite spricht Satz für Satz.':'Robby hört und spricht direkt mit Gemini Live.';
 }
 document.querySelectorAll('[name=mode],#route').forEach(el=>el.onchange=modeHelp);
 $('settings').onclick=()=>{shutdown();error='';draw();preferencesForm();$('feedback').textContent='';sheet.showModal();};
@@ -204,7 +243,7 @@ async function memoryApi(action,extra={}) {
   return r.json();
 }
 async function save(){
-  const next={mode:document.querySelector('[name=mode]:checked').value,route:$('route').value,enabled:$('memory').checked,
+  const next={mode:document.querySelector('[name=mode]:checked').value,route:$('route').value,labVoice:$('labVoice').value,enabled:$('memory').checked,
     knowledge_budget:Number($('knowledge').value),compress_at:Number($('threshold').value),hops:Number($('hops').value)};
   try{
     if(prefs.enabled && !next.enabled)await memoryApi('invalidate');

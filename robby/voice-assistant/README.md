@@ -7,7 +7,7 @@ or **“Stop Buddy”** to discard. The public tunnel address can change after a
 restart. Local installations serve the same page at `/desk-robot/`.
 [Live models, expression controls and deployment](GEMINI_LIVE.md)
 
-Android 1.3 adds a playful Münster personality, automatic voice references after a spoken introduction in Adopt Me mode, and on-device face following. [Download the signed APK](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-android-v1.3/Robby.apk) · [Mobile setup and privacy controls](mobile/README.md)
+Android 1.4 adds Roboteur Voice Lab to the speech provider menu for both hold-to-talk and hands-free conversations. [Download the signed APK](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-android-v1.4/Robby.apk) · [Mobile setup and privacy controls](mobile/README.md)
 
 In the classic demo (`/desk-robot/?engine=classic`), choose **Inkling 2 Mini · OpenRouter** in the Language model menu to use it for voice conversations. When both GPUs are reserved for training, the optional CPU voice profile keeps the microphone and spoken replies available. [Shared deployment and restart instructions](SHARED_VOICE.md)
 

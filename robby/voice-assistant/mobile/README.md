@@ -4,14 +4,34 @@ Robby opens on a single screen with the existing animated desk robot, one large 
 
 ## Talk
 
-- **Hold to talk** is selected on first use. Grant microphone permission, press and hold, speak, then release. Audio stays in the capture buffer until release. Releasing stops the microphone track before uploading. A recording is limited to 60 seconds. A very short tap is discarded. Space or Enter also work on a keyboard.
-- **Free conversation** uses Gemini 4 Live. Tap once to open the microphone and the Live connection. Wait for the listening indicator, then speak naturally or interrupt. Tap again to end both. Opening settings or sending the app into the background also ends the session. Returning to the app requires another explicit start.
+- **Hold to talk** is selected on first use. Grant microphone permission, press and hold, speak, then release. Audio stays in the capture buffer until release. Releasing stops the microphone track before uploading. A recording lasts up to 60 seconds with Gemini or 18 seconds with Roboteur. A very short tap is discarded. Space or Enter also work on a keyboard.
+- **Free conversation** supports Gemini 4 Live and Roboteur Voice Lab. Tap once to open the microphone and the Live connection. Wait for the listening indicator, then speak naturally or interrupt. Tap again to end both. Opening settings or sending the app into the background also ends the session. Returning to the app requires another explicit start.
 - **Performances.** Try “Mach einen Salto”, “Dreh dich im Kreis” or “Schau überrascht”. Gemini Live has the existing avatar and live lookup tools. The Hydrogen pipeline can schedule gestures and expressions while speaking.
 - **On iPhone**, open the mobile URL in Safari. Use Share → Add to Home Screen for standalone display. Android devices need Android 8 or later and an up-to-date System WebView. A working microphone and a secure HTTPS origin are required.
 
 ## Models and keys
 
 Gemini 4 Live is the default in both interaction modes. Hold to talk also offers Gemini 4 Hydrogen directly through Google or through OpenRouter. In these two routes the server transcribes the recording with Parakeet Redux, streams Hydrogen text and sends complete sentences to Gemini 3.8 Flash Lite TTS. Short leading sentences accumulate until there are six words. A short final answer is still spoken. Delivery instructions and emotion metadata remain separate from spoken text. Up to two TTS requests overlap with language generation. Each has a bounded PCM queue. Audio is played in sentence order as the first chunks arrive.
+
+### Roboteur Voice Lab in Android 1.4
+
+Open **Einstellungen → Sprachmodell → Roboteur Voice Lab** and select **Gedrückt halten** (push to talk) or **Frei sprechen** (hands-free). Tap **Fertig**. The app remembers the selection. Under **Stimme bei Roboteur**, keep the endpoint default or select Humaneness Large 1.7 or Small 1.1 Alpha RL. Choose a different voice if the endpoint reports that your selection is unavailable.
+
+The app connects to the same Robby relay as the desktop demo at `/desk-robot/roboteur/ws`. The relay contacts the configured Roboteur speech endpoint for ASR, reply generation and speech synthesis. Operators can set `ROBBY_ROBOTEUR_BASE_URL` on the relay when the upstream hostname changes, without shipping another APK. The provider needs no personal key. Roboteur keeps the conversation within the current connection. Camera images, saved profiles, personal provider keys and wiki memory are excluded from its requests.
+
+In push-to-talk mode the phone holds the 16 kHz microphone samples until release, or automatically submits at the 18-second limit. In free conversation, wait for **Ich höre zu**, then speak. The app sends synchronized 32 ms microphone and playback-reference packets for echo handling and plays the response at the rate advertised by the endpoint. Ending the conversation, opening settings or leaving the app closes the session and releases the microphone.
+
+**Android verification.** The signed 1.4 APK installed over 1.3 on an Android 15 emulator. A German speech fixture passed through the app’s actual capture worklet, both public tunnel hops and the remote models. In both modes Roboteur transcribed “Wie viel ist zwei plus zwei?” and returned a spoken answer of four. Large 1.7 ran in push-to-talk and Small 1.1 Alpha RL in free conversation. Both responses played at 48 kHz. The test also checks that push-to-talk sends no samples before release and that ending capture stops the Android microphone track. This exercises the emulator audio path. Handset acoustics and loudspeaker echo need physical-device testing.
+
+To repeat this on a test emulator with WebView debugging enabled, start the installed app, grant microphone access, then run the following from the voice-assistant directory. Supply a WAV recording of the same question. The test uses Python 3.11+ with aiohttp and FFmpeg.
+
+```bash
+adb shell am start -n org.laion.robby/.Room
+pid=$(adb shell pidof org.laion.robby | tr -d '\r')
+port=$(adb forward tcp:0 "localabstract:webview_devtools_remote_${pid}")
+python mobile/smoke_roboteur_android.py "$port" /path/to/arithmetic-question.wav
+adb forward --remove "tcp:$port"
+```
 
 The speaker and language model use the configured server credentials by default. Enter a personal Gemini key to use it for Google calls, or an OpenRouter key for the OpenRouter text route. OpenRouter text still uses Google for speech. Android encrypts personal keys with an app-specific AES-GCM key managed by Android Keystore. Safari keeps them in the current page. The trusted Robby relay receives them over TLS, forwards them only to the selected provider and does not store them. Clearing a key field and saving restores the server credential. The signed APK contains no provider or signing keys.
 
