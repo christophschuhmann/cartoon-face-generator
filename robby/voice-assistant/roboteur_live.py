@@ -3,6 +3,8 @@
 import asyncio
 import json
 import os
+import re
+import secrets
 import struct
 from urllib.parse import urlsplit
 
@@ -12,6 +14,65 @@ from avatar_commands import explicit_actions
 
 DEFAULT_BASE = "https://affect-fathers-watershed-dui.trycloudflare.com"
 MAX_TAKE = 18 * 16000 * 2
+
+
+def check_origin(request):
+    origin = urlsplit(request.headers.get("Origin", ""))
+    if origin.scheme not in ("http", "https") or origin.netloc != request.host:
+        raise web.HTTPForbidden(text="Open the conversation from the Robby page.")
+
+
+def memory_headers(key):
+    if not isinstance(key, str) or not re.fullmatch(r"[a-f0-9]{64}", key):
+        raise ValueError("Invalid speaker workspace")
+    return {"X-Robby-Memory-Key": key}
+
+
+def public_snapshot(data, key):
+    # A missing/stripped header would otherwise select the shared relay IP.
+    if data.get("namespace") != "ns_" + key:
+        raise ValueError("Unexpected speaker workspace")
+    return {
+        field: data[field] for field in ("speakers", "guests", "articles", "events")
+    }
+
+
+async def profiles(request):
+    check_origin(request)
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError
+        key = body.get("key")
+        headers = memory_headers(key)
+        action = body.get("action")
+        item = body.get("id", "")
+        path = ""
+        if action in ("speakers", "articles"):
+            if not isinstance(item, str) or not re.fullmatch(
+                r"[a-zA-Z0-9_-]{1,80}", item
+            ):
+                raise ValueError
+            path = f"/{action}/{item}"
+        elif action not in ("list", "clear"):
+            raise ValueError
+    except (ValueError, TypeError):
+        raise web.HTTPBadRequest()
+    url = os.getenv("ROBBY_ROBOTEUR_BASE_URL", DEFAULT_BASE).rstrip("/") + "/api/memory"
+    try:
+        async with ClientSession(
+            timeout=ClientTimeout(total=12), headers=headers
+        ) as http:
+            async with http.get(url, allow_redirects=False) as response:
+                response.raise_for_status()
+                snapshot = public_snapshot(await response.json(), key)
+            if action != "list":
+                async with http.delete(url + path, allow_redirects=False) as response:
+                    response.raise_for_status()
+                    snapshot = public_snapshot((await response.json())["snapshot"], key)
+            return web.json_response(snapshot, headers={"Cache-Control": "no-store"})
+    except (TimeoutError, ClientError, KeyError, ValueError, TypeError):
+        raise web.HTTPBadGateway(text="Voice Lab memory unavailable")
 
 
 class VoiceLab:
@@ -129,6 +190,42 @@ class VoiceLab:
                 await self.event("barge")
             elif m.get("turn", self.turn) != self.turn:
                 continue
+            elif kind == "speaker_identity":
+                await self.event(
+                    "speaker_identity",
+                    **{
+                        k: m.get(k)
+                        for k in (
+                            "status",
+                            "cluster_id",
+                            "speaker_id",
+                            "display_name",
+                            "epistemic_tier",
+                            "name_hint",
+                            "collision_with",
+                        )
+                    },
+                )
+            elif kind == "memory_state":
+                # Never relay the namespace, embeddings, notes or enrollment log over the audio connection.
+                await self.event(
+                    "speaker_profiles",
+                    profiles=[
+                        {
+                            "id": s["speaker_id"],
+                            "name": s["display_name"],
+                            "tier": s["epistemic_tier"],
+                        }
+                        for s in m.get("speakers", [])
+                    ],
+                )
+            elif kind == "speech_check":
+                await self.event(
+                    "speech_check",
+                    accepted=m.get("accepted"),
+                    reason=m.get("reason"),
+                    command=m.get("command"),
+                )
             elif kind == "transcript":
                 text = m.get("text", "")
                 await self.event("roboteur_turn", reply_id=self.turn)
@@ -174,20 +271,28 @@ class VoiceLab:
 
 
 async def socket(request):
-    origin = urlsplit(request.headers.get("Origin", ""))
-    if origin.scheme not in ("http", "https") or origin.netloc != request.host:
-        raise web.HTTPForbidden(text="Open the conversation from the Robby page.")
+    check_origin(request)
     browser = web.WebSocketResponse(heartbeat=25, max_msg_size=65536)
     await browser.prepare(request)
     base = os.getenv("ROBBY_ROBOTEUR_BASE_URL", DEFAULT_BASE).rstrip("/")
     try:
+        # Legacy clients have no device key. Isolate each of their connections.
+        key = secrets.token_hex(32)
+        mobile = request.query.get("profiles") == "1"
+        if mobile:
+            init = await asyncio.wait_for(browser.receive_json(), 8)
+            if not isinstance(init, dict) or init.get("type") != "roboteur_init":
+                raise ValueError("Missing profile handshake")
+            key = init.get("key")
         async with ClientSession(
-            timeout=ClientTimeout(total=None, sock_connect=8)
+            headers=memory_headers(key),
+            timeout=ClientTimeout(total=None, sock_connect=8),
         ) as http:
             async with asyncio.timeout(12):
                 async with http.get(base + "/health") as response:
                     response.raise_for_status()
-                    if not (await response.json()).get("ready"):
+                    health = await response.json()
+                    if not health.get("ready"):
                         raise RuntimeError("not ready")
                 upstream = await http.ws_connect(
                     base + "/ws", heartbeat=30, max_msg_size=2**20
@@ -202,6 +307,9 @@ async def socket(request):
                     raise RuntimeError("Voice Lab unavailable")
                 if not lab.gated and not first.get("playback_reference"):
                     raise RuntimeError("missing playback reference support")
+                if mobile:
+                    state = await asyncio.wait_for(upstream.receive_json(), 5)
+                    public_snapshot(state, key)
                 await lab.command("language", language="de")
                 await lab.command(
                     "mode",
@@ -213,6 +321,8 @@ async def socket(request):
                     sample_rate=first["sample_rate"],
                     voice=first.get("voice"),
                     voices=first.get("voices", []),
+                    active_speaker_barge_in=bool(health.get("active_speaker_barge_in")),
+                    speaker_memory=bool(health.get("speaker_memory")),
                 )
                 jobs = [
                     asyncio.create_task(lab.from_browser()),

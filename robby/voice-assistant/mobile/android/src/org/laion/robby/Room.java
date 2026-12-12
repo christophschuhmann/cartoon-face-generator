@@ -67,7 +67,7 @@ public final class Room extends Activity {
                 Uri uri=r.getUrl();
                 if(!trusted(uri)) return denied();
                 String path=uri.getPath();
-                if("/desk-robot/api/memory".equals(path) && "POST".equals(r.getMethod()))return null;
+                if(("/desk-robot/api/memory".equals(path) || "/desk-robot/roboteur/profiles".equals(path)) && "POST".equals(r.getMethod()))return null;
                 if(!"GET".equals(r.getMethod()))return denied();
                 String asset;
                 if(ROOM.equals(path))asset="static/mobile/index.html";
@@ -160,7 +160,7 @@ public final class Room extends Activity {
         }
         private static final String ALIAS="robby-mobile-provider-keys";
         Vault(Room c){room=c;prefs=c.getSharedPreferences("private-keys",Context.MODE_PRIVATE);}
-        private static boolean valid(String name){return "googleKey".equals(name)||"routerKey".equals(name);}
+        private static boolean valid(String name){return "googleKey".equals(name)||"routerKey".equals(name)||"labProfileKey".equals(name);}
         private static SecretKey key() throws Exception{
             KeyStore ks=KeyStore.getInstance("AndroidKeyStore");ks.load(null);
             if(!ks.containsAlias(ALIAS)){

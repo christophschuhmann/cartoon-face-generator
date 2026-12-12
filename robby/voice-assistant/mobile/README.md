@@ -13,13 +13,29 @@ Robby opens on a single screen with the existing animated desk robot, one large 
 
 Gemini 4 Live is the default in both interaction modes. Hold to talk also offers Gemini 4 Hydrogen directly through Google or through OpenRouter. In these two routes the server transcribes the recording with Parakeet Redux, streams Hydrogen text and sends complete sentences to Gemini 3.8 Flash Lite TTS. Short leading sentences accumulate until there are six words. A short final answer is still spoken. Delivery instructions and emotion metadata remain separate from spoken text. Up to two TTS requests overlap with language generation. Each has a bounded PCM queue. Audio is played in sentence order as the first chunks arrive.
 
-### Roboteur Voice Lab in Android 1.4
+### Roboteur Voice Lab in Android 1.5
 
 Open **Einstellungen → Sprachmodell → Roboteur Voice Lab** and select **Gedrückt halten** (push to talk) or **Frei sprechen** (hands-free). Tap **Fertig**. The app remembers the selection. Under **Stimme bei Roboteur**, keep the endpoint default or select Humaneness Large 1.7 or Small 1.1 Alpha RL. Choose a different voice if the endpoint reports that your selection is unavailable.
 
-The app connects to the same Robby relay as the desktop demo at `/desk-robot/roboteur/ws`. The relay contacts the configured Roboteur speech endpoint for ASR, reply generation and speech synthesis. Operators can set `ROBBY_ROBOTEUR_BASE_URL` on the relay when the upstream hostname changes, without shipping another APK. The provider needs no personal key. Roboteur keeps the conversation within the current connection. Camera images, saved profiles, personal provider keys and wiki memory are excluded from its requests.
+The app connects to the same Robby relay as the desktop demo at `/desk-robot/roboteur/ws`. The relay contacts the configured Roboteur speech endpoint for ASR, reply generation and speech synthesis. Operators can set `ROBBY_ROBOTEUR_BASE_URL` on the relay when the upstream hostname changes, without shipping another APK. The provider needs no personal key. The conversation transcript belongs to the current connection. Roboteur manages its own speaker profiles and notes across connections. The APK keeps the local Gemini profiles, personal API keys, camera and the separate Robby wiki out of Voice Lab requests.
 
 In push-to-talk mode the phone holds the 16 kHz microphone samples until release, or automatically submits at the 18-second limit. In free conversation, wait for **Ich höre zu**, then speak. The app sends synchronized 32 ms microphone and playback-reference packets for echo handling and plays the response at the rate advertised by the endpoint. Ending the conversation, opening settings or leaving the app closes the session and releases the microphone.
+
+#### Learning a voice and interrupting Robby
+
+Choose **Frei sprechen** to try interruptions. Introduce yourself naturally, for example “Hallo Robby, ich heiße Anna. Erzähl mir eine Geschichte über den Mond.” Speak alone for a few seconds. Voice Lab groups unfamiliar voices into temporary guests. An indirect mention gives a tentative name. A clear self-introduction with usable speech can create a provisional profile. Repeated matches can strengthen it. The badge shows the latest speaker estimate. A new profile can appear in settings before the next utterance updates the badge. A name match is an estimate and gives no access rights.
+
+- While Robby speaks, the person who asked the current question can change the subject mid-answer. Keep speaking through the pause. The server retains the start of the interruption for transcription. A full profile is optional for this comparison.
+- A different voice talking in the background should leave playback running. Anyone can say **Stopp Robby**. Short acknowledgements and playback echo can be ignored.
+- When Robby is silent, a different person can start a turn. In push-to-talk mode the microphone closes when you release the button. Pressing again deliberately takes the floor.
+
+Open **Einstellungen → Roboteur Voice Lab → Stimmen und Notizen verwalten** to view guests, learned voices and notes. Deleting a profile also removes its linked notes. **Alle Roboteur-Daten löschen** clears profiles, guests, enrollment history and notes for that installation. Do this before uninstalling if you want the server data cleared. Guests expire after up to 24 hours of inactivity. Persistent profiles can hold up to eight voice embeddings each. Anyone using the same installation shares this workspace.
+
+**Protocol.** The APK creates a random 256-bit capability in its Android Keystore-backed vault. The mobile browser stores its own capability locally. The first message on the Robby WebSocket with `profiles=1` supplies this capability to the relay over TLS. The relay uses the upstream `X-Robby-Memory-Key` header and checks the returned namespace before accepting audio. Without this isolation every phone behind the same relay could share an IP-based workspace. The same-origin POST route `/desk-robot/roboteur/profiles` uses that capability to list or remove entries. Treat it as private. Older clients without the handshake use fresh per-connection namespaces.
+
+The speaker matching, voice activity detection, echo filtering and stop-word checks run on the Roboteur server. The APK sends synchronized mic and playback samples, stops queued audio on the server’s interrupt event, and keeps the mic open. The active-speaker feature flags come from the upstream health response. The older optional speaker-verification flag has a different purpose. Tested against Roboteur revision `b4cfa35`.
+
+**Two-voice test on Android 15.** Install 1.5 over 1.4 and run the test below on an isolated test device. In our emulator run, the second voice was rejected during a story, Anna interrupted with an ordinary question, and her whole question reached the recognizer. After reconnecting she was recognized again. The second voice then stopped playback and asked a question during silence. The server flagged uncertainty about its identity and kept it separate. The profile list, deletion, reset and separation from another workspace were checked separately. These are synthetic inputs through a real Android worklet and remote inference. They do not measure false accepts or rejects in a noisy room.
 
 **Android verification.** The signed 1.4 APK installed over 1.3 on an Android 15 emulator. A German speech fixture passed through the app’s actual capture worklet, both public tunnel hops and the remote models. In both modes Roboteur transcribed “Wie viel ist zwei plus zwei?” and returned a spoken answer of four. Large 1.7 ran in push-to-talk and Small 1.1 Alpha RL in free conversation. Both responses played at 48 kHz. The test also checks that push-to-talk sends no samples before release and that ending capture stops the Android microphone track. This exercises the emulator audio path. Handset acoustics and loudspeaker echo need physical-device testing.
 
@@ -30,6 +46,11 @@ adb shell am start -n org.laion.robby/.Room
 pid=$(adb shell pidof org.laion.robby | tr -d '\r')
 port=$(adb forward tcp:0 "localabstract:webview_devtools_remote_${pid}")
 python mobile/smoke_roboteur_android.py "$port" /path/to/arithmetic-question.wav
+# For the additional two-voice test, prepare the German Piper voices kerstin
+# and karlsson in separate subdirectories of /path/to/voices with their ONNX
+# and .onnx.json files. Install piper-tts==1.3.0 in the test environment.
+python mobile/speaker_fixtures.py /path/to/voices /tmp/robby-speaker-fixtures
+python mobile/smoke_active_speaker.py "$port" /tmp/robby-speaker-fixtures
 adb forward --remove "tcp:$port"
 ```
 

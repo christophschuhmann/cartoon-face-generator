@@ -3,12 +3,19 @@
 <title>Robby</title><link rel="icon" href="/static/mobile/icon.png"><link rel="apple-touch-icon" href="/static/mobile/icon.png"><link rel="manifest" href="/static/mobile/app.webmanifest"><link rel="stylesheet" href="/static/mobile/room.css"><link rel="stylesheet" href="/static/companion.css"></head><body>
 <main id="room"><header><h1><span class="mark" aria-hidden="true"><i></i><i></i></span>Robby</h1><button class="settings" id="settings" aria-label="Einstellungen öffnen"><svg viewBox="0 0 24 24"><path d="m9.5 4 .6-2h3.8l.6 2 2 .9 2-.6 2 3.3-1.6 1.6.1 2.5 1.5 1.6-2 3.3-2.2-.5-2 .9-.6 2.1h-3.6l-.6-2.1-2-.9-2.1.5-2-3.3L5 11.7V9.2L3.5 7.6l2-3.3 2 .6Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></svg></button></header>
 <div id="stage"><div id="avatar"></div></div>
-<footer><div id="status" role="status"><i></i><span id="statusText">Bereit</span></div><button id="speak" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg><span id="buttonText">Zum Sprechen halten</span></button><div id="hint">Loslassen, um zu senden.</div></footer></main>
+<footer><div id="speakerStatus" role="status" hidden></div><div id="status" role="status"><i></i><span id="statusText">Bereit</span></div><button id="speak" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg><span id="buttonText">Zum Sprechen halten</span></button><div id="hint">Loslassen, um zu senden.</div></footer></main>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheetHead"><h2 id="sheetTitle">Einstellungen</h2><button id="close" class="close" aria-label="Schließen">×</button></div>
 <fieldset><legend>Gespräch</legend><div class="modes"><label><input type="radio" name="mode" value="hold" checked> Gedrückt halten</label><label><input type="radio" name="mode" value="live"> Frei sprechen</label></div><p id="modeHelp"></p></fieldset>
 <label class="field">Sprachmodell<select id="route"><option value="live">Gemini 4 Live</option><option value="roboteur">Roboteur Voice Lab</option><option value="google">Hydrogen + Flash Lite TTS · Google</option><option value="router">Hydrogen + Flash Lite TTS · OpenRouter¹</option></select></label>
 <p id="routeHelp"></p>
-<div id="labOptions" hidden><label class="field">Stimme bei Roboteur<select id="labVoice"><option value="">Standard des Endpunkts</option><option value="large17">Humaneness Large 1.7</option><option value="small_rl">Humaneness Small 1.1 Alpha RL</option></select></label></div>
+<div id="labOptions" hidden><label class="field">Stimme bei Roboteur<select id="labVoice"><option value="">Standard des Endpunkts</option><option value="large17">Humaneness Large 1.7</option><option value="small_rl">Humaneness Small 1.1 Alpha RL</option></select></label>
+<details id="speakerPanel">
+<summary>Stimmen und Notizen verwalten</summary>
+<p>Roboteur speichert Stimmmerkmale und Gesprächsnotizen auf dem Server für diese Installation. Gäste bleiben bis zu 24 Stunden im Arbeitsspeicher. Eine erkannte Stimme kann auch mal verwechselt werden.</p>
+<p role="status" id="profileStatus"></p><div id="speakerList"></div>
+<button class="sub" id="refreshProfiles">Neu laden</button>
+<button class="sub danger" id="clearProfiles">Alle Roboteur-Daten löschen</button>
+</details></div>
 <div id="personalOptions">
 <label class="switch"><span>Gedächtnis</span><input type="checkbox" id="memory" checked></label><p>Robby kann sich die Namen der Menschen merken, von denen du erzählst, und später an eure Geschichten anknüpfen.</p>
 <details><summary>Adopt Me · Kamera und Personen</summary><div id="comp-settings"></div></details>
