@@ -1,6 +1,6 @@
 # Cartoon Face Generator · 101 Keypoints
 
-[Android APK 1.4](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-android-v1.4/Robby.apk) · [APK memory and speaker profiles](robby/voice-assistant/mobile/MEMORY.md) · [German wakewords, model downloads, training code and benchmarks](robby/wakewords/README.md)
+[Android APK 1.5](https://github.com/christophschuhmann/cartoon-face-generator/releases/download/robby-android-v1.5/Robby.apk) · [APK memory and speaker profiles](robby/voice-assistant/mobile/MEMORY.md) · [German wakewords, model downloads, training code and benchmarks](robby/wakewords/README.md)
 
 [Talk to Robby](https://ourselves-edgar-outlets-pump.trycloudflare.com/desk-robot/) · [German and English wakeword controls](robby/voice-assistant/GEMINI_LIVE.md#german-wakewords-in-the-web-room)
 

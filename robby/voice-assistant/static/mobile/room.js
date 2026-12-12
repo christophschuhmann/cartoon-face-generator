@@ -4,6 +4,7 @@ import {AvatarActions} from '../avatar-actions.js';
 import {Companion} from '../companion.js';
 import {attachPetting} from '../avatar-petting.js';
 import {VoiceLabCapture} from '../roboteur-capture.js';
+import {startSpeakers, resetSpeaker, speakerEvent} from './speakers.js';
 import {MobilePlay} from './play.js';
 
 const $ = id => document.getElementById(id);
@@ -86,7 +87,7 @@ function submit() {
 }
 const client = new RoboClient({
   playbackReserve:.035,
-  socketPath:()=>`/desk-robot/${isLab()?'roboteur':'mobile'}/ws?mode=${prefs.mode==='live'?'open':'buddy'}`,
+  socketPath:()=>`/desk-robot/${isLab()?'roboteur':'mobile'}/ws?mode=${prefs.mode==='live'?'open':'buddy'}${isLab()?'&profiles=1':''}`,
   outputRate:()=>isLab()?labSampleRate:24000,
   pairedCapture:()=>isLab() && prefs.mode==='live',
   pairedMic:(mic,ref)=>{
@@ -104,7 +105,11 @@ const client = new RoboClient({
   connection:async up=>{
     if(up) {
       play.resetTurn(); seriousTurn=false;
-      if(isLab())labCapture.reset();
+      if(isLab()){
+        labCapture.reset();
+        try {startSpeakers(client);}
+        catch(e){shutdown();error=e.message;draw();return;}
+      }
       else {
         const ws=client.ws;const extra=await companion.handshake(prefs.mode==='live'||prefs.route==='live');
         if(client.ws!==ws)return;
@@ -114,14 +119,18 @@ const client = new RoboClient({
       clearTimeout(readyTimer);
       readyTimer=setTimeout(()=>{if(!ready){shutdown();error='Keine Verbindung. Bitte erneut versuchen.';draw();}},18000);
     } else {
-      companion.stop();userWords=robbyWords='';
+      resetSpeaker();companion.stop();userWords=robbyWords='';
       if((active||pending||busy||capture) && !error)error='Verbindung beendet. Bitte erneut versuchen.';
       clearTimeout(readyTimer);ready=false;active=busy=playing=false;pending=null;liveBacklog=[];discard();draw();
     }
   },
   playing:on=>{playing=on;draw();},
   message:m=>{
+    if(isLab())speakerEvent(m,prefs.mode==='live');
     if(isLab() && m.type==='live_ready'){
+      if(!m.speaker_memory || (prefs.mode==='live' && !m.active_speaker_barge_in)){
+        shutdown();error='Sprechererkennung bei Roboteur derzeit nicht verfügbar.';draw();return;
+      }
       labSampleRate=m.sample_rate;
       if(prefs.labVoice && prefs.labVoice!==m.voice){
         if(m.voices?.some(v=>v.id===prefs.labVoice && v.status==='ready'))client.send('roboteur:voice:'+prefs.labVoice);
@@ -230,9 +239,11 @@ function modeHelp(){
   const lab=route.value==='roboteur';
   $('labOptions').hidden=!lab;
   $('personalOptions').hidden=lab;
-  $('modeHelp').textContent=live?'Das Mikrofon bleibt vom Start bis zum Beenden geöffnet. Du kannst Robby beim Sprechen unterbrechen.':
+  $('speakerPanel').open=false;
+  $('modeHelp').textContent=live && lab?
+    'Während Robby spricht, kannst du direkt dazwischenreden. Andere Stimmen werden dabei ausgeblendet. „Stopp Robby“ gilt für alle. Sobald Robby schweigt, kann jeder das Gespräch übernehmen.':live?'Das Mikrofon bleibt vom Start bis zum Beenden geöffnet. Du kannst Robby beim Sprechen unterbrechen.':
     lab?'Sprich bis zu 18 Sekunden. Loslassen sendet die Aufnahme, nach 18 Sekunden wird sie automatisch gesendet.':'Nur die Aufnahme zwischen Drücken und Loslassen wird gesendet.';
-  $('routeHelp').textContent=lab?'Roboteur verarbeitet deine Sprache und spricht die Antwort. Kein API-Schlüssel nötig. Der Verlauf gilt für das aktuelle Gespräch. Kamera, Personenprofile und Robbys persönliches Gedächtnis sind hier aus.':
+  $('routeHelp').textContent=lab?'Sag zum Kennenlernen zum Beispiel „Hallo, ich bin Anna“ und erzähl ein paar Sekunden weiter. Roboteur lernt Stimmen automatisch und speichert eigene Profile und Notizen auf dem Server. Kein API-Schlüssel nötig.':
     route.value==='router'?'¹ OpenRouter erzeugt den Text. Google erzeugt die Stimme.':route.value==='google'?'Hydrogen schreibt, Flash Lite spricht Satz für Satz.':'Robby hört und spricht direkt mit Gemini Live.';
 }
 document.querySelectorAll('[name=mode],#route').forEach(el=>el.onchange=modeHelp);
